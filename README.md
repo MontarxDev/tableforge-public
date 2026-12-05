@@ -2,7 +2,7 @@
 
 **A local, offline-first AI Dungeon Master and tabletop app for D&D 5e, built for Linux.**
 
-One person hosts the table on their own computer. A local language model plays the Dungeon Master and narrates, while a rules engine owns the numbers: dice, hit points, initiative and inventory. Everyone else joins from a phone or a browser. Nothing has to leave your machine.
+For a solo player or a group around one table. One person hosts on their own computer. A local language model plays the Dungeon Master and narrates, while a rules engine owns the numbers: dice, hit points, initiative and inventory. Everyone else joins from a phone or a browser. Nothing has to leave your machine.
 
 ![The DM view: battle map, combat tracker, dice and the table log](docs/img/dm-table-screen.png)
 
@@ -46,6 +46,10 @@ One person hosts the table on their own computer. A local language model plays t
 - **Optional cloud:** Grok Imagine for art generation and xAI voices, only if you paste in your own key.
 - **Packaging:** an AppImage and Linux launcher scripts under `packaging/` ([docs/appimage.md](docs/appimage.md)).
 
+## Try it
+
+On Linux, build the AppImage with `pnpm appimage` (see below), or run from source with Node 22, pnpm 9, and [Ollama](https://ollama.com).
+
 ## Build and run
 
 You need Linux, Node 22 (Node 24 and newer break `better-sqlite3@11`), pnpm 9 and [Ollama](https://ollama.com) running at `http://127.0.0.1:11434` with the DM model (`gemma4:12b`, or the fine-tuned `tableforge-dm` if you have it).
@@ -77,4 +81,4 @@ Text play is stubbed in the tests, so they don't need Ollama. For a long-running
 
 ## Status
 
-Tableforge is under active development by one developer and runs day to day on Linux. Most things above work today; the audit in [docs/audit-2026-10-06.md](docs/audit-2026-10-06.md) lists known gaps.
+Tableforge is under active development by one developer and runs day to day on Linux. Most of the features above work today.
