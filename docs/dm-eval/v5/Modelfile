@@ -1,0 +1,10 @@
+FROM /home/davis/tf-train/runs/dm-v5/dm-Q5_K_M.gguf
+FROM /home/davis/.ollama/models/blobs/sha256-0cb0cd0a5c499d92942caa22fe5abb98f6e8874868d590e2b094ece4ac8e6d28
+DRAFT /home/davis/.ollama/models/blobs/sha256-7008a656050bed18f6741406a631e83fa75ee1a02308f2e4f40d978cfbb3ce4b
+TEMPLATE {{ .Prompt }}
+RENDERER gemma4
+PARSER gemma4
+PARAMETER temperature 1
+PARAMETER top_k 64
+PARAMETER top_p 0.95
+PARAMETER draft_num_predict 3

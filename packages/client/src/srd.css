@@ -1,0 +1,31 @@
+/* SRD rules UI (character builder, rules lookup, credits). Uses theme tokens only. */
+.srd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
+.srd-grid label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+.srd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.srd-chip {
+  padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--tf-panel-border);
+  background: transparent; color: inherit; font-size: 0.82rem; cursor: pointer;
+}
+.srd-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--tf-accent) 30%, transparent); }
+.srd-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.srd-text { white-space: pre-wrap; font-size: 0.88rem; line-height: 1.45; max-height: 22rem; overflow: auto; }
+.srd-cite { font-size: 0.75rem; color: var(--tf-muted); letter-spacing: 0.02em; }
+.srd-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.srd-list button { text-align: left; width: 100%; }
+.srd-summary { font-size: 0.85rem; }
+.srd-credits { font-size: 0.8rem; line-height: 1.45; }
+
+/* Builder hero header: live species × class portrait */
+.cb-hero { display: flex; gap: 14px; align-items: center; }
+.cb-portrait {
+  width: 96px; height: 128px; object-fit: cover; border-radius: 12px; flex: none;
+  border: 1px solid color-mix(in srgb, var(--tf-accent) 45%, transparent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  animation: cb-fade 0.35s ease;
+  background: var(--tf-panel);
+}
+.cb-hero-text { min-width: 0; display: grid; gap: 2px; }
+.cb-hero-name { font-family: var(--tf-display, serif); font-size: 1.3rem; line-height: 1.2; overflow-wrap: anywhere; }
+.cb-hero-text .srd-summary { margin: 4px 0 0; }
+@keyframes cb-fade { from { opacity: 0.2; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cb-portrait { animation: none; } }

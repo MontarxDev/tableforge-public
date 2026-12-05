@@ -1,0 +1,246 @@
+#!/usr/bin/env bash
+# Tableforge AppImage entrypoint — local-first host + static client for the table.
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+# When running from an extracted AppDir or via AppImage mount ($APPDIR).
+ROOT="${APPDIR:-$HERE}"
+LIB="$ROOT/usr/lib/tableforge"
+RUNTIME="$ROOT/usr/lib/tableforge/runtime"
+export PATH="$RUNTIME/node/bin:$RUNTIME/piper:$PATH"
+
+# Persistent user data (DB, uploads, voice cache, first-run models live outside the AppImage).
+XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+TF_USER_DATA="${TF_USER_DATA:-$XDG_DATA_HOME/tableforge}"
+mkdir -p "$TF_USER_DATA"/{uploads,backups,logs,voices,cache}
+
+# Local-only: cloud keys never reach the host.
+unset TF_LLM_API_KEY DREAMCATCHER_GROK_API_KEY XAI_API_KEY TF_XAI_API_KEY 2>/dev/null || true
+
+export TF_BIND_HOST="${TF_BIND_HOST:-0.0.0.0}"
+export TF_PORT="${TF_PORT:-8787}"
+export TF_DB_PATH="${TF_DB_PATH:-$TF_USER_DATA/tableforge.db}"
+export TF_UPLOAD_ROOT="${TF_UPLOAD_ROOT:-$TF_USER_DATA/uploads}"
+export TF_CATALOG_ROOT="${TF_CATALOG_ROOT:-$LIB/data/catalogs}"
+export TF_THEME_ROOT="${TF_THEME_ROOT:-$LIB/data/themes}"
+export TF_ART_ROOT="${TF_ART_ROOT:-$LIB/data/art}"
+export TF_CLIENT_DIST="${TF_CLIENT_DIST:-$LIB/client-dist}"
+export TF_SESSION_SECRET="${TF_SESSION_SECRET:-tableforge-appimage-change-me}"
+export TF_LLM_BASE_URL="${TF_LLM_BASE_URL:-http://127.0.0.1:11434/v1}"
+export TF_LLM_MODEL="${TF_LLM_MODEL:-gemma4:12b}"
+# Smart (the table DM) is chosen after Ollama is up: tableforge-dm when that tag is installed, else stock
+# gemma4:12b. Do not default it here: the Electron shell reads an exported value as the user's choice.
+export TF_LLM_MODEL_SMART_FALLBACK="${TF_LLM_MODEL_SMART_FALLBACK:-gemma4:12b}"
+export TF_EMBED_BASE_URL="${TF_EMBED_BASE_URL:-http://127.0.0.1:11434}"
+export TF_EMBED_MODEL="${TF_EMBED_MODEL:-nomic-embed-text}"
+# Read only when `ollama serve` starts. Flash attention is left to Ollama ("auto" turns it on where the GPU
+# supports it), and the KV cache stays f16 (q8_0 costs DM quality); see docs/omarchy-runbook.md.
+export OLLAMA_CONTEXT_LENGTH="${OLLAMA_CONTEXT_LENGTH:-16384}"
+export OLLAMA_NUM_PARALLEL="${OLLAMA_NUM_PARALLEL:-1}"
+export OLLAMA_MAX_LOADED_MODELS="${OLLAMA_MAX_LOADED_MODELS:-2}"
+export OLLAMA_KEEP_ALIVE="${OLLAMA_KEEP_ALIVE:--1}"
+export TF_NUM_CTX="${TF_NUM_CTX:-16384}"
+export TF_OLLAMA_KEEP_ALIVE="${TF_OLLAMA_KEEP_ALIVE:--1}"
+# Same rule as scripts/ollama-has-model.sh: a bare name also matches name:latest.
+has_model() {
+  case "$2" in
+    *:*) printf '%s' "$1" | grep -Fq "\"$2\"" ;;
+    *)   printf '%s' "$1" | grep -Eq "\"$2(\"|:latest\")" ;;
+  esac
+}
+
+# Piper: bundled binary + voice, or user override / cached download.
+if [ -z "${TF_PIPER_BIN:-}" ] && [ -x "$RUNTIME/piper/piper" ]; then
+  export TF_PIPER_BIN="$RUNTIME/piper/piper"
+fi
+export TF_PIPER_VOICES_DIR="${TF_PIPER_VOICES_DIR:-$RUNTIME/piper/voices}"
+if [ ! -d "$TF_PIPER_VOICES_DIR" ] || [ -z "$(ls -A "$TF_PIPER_VOICES_DIR" 2>/dev/null)" ]; then
+  export TF_PIPER_VOICES_DIR="$TF_USER_DATA/voices"
+fi
+export TF_TTS_PROVIDER="${TF_TTS_PROVIDER:-auto}"
+export TF_STT_PROVIDER="${TF_STT_PROVIDER:-auto}"
+export TF_WHISPER_URL="${TF_WHISPER_URL:-http://127.0.0.1:8178}"
+
+cd "$LIB"
+
+# One-app mode (default): the Electron shell starts everything, shows status, and stops it all on close.
+# CLI flags below still work for headless use (--no-browser, --health, --setup-stt, --stop).
+ELECTRON="$LIB/electron/electron"
+if [ -x "$ELECTRON" ] && { [ $# -eq 0 ] || [ "${1:-}" = "--app" ]; }; then
+  [ "${1:-}" = "--app" ] && shift
+  export TF_USER_DATA
+  # AppImages can't ship a setuid chrome-sandbox; the window only loads this computer's own table server.
+  exec "$ELECTRON" --no-sandbox --ozone-platform-hint=auto "$LIB/shell" "$@"
+fi
+
+cmd="${1:-}"
+case "$cmd" in
+  --help|-h)
+    cat <<'H'
+Tableforge AppImage
+
+  tableforge.AppImage              Start host (LAN), open browser
+  tableforge.AppImage --stop       Stop host started by this AppImage
+  tableforge.AppImage --health     Print /api/health JSON
+  tableforge.AppImage --setup      First-run: Ollama binary + model download UI (weights not bundled)
+  tableforge.AppImage --no-browser Start without opening a browser
+  tableforge.AppImage --setup-stt  Optional: install faster-whisper STT (user data)
+
+Env: TF_PORT TF_BIND_HOST TF_USER_DATA TF_LLM_MODEL
+Data: ~/.local/share/tableforge/  Docs: docs/appimage.md inside the repo
+H
+    exit 0
+    ;;
+  --stop)
+    if [ -f "$TF_USER_DATA/host.pid" ]; then
+      kill "$(cat "$TF_USER_DATA/host.pid")" 2>/dev/null || true
+      rm -f "$TF_USER_DATA/host.pid"
+    fi
+    echo "Stopped Tableforge host (Ollama left running)."
+    exit 0
+    ;;
+  --health)
+    curl -sf "http://127.0.0.1:${TF_PORT}/api/health" || { echo "host not up"; exit 1; }
+    echo
+    exit 0
+    ;;
+  --setup)
+    bash "$ROOT/usr/lib/tableforge/scripts/first-run-setup.sh"
+    NODE_BIN="$RUNTIME/node/bin/node"; [ -x "$NODE_BIN" ] || NODE_BIN="$(command -v node)"
+    export TF_SETUP_UI="$ROOT/usr/lib/tableforge/setup-ui"
+    exec "$NODE_BIN" "$ROOT/usr/lib/tableforge/scripts/model-pull.mjs" ui --port 8790
+    ;;
+  --setup-stt)
+    exec bash "$ROOT/usr/lib/tableforge/scripts/setup-stt.sh"
+    ;;
+  --no-browser)
+    NO_BROWSER=1
+    shift || true
+    ;;
+esac
+
+# First-run: ensure Ollama binary, then open progress UI to fetch models (weights never in AppImage).
+NEED_MODELS=0
+if [ ! -f "$TF_USER_DATA/.setup-ok" ]; then NEED_MODELS=1; fi
+bash "$ROOT/usr/lib/tableforge/scripts/first-run-setup.sh" || true
+# If the Smart DM model is missing, open setup UI (unless TF_SKIP_MODEL_UI=1).
+if [ "${TF_SKIP_MODEL_UI:-0}" != "1" ]; then
+  tags="$(curl -sf http://127.0.0.1:11434/api/tags 2>/dev/null || true)"
+  if ! printf '%s' "$tags" | grep -q '"gemma4:12b"'; then NEED_MODELS=1; fi
+fi
+if [ "$NEED_MODELS" = "1" ] && [ "${TF_SKIP_MODEL_UI:-0}" != "1" ]; then
+  NODE_BIN="$RUNTIME/node/bin/node"
+  [ -x "$NODE_BIN" ] || NODE_BIN="$(command -v node)"
+  export TF_SETUP_UI="$ROOT/usr/lib/tableforge/setup-ui"
+  echo "Opening model download UI (nothing is bundled — first-run network fetch)…"
+  nohup "$NODE_BIN" "$ROOT/usr/lib/tableforge/scripts/model-pull.mjs" ui --port 8790     >>"$TF_USER_DATA/logs/setup-ui.log" 2>&1 &
+  echo $! >"$TF_USER_DATA/setup-ui.pid"
+  sleep 0.6
+  if [ "${NO_BROWSER:-0}" != "1" ]; then
+    xdg-open "http://127.0.0.1:8790/" >/dev/null 2>&1 || gio open "http://127.0.0.1:8790/" >/dev/null 2>&1 || true
+  fi
+  echo "Setup UI: http://127.0.0.1:8790/  (Download gemma4:12b + embeddings)"
+fi
+
+# Ollama runtime settings (round 8): the app writes them; they apply when Ollama starts.
+export TF_OLLAMA_SETTINGS="${TF_OLLAMA_SETTINGS:-$TF_USER_DATA/ollama-settings.json}"
+export TF_OLLAMA_PIDFILE="$TF_USER_DATA/ollama.pid"
+export TF_OLLAMA_LOG="$TF_USER_DATA/logs/ollama.log"
+tf_flash_setting() { sed -n 's/.*"flashAttention"[[:space:]]*:[[:space:]]*"\(auto\|on\|off\)".*/\1/p' "$TF_OLLAMA_SETTINGS" 2>/dev/null | head -n1; }
+
+# Start Ollama if present but not serving.
+if command -v ollama >/dev/null 2>&1 || [ -x "$TF_USER_DATA/ollama/bin/ollama" ]; then
+  OLLAMA_BIN="$(command -v ollama 2>/dev/null || true)"
+  [ -z "$OLLAMA_BIN" ] && OLLAMA_BIN="$TF_USER_DATA/ollama/bin/ollama"
+  export PATH="$(dirname "$OLLAMA_BIN"):$PATH"
+  export TF_OLLAMA_BIN="$OLLAMA_BIN"
+  if ! curl -sf http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
+    echo "Starting Ollama…"
+    # Flash attention is the user's setting (AI settings in the app); "auto" leaves it to Ollama.
+    case "$(tf_flash_setting)" in
+      on) export OLLAMA_FLASH_ATTENTION=1 ;;
+      off) export OLLAMA_FLASH_ATTENTION=0 ;;
+      *) unset OLLAMA_FLASH_ATTENTION ;;
+    esac
+    nohup "$OLLAMA_BIN" serve >>"$TF_USER_DATA/logs/ollama.log" 2>&1 &
+    # The host restarts this Ollama (and only this one) to apply a changed setting.
+    echo $! > "$TF_OLLAMA_PIDFILE"
+    for i in $(seq 1 40); do curl -sf http://127.0.0.1:11434/api/tags >/dev/null 2>&1 && break; sleep 0.5; done
+  fi
+fi
+
+# The table DM: the fine-tune when Ollama has it (same rule as the Electron shell and omarchy-start.sh).
+tags="$(curl -sf --max-time 3 http://127.0.0.1:11434/api/tags 2>/dev/null || true)"
+if [ -z "${TF_LLM_MODEL_SMART:-}" ]; then
+  if [ -n "$tags" ] && has_model "$tags" tableforge-dm; then export TF_LLM_MODEL_SMART="tableforge-dm"; else export TF_LLM_MODEL_SMART="gemma4:12b"; fi
+fi
+echo "Smart DM: $TF_LLM_MODEL_SMART (fallback $TF_LLM_MODEL_SMART_FALLBACK)"
+# Load the DM and leave it resident (keep_alive -1 is a JSON number); the embedder lives on the CPU.
+if [ -n "$tags" ] && has_model "$tags" "$TF_LLM_MODEL_SMART"; then
+  curl -sf --max-time 180 -H 'content-type: application/json' http://127.0.0.1:11434/api/generate \
+    -d "{\"model\":\"${TF_LLM_MODEL_SMART}\",\"keep_alive\":-1,\"prompt\":\"\"}" >/dev/null || echo "Note: could not warm ${TF_LLM_MODEL_SMART}."
+fi
+if [ -n "$tags" ] && has_model "$tags" "$TF_EMBED_MODEL"; then
+  curl -sf --max-time 120 -H 'content-type: application/json' http://127.0.0.1:11434/api/embed \
+    -d "{\"model\":\"${TF_EMBED_MODEL}\",\"keep_alive\":-1,\"input\":\"ready\",\"options\":{\"num_gpu\":0}}" >/dev/null || true
+fi
+
+# Optional STT if user installed it into user data.
+if [ -x "$TF_USER_DATA/whisper-venv/bin/python" ]; then
+  if ! curl -sf "${TF_WHISPER_URL}/" >/dev/null 2>&1; then
+    # CPU/int8 keeps the GPU for the DM; offline cache, no Hugging Face telemetry.
+    whisper_threads=()
+    if [ -n "${TF_WHISPER_CPU_THREADS:-}" ]; then whisper_threads=(--cpu-threads "$TF_WHISPER_CPU_THREADS"); fi
+    nohup env HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 \
+      "$TF_USER_DATA/whisper-venv/bin/python" "$LIB/scripts/stt-server.py" \
+      --model "${TF_WHISPER_MODEL:-base.en}" --host 127.0.0.1 --port 8178 \
+      --device cpu --compute-type int8 "${whisper_threads[@]}" \
+      >>"$TF_USER_DATA/logs/whisper.log" 2>&1 &
+  fi
+fi
+
+if curl -sf "http://127.0.0.1:${TF_PORT}/api/health" >/dev/null 2>&1; then
+  echo "Host already up on :${TF_PORT}"
+else
+  echo "Starting Tableforge host on ${TF_BIND_HOST}:${TF_PORT}…"
+  # Prefer bundled tsx via node
+  NODE="$RUNTIME/node/bin/node"
+  TSX="$LIB/node_modules/tsx/dist/cli.mjs"
+  if [ ! -x "$NODE" ]; then NODE="$(command -v node)"; fi
+  if [ ! -f "$TSX" ]; then TSX="$LIB/node_modules/.bin/tsx"; fi
+  export NODE_PATH="$LIB/node_modules${NODE_PATH:+:$NODE_PATH}"
+  if [ -f "$LIB/node_modules/tsx/dist/cli.mjs" ]; then
+    nohup "$NODE" "$LIB/node_modules/tsx/dist/cli.mjs" "$LIB/packages/host/src/index.ts" \
+      >>"$TF_USER_DATA/logs/host.log" 2>&1 &
+  else
+    nohup "$NODE" --import tsx "$LIB/packages/host/src/index.ts" \
+      >>"$TF_USER_DATA/logs/host.log" 2>&1 &
+  fi
+  echo $! >"$TF_USER_DATA/host.pid"
+  for i in $(seq 1 60); do
+    curl -sf "http://127.0.0.1:${TF_PORT}/api/health" >/dev/null 2>&1 && break
+    sleep 0.5
+  done
+fi
+
+HEALTH="$(curl -sf "http://127.0.0.1:${TF_PORT}/api/health" || echo FAIL)"
+echo "Health: $HEALTH"
+
+LAN_IP="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src"){print $(i+1); exit}}')"
+URL="http://127.0.0.1:${TF_PORT}/"
+echo "Table: $URL"
+[ -n "${LAN_IP:-}" ] && echo "Friends on your LAN: http://${LAN_IP}:${TF_PORT}/"
+echo "Remote friends: enable Remote play in the UI (optional cloudflared) — see docs/remote-play.md"
+
+if [ "${NO_BROWSER:-0}" != "1" ] && [ -z "${TF_NO_BROWSER:-}" ]; then
+  if command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$URL" >/dev/null 2>&1 || true
+  elif command -v gio >/dev/null 2>&1; then
+    gio open "$URL" >/dev/null 2>&1 || true
+  fi
+fi
+
+# Keep AppImage process alive while host runs (desktop launchers expect a foreground app).
+if [ -f "$TF_USER_DATA/host.pid" ] && kill -0 "$(cat "$TF_USER_DATA/host.pid")" 2>/dev/null; then
+  wait "$(cat "$TF_USER_DATA/host.pid")" 2>/dev/null || true
+fi

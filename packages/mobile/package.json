@@ -1,0 +1,30 @@
+{
+  "name": "@tableforge/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor native shells (iOS/Android) for Tableforge store builds",
+  "scripts": {
+    "build:web": "pnpm --filter @tableforge/client build",
+    "sync": "pnpm run build:web && npx cap sync",
+    "sync:android": "pnpm run build:web && npx cap sync android",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "android": "pnpm run sync:android && npx cap open android",
+    "add:android": "npx cap add android",
+    "add:ios": "npx cap add ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/haptics": "^7.0.2",
+    "@capacitor/ios": "^7.4.3",
+    "@capacitor/keyboard": "^7.0.3",
+    "@capacitor/preferences": "^7.0.2",
+    "@capacitor/status-bar": "^7.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "typescript": "^5.6.3"
+  }
+}

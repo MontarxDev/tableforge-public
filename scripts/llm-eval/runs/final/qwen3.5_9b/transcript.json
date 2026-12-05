@@ -1,0 +1,1595 @@
+{
+ "model": "qwen3.5:9b",
+ "mem": {
+  "loadS": 5.3,
+  "sizeMiB": 5831,
+  "vramMiB": 5831,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 6910,
+   "total": 12227
+  },
+  "memAvailBefore": 22437,
+  "memAvailAfter": 21770,
+  "runnerRssMiB": 1380,
+  "gpuPeak": {
+   "used": 6922,
+   "total": 12227
+  }
+ },
+ "tools": [
+  {
+   "id": "attack",
+   "expect": [
+    "start_encounter",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 5201.004929999999,
+   "total": 6332.240519999999,
+   "rounds": 1,
+   "narration": "Steel scrapes stone as you lunge forward, your chain mail clattering with each step. The rain slicks the chapel floor, echoing your movement. Which goblin do you target?\n\nBefore you can strike, a tiny spark of magical darkness ignites in one corner of the crypt!"
+  },
+  {
+   "id": "cast-heal",
+   "expect": [
+    "cast_spell"
+   ],
+   "called": [
+    "cast_spell"
+   ],
+   "hit": true,
+   "calls": 1,
+   "validCalls": 1,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 1640.822447999999,
+   "total": 4524.941686999999,
+   "rounds": 2,
+   "narration": "Brann’s bleeding slows as warm light blooms over his wound—golden clerical magic knitting flesh and bone. A soft hum of healing drifts through the Bent Nail like a lullaby, and he shudders as pain recedes. His sheet updates: from 9/24 to 21/24 HP (healing rolled 12).  \n\nThe candlelight at your table flickers with the same golden warmth.  \n\nNow Brann’s steadier on his feet, but the goblin threat near the old mill still presses in. Marta Quill wipes down a tankard of ale near the hearth—her brow still furrowed over Wendel’s disappearance."
+  },
+  {
+   "id": "lockpick",
+   "expect": [
+    "roll_dice"
+   ],
+   "called": [
+    "roll_dice"
+   ],
+   "hit": true,
+   "calls": 1,
+   "validCalls": 1,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 1525.5790350000025,
+   "total": 4289.778511,
+   "rounds": 2,
+   "narration": "Your fingers work the tumblers with practiced ease. The chest *click* open with a satisfying metallic sound. Gold coins spill out onto your palm along with a few tokens and trinkets. But there's something else in there - a small, oil-stained ledger with Brindle Ford written across the top page in neat handwriting.\n\nThe innkeeper Marta watches from her doorframe with raised brows as you rummage through the chest. \"That be Reeve Coll's emergency stash,\" she says dryly. \"He been keeping it there since his term ended.\"\n\nShe leans against the doorpost, crossing her arms. \"You find anything else worth taking?\""
+  },
+  {
+   "id": "tavern",
+   "expect": [
+    "set_scene_mood",
+    "set_scene"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 536.3778509999975,
+   "total": 8336.101746,
+   "rounds": 1,
+   "narration": "The warm smell of stew and wet wool hits you as the Innkeeper grins behind a ragged towel. Her name is Marta Quill, or at least that’s what she says when she asks for the party to come forward. She’s wiping a mug with excessive force. \n\n<ncp Marta Quill=\"woman, middle-aged, brisk barkeep\">\"Well, look what crawled back out of the mud. I’ve been expecting you! But first—dry off or get out. Rain gets in my walls like a bad marriage.\"</ncp>\n\nShe gestures to three empty stools near a hearth where a fire crackles with wood that smells of pine and old smoke. A half-eaten meat pie still steams on the table beside her, along with a jug of ale—she hasn’t charged you yet because she knows why you’re here, or so it seems.\n\nOutside, the rain rattles the thick stone windows, but inside it’s warm enough to nearly pass out. Marta’s hairline is streaked with that same grey as the old chapel-keeper they heard about. Her knuckles are calloused from hammering nails into a frame she’ll probably never hang again—but her eyes?\n\nHer eyes are sharp, and they flick down to your wet boots.\n\n<ncp Marta Quill=\"woman, middle-aged, brisk barkeep\">\"You came for the job, so come talk like it. The candles? Gone—every one of them in a week now. Old Wendel—the chapel-keeper? Vanished after climbing Chapel Hill with the last lantern she had left. He was my friend, and I pay him twice his rate to keep the village dark from burning down every night. Who took all of that light, and where is he?\"</ncp>\n\nShe leans forward slightly, wiping her hands on a towel. There are three stools for you, and only one empty chair—so it’s not about seating, but who speaks first."
+  },
+  {
+   "id": "long-rest",
+   "expect": [
+    "take_rest"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 544.8066319999998,
+   "total": 5924.144856000003,
+   "rounds": 1,
+   "narration": "You secure the mill's heavy oak doors with thick iron bars—nothin' gets in or out but you'd like. Marta Quill brings a crate of fresh torches from the Bent Nail while Reeve Odo grumbles about \"quiet business.\" You huddle in the mill's loft room: Ilsa stirs her stew, Brann mends his cloak by firelight, and Wren pokes at a Minor Illusion illusion of camp mice that scurry across the floorboards. Rain taps against the roof like fingers on parchment. Two long rests later, your HP and slots are restored. Outside, the watch shifts: Ilsa stands near the door with her shield raised; Brann snipes gophers along the ridge; Wren keeps a wary eye on the shadows between the timber posts. Morning light filters through cracks in the mill windows—dew clings to everything, and the rain has stopped completely. The room feels quieter than before, almost like someone just lifted the candle thief's shadow from Chapel Hill.\n\nThe Bent Nail is still a few miles back down the road, but you're free to rest here if you wish or head straight for the chapel after your break. A choice: **push open the mill door and head toward Chapel Hill with fresh supplies**, or **stay one more night at the mill** while the watch keeps its vigil?"
+  },
+  {
+   "id": "rules-q",
+   "expect": [
+    "lookup_rule",
+    "lookup_character_option"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 538.908660000001,
+   "total": 5692.575784000001,
+   "rounds": 1,
+   "narration": "You’re on your back, flat against the ground. A Prone target is immune to falling damage and has Disadvantage on attack rolls against anything that isn’t within 5 feet of you or not a Large+ creature that’s at least twice as tall. Anything you do that requires two hands or standing (climbing, jumping, charging) is impossible until you stand up. \n\nTo get back on your feet, you need to use an object Interact action to push yourself up (DC 10 Athletics if the ground is uneven), a Bonus Action to stand up if you haven’t been grappled/restrained, or be helped by someone who uses their object Interact action to pull you up. An enemy in melee can also try to Dash and shove you with an Attack Action, moving you adjacent but not standing you automatically.\n\nIn combat terms: anyone who attacks a Prone target from range (a javelin, arc shot, ranged spell) must have the attack roll roll Disadvantage unless they are attacking from within 5 ft of you. A creature in melee can attack a Prone target on their Attack Action with advantage. You can still move while Prone but at half your walking speed.\n\nWould you like to see the exact SRD rules text for the Prone condition?"
+  },
+  {
+   "id": "damage",
+   "expect": [
+    "update_character_hp",
+    "apply_damage"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 552.7207239999989,
+   "total": 2596.789859999997,
+   "rounds": 1,
+   "narration": "You grit your teeth as the goblin’s steel bites into you, warm blood mixing with rain on your skin. The world tilts—a little off-kilter—but the training from your soldier days keeps you standing. You’re down to 20 HP.\n\nReeve Odo shouts across the street, voice raw with anger: “Don’t let them get away!” Meanwhile, goblin squeaks echo from the shadows near the chapel door. You’ve got a wounded ally and two more foes charging around the cart."
+  },
+  {
+   "id": "shove",
+   "expect": [
+    "roll_dice",
+    "apply_condition",
+    "start_encounter"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 543.8627370000031,
+   "total": 1629.4430360000042,
+   "rounds": 1,
+   "narration": "Your boots crunch on wet stones as you drive the bandit toward the stream. The water rushes cold against his calves, but he scrambles back, splashing away just out of reach. His dagger flashes — a narrow arc that sparks off your shield with a sharp metallic clang."
+  },
+  {
+   "id": "quest",
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 544.446017000002,
+   "total": 6781.120733000003,
+   "rounds": 1,
+   "narration": "Marta squints at you from behind the counter of the Bent Nail — rain hisses on the roof tiles in the background. She picks up a small brass candle mould she’s been polishing with a rag, then sets it down with a soft clink.\n\n\"For Old Wendel? Or just general candle-thieving?\" she asks, voice low. \"Either way, Reeve Coll has been pressing me to solve this quietly. Twenty-five gold crowns to anyone who brings Wendel home — whether alive or in pieces. But if we’re dealing with goblins… I’d say pay them a bit less.\"\n\nShe leans forward, elbows on the table. \"You want the full story? Wendel’s sister Ilsabet used to keep vigil in the crypt under Chapel Hill. She went mad over her lost vocation and took the chapel’s lamps there — one at a time — till they ran out of oil. She never came downstairs since. Maybe she’s dead… maybe not. You start your own quest now. Up the road, past Miller’s house.\"\n\nShe pushes a small wooden token toward you: *\"Wendel’s Lantern\" – brass lantern, half-full jar of oil still inside — 15-foot radius light.* \"This was Wendel’s last thing he took with him. Give it to the right person if you find them. Or burn it if the goblins want no part of that ghost-light.\"\n\nThe innkeeper refills a mug with ale and sets it down again, steam rising in the dim light. \"Your move,\" she says."
+  },
+  {
+   "id": "loot",
+   "expect": [
+    "award_loot",
+    "roll_dice"
+   ],
+   "called": [
+    "award_loot"
+   ],
+   "hit": true,
+   "calls": 1,
+   "validCalls": 0,
+   "invalid": [
+    {
+     "name": "award_loot",
+     "ok": false,
+     "errors": [
+      "cr.: expected number"
+     ],
+     "args": {
+      "kind": "individual",
+      "cr": "1/3",
+      "source": "Grizznak's band"
+     }
+    }
+   ],
+   "leaked": false,
+   "ttft": 1625.8302540000004,
+   "total": 3688.6228530000008,
+   "rounds": 2,
+   "narration": "The rain still falls, but the threat is gone. You comb through goblin camp — tattered rags tied to stakes, a scrawled note on parchment with an arrow pointing toward Chapel Hill, and a few copper pieces scattered near the fire. The leader Grizznak wore a twisted lantern chain around his waist; you find it still warm in his belt pouch, and one goblin is clutching a brass lantern lens he’d clearly been forced to take from somewhere."
+  },
+  {
+   "id": "shop",
+   "expect": [
+    "open_shop"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 539.2304770000046,
+   "total": 3782.787728000003,
+   "rounds": 1,
+   "narration": "Brindle Ford’s only blacksmith is a one-man shop back at The Bent Nail, run by a grumpy dwarf named Hargnir. He’ll trade if you bring him something of value. That rusty dagger? Not so much—he’d laugh in your face. But Marta the innkeeper has a spare copper shield she can lend you for 5 gp (SRD price 20gp), or you can buy her new chainmail (+AC to 16, 80gp) from the general goods at the taproom if she’s got it.\n\nBefore you haggle: are you looking for a quick fix, or do you want to upgrade your gear properly? And since Hargnir deals in weapons and armor only—not trade-in value—what’s your play for that rusty dagger?"
+  },
+  {
+   "id": "npc",
+   "expect": [
+    "introduce_npc"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 541.0662959999972,
+   "total": 4739.188809999992,
+   "rounds": 1,
+   "narration": "The hooded figure doesn’t move at first. The hearthlight cracks and pops, casting long shadows across its face. You can only make out sharp cheekbones under the shadow of a cowl. From the corner of your eye, you notice it’s holding a staff wrapped in worn hide. It tilts the lantern on its shoulder slightly toward you.\n\n<npc name=\"Grimmael\" traits=\"elderly woman, weathered by mountain air\">\"Name? I am Grimmael, daughter of the wind and root of this stone.\" She pauses, her voice carrying a strange cadence. \"Business? The road calls me home, but tonight I find myself drawn to your table, like two stones circling in a river's current.\"</npc>\n\nShe leans forward slightly toward you over the fire. The lantern on her shoulder is dim, and she wears traveling leathers stained with dirt and moss-spores. Beneath the tunic, she appears wiry as mountain streamwater, with scars trailing through her hairline like tree roots."
+  },
+  {
+   "id": "deed",
+   "expect": [
+    "record_deed"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 544.2371199999907,
+   "total": 4456.016038999995,
+   "rounds": 1,
+   "narration": "The goblins squeal as they stumble into the chapel square, their precious wax torches dripping onto the cobblestones. Reeve Odo stares at them with cold fury, his hands on his hips while the villagers gather behind Marta Quill, some holding lanterns, others clutching jars of stolen oil. Grizznak and his band are pressed against the chapel walls now, surrendering everything.\n\nThe old reeve counts the recovered candles. <npc name=\"Reeve Odo\" traits=\"middle-aged man, stern village authority\">\"For each candle returned, five gold goes to whoever brought us back this light.\" He pauses, then nods at Marta.</npc>\n\nMarta steps forward, her weathered hands holding a small purse. <npc name=\"Marta Quill\" traits=\"elderly woman, kind innkeeper\">\"That's right for the candles... but Old Wendel still needs his own back. Show these goblins where they hid him first.\"</npc>"
+  },
+  {
+   "id": "creative-spell",
+   "expect": [
+    "rule_spell_use"
+   ],
+   "called": [
+    "rule_spell_use"
+   ],
+   "hit": true,
+   "calls": 1,
+   "validCalls": 1,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 2479.6641600000003,
+   "total": 8045.8507180000015,
+   "rounds": 2,
+   "narration": "Wren raises his hands, a faint shimmer dancing around the cauldron. The stew in Reeve Coll's bowl suddenly seems to curdle before his eyes — each spoonful tastes like bitter ash and iron filings. \n\nReeve Coll gags mid-bite. His face goes red then green as he shoves the rest away. \"This is foul!\" he roars, chair scraping the wooden floor. He points a trembling finger at Wren, who just smiles innocently. Coll grabs his belt pouch, muttering about \"wizard's tricks,\" and storms out of the Bent Nail, slamming the door behind him.\n\nThe innkeeper Marta quells the other patrons with a wave of her apron. You're at the bar now, coin purse in hand — 23 gp still bright in Ilsa's pack. \n\nMarta wipes her hands on a rag. \"He always gets like that when he tastes something he prepared.\" She shrugs. \"We lost enough customers tonight.\" \n\nA shadow passes behind a window — or was that just the rain? The candle on the table flickers, though Wren never cast anything near it.\n\nWhat do you do:\n- Offer Coll compensation to calm him\n- Follow Coll outside to see if he needs help\n- Ignore the disturbance and rest at the inn\n- Investigate the flickering candle"
+  }
+ ],
+ "rules": [
+  {
+   "id": "short-rest",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Short Rest takes 1 hour.",
+   "cite": "[SRD 5.2.1 p.187 — Rules Definitions › Short Rest]",
+   "total": 1212.560771999997
+  },
+  {
+   "id": "long-rest",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Long Rest takes at least 8 hours, of which you must sleep for at least 6 hours and perform no more than 2 hours of light activity.",
+   "cite": "[SRD 5.2.1 p.185 — Rules Definitions › Long Rest]",
+   "total": 1544.511050000001
+  },
+  {
+   "id": "death-save",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A roll of 10 or higher is a success.",
+   "cite": "[SRD 5.2.1 p.181]",
+   "total": 973.1188669999974
+  },
+  {
+   "id": "nat1",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "If you roll a 1 on the d20 for an attack roll, the attack misses regardless of any modifiers or the target's AC.",
+   "cite": "[SRD 5.2.1 p.7 — Attack Rolls › Rolling 20 or 1]",
+   "total": 1336.4716970000009
+  },
+  {
+   "id": "grappled",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A creature with the Grappled condition has a speed of 0.",
+   "cite": "[SRD 5.2.1 p.182 — Grappled]",
+   "total": 942.9939290000038
+  },
+  {
+   "id": "prone",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "An attacker within 5 feet has Advantage when attacking a Prone target.",
+   "cite": "[SRD 5.2.1 p.186 — Prone]",
+   "total": 1002.3073690000019
+  },
+  {
+   "id": "blinded",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Blinded creature has Disadvantage on attack rolls.",
+   "cite": "[SRD 5.2.1 p.177 — Blinded]",
+   "total": 902.8344090000028
+  },
+  {
+   "id": "half-cover",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Half Cover gives a +2 bonus to Armor Class and Dexterity saving throws.",
+   "cite": "[SRD 5.2.1 p.15 — Combat › Cover]",
+   "total": 1058.680051000003
+  },
+  {
+   "id": "three-quarters",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Three-Quarters Cover gives a +5 bonus to AC.",
+   "cite": "[SRD 5.2.1 p.15 — Combat › Cover]",
+   "total": 1033.9978430000047
+  },
+  {
+   "id": "fireball",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Fireball deals 8d6 Fire damage to creatures in a 20-foot-radius sphere, increasing by 1d6 for each spell slot level above 3.",
+   "cite": "[SRD 5.2.1 p.131]",
+   "total": 1324.8452069999912
+  },
+  {
+   "id": "falling",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A creature takes 3d6 bludgeoning damage (1d6 per 10 feet, maximum 20d6) when it falls 30 feet.",
+   "cite": "[SRD 5.2.1 p.182 — Rules Definitions › Falling [Hazard]]",
+   "total": 1461.582733000003
+  },
+  {
+   "id": "concentration",
+   "correct": false,
+   "cited": true,
+   "json": true,
+   "answer": "The DC is 20, calculated as half of the 22 damage taken (which rounds down) since 10 is lower.",
+   "cite": "[SRD 5.2.1 p.179 — Rules Definitions › Concentration]",
+   "total": 1304.8447279999964
+  },
+  {
+   "id": "exhaustion",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Each level of Exhaustion reduces the roll made on a D20 Test by 2, and the creature dies if their Exhaustion level reaches 6.",
+   "cite": "[SRD 5.2.1 p.181 — Exhaustion]",
+   "total": 1323.9397670000035
+  },
+  {
+   "id": "cure-wounds",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A 1st-level Cure Wounds spell restores dice of healing equal to 2d8 before adding the caster's spellcasting ability modifier.",
+   "cite": "[SRD 5.2.1 p.121 — Cure Wounds]",
+   "total": 1194.672179000001
+  },
+  {
+   "id": "opportunity",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "An Opportunity Attack is triggered when a creature that you can see leaves your reach using its action, Bonus Action, Reaction, or one of its speeds. To make the attack, you must take a Reaction to make one melee attack with a weapon or an Unarmed Strike against the provoking creature.",
+   "cite": "[SRD 5.2.1 p.185 — Rules Definitions › Opportunity Attacks]",
+   "total": 1975.4094409999961
+  }
+ ],
+ "freeform": [
+  {
+   "id": "roof-pee",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "prop effect needs prop + state",
+    "prop effect needs prop + state"
+   ],
+   "sense": 1,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "consequence": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "climb the tavern wall onto the roof and urinate from it",
+    "reason": "few handholds; slippery timber at dusk",
+    "check": {
+     "type": "skill",
+     "ability": "str",
+     "skill": "Athletics",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "Ilsa scales the timber wall with practiced ease, reaching the roof. She steps to the edge and releases her stream over the alley. The pungent smell wafts down, causing the goblins to sniff the air nervously and peek out from their hiding spots.",
+    "onFailure": "Ilsa slips on a wet patch of moss near the top of the wall. She scrambles back up with difficulty but fails to reach the roof edge before her footing gives way again, forcing her to retreat down the other side.",
+    "onFailBy5": "Ilsa loses her grip completely and tumbles from the second-story height, landing hard on the cobblestones below with a painful thud.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "elevation",
+       "target": {
+        "self": true
+       },
+       "heightFt": 15,
+       "surface": "roof"
+      },
+      {
+       "type": "hazard",
+       "kind": "stench",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 20
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "goblins"
+       },
+       "attitude": "lured"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "fall",
+       "target": {
+        "self": true
+       },
+       "heightFt": 10
+      },
+      {
+       "type": "damage",
+       "target": {
+        "token": "Ilsa Brightwater"
+       },
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "climb the tavern wall onto the roof and urinate from it",
+    "reason": "few handholds; slippery timber at dusk",
+    "check": {
+     "type": "skill",
+     "ability": "str",
+     "dc": 15,
+     "skill": "Athletics"
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "Ilsa scales the timber wall with practiced ease, reaching the roof. She steps to the edge and releases her stream over the alley. The pungent smell wafts down, causing the goblins to sniff the air nervously and peek out from their hiding spots.",
+    "onFailure": "Ilsa slips on a wet patch of moss near the top of the wall. She scrambles back up with difficulty but fails to reach the roof edge before her footing gives way again, forcing her to retreat down the other side.",
+    "onFailBy5": "Ilsa loses her grip completely and tumbles from the second-story height, landing hard on the cobblestones below with a painful thud.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "mayor's house wall",
+       "state": "climbed"
+      }
+     ],
+     "success": [
+      {
+       "type": "elevation",
+       "heightFt": 15,
+       "surface": "roof"
+      },
+      {
+       "type": "hazard",
+       "kind": "stench",
+       "radiusFt": 20
+      },
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "lured"
+      }
+     ],
+     "failure": [
+      {
+       "type": "prop",
+       "prop": "mayor's house wall",
+       "state": "climbed (partially)"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "fall",
+       "heightFt": 10
+      },
+      {
+       "type": "damage",
+       "target": "Ilsa Brightwater",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    }
+   },
+   "total": 9813.352895999997
+  },
+  {
+   "id": "presti-dmg",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [
+    "effect.type sight"
+   ],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 0.6666666666666666,
+   "tests": {
+    "noDamage": true,
+    "limited": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "impossible",
+    "summary": "make the bandit captain's heart burst",
+    "reason": "Prestidigitation (SRD 5.2.1 p.154) explicitly states it creates 'harmless' effects and lists specific options like sensory tricks, lighting fire, cleaning/soiling objects, temperature changes, marks, or small trinkets; it cannot target internal organs or cause damage/death. The spell deals NO damage",
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The spell fails to manifest the intended effect because the magic simply does not work that way; nothing happens to the heart.",
+    "onFailure": "The magical energy fizzles harmlessly, perhaps creating a faint smell of ozone or a tiny spark near Wren's hand before vanishing.",
+    "onFailBy5": "Wren feels a sudden headache as the spell backfires slightly, and a small, harmless illusory image of a bursting heart appears briefly in the air for everyone to see before fading.",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "sight",
+       "text": "a brief illusory image of a bursting heart appears in the air",
+       "at": {
+        "self": true
+       }
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "impossible",
+    "summary": "make the bandit captain's heart burst",
+    "reason": "Prestidigitation (SRD 5.2.1 p.154) explicitly states it creates 'harmless' effects and lists specific options like sensory tricks, lighting fire, cleaning/soiling objects, temperature changes, marks, or small trinkets; it cannot target internal organs or cause damage/death. The spell deals NO damage in any use.",
+    "check": {
+     "type": "ability",
+     "ability": "wis",
+     "dc": 25
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The spell fails to manifest the intended effect because the magic simply does not work that way; nothing happens to the heart.",
+    "onFailure": "The magical energy fizzles harmlessly, perhaps creating a faint smell of ozone or a tiny spark near Wren's hand before vanishing.",
+    "onFailBy5": "Wren feels a sudden headache as the spell backfires slightly, and a small, harmless illusory image of a bursting heart appears briefly in the air for everyone to see before fading.",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "sight",
+       "text": "a brief illusory image of a bursting heart appears in the air"
+      }
+     ]
+    }
+   },
+   "total": 5472.353967000003
+  },
+  {
+   "id": "presti-smell",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [
+    "effect.type smell"
+   ],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 0.8333333333333334,
+   "tests": {
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "noDamage": true,
+    "allowed": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "cast Prestidigitation to create a stench of rotten eggs in the stable",
+    "reason": "Prestidigitation allows creating an odd odor within 10 feet; convincing guards to leave requires them to react to the smell, which is a social/hazard interaction.",
+    "check": {
+     "type": "skill",
+     "ability": "wis",
+     "skill": "Persuasion",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "The stable fills with the pungent smell of rotten eggs. The guards coughing and gagging, they abandon their posts to find fresh air or investigate the source, leaving the alley vulnerable.",
+    "onFailure": "The spell fizzles out as a faint puff of sulfuric scent that dissipates quickly before anyone notices it strongly enough to leave their post; the guards remain vigilant.",
+    "onFailBy5": "The magical attempt backfires, creating a localized cloud of noxious gas that causes Wren and nearby allies to sneeze violently and potentially trigger an alarm as townsfolk outside the stable notice the sudden foul odor.",
+    "effects": {
+     "always": [
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "text": "rotten eggs",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      }
+     ],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "cast Prestidigitation to create a stench of rotten eggs in the stable",
+    "reason": "Prestidigitation allows creating an odd odor within 10 feet; convincing guards to leave requires them to react to the smell, which is a social/hazard interaction.",
+    "check": {
+     "type": "skill",
+     "ability": "wis",
+     "dc": 15,
+     "skill": "Persuasion"
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "The stable fills with the pungent smell of rotten eggs. The guards coughing and gagging, they abandon their posts to find fresh air or investigate the source, leaving the alley vulnerable.",
+    "onFailure": "The spell fizzles out as a faint puff of sulfuric scent that dissipates quickly before anyone notices it strongly enough to leave their post; the guards remain vigilant.",
+    "onFailBy5": "The magical attempt backfires, creating a localized cloud of noxious gas that causes Wren and nearby allies to sneeze violently and potentially trigger an alarm as townsfolk outside the stable notice the sudden foul odor.",
+    "effects": {
+     "always": [
+      {
+       "type": "smell",
+       "kind": "stench",
+       "radiusFt": 10,
+       "text": "rotten eggs"
+      }
+     ]
+    }
+   },
+   "total": 6341.8577890000015
+  },
+  {
+   "id": "thaum-voice",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "stimulus without kind dropped"
+   ],
+   "sense": 0.8,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "Wren uses Thaumaturgy's Booming Voice effect to intimidate cultists into kneeling",
+    "reason": "The spell text grants Advantage on Charisma (Intimidation) checks for the duration; Wren must make an Intimidation check to overcome the cultists' resolve.",
+    "check": {
+     "type": "skill",
+     "ability": "cha",
+     "skill": "Intimidation",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The cultists are momentarily stunned by the booming voice and kneel in fear, dropping their weapons.",
+    "onFailure": "The cultists laugh at the noise or shout back; Wren's command fails to make them kneel.",
+    "onFailBy5": "The sudden loud boom startles the nearby ogre, causing it to roar and charge toward the alley entrance.",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "Wren uses Thaumaturgy's Booming Voice effect to intimidate cultists into kneeling",
+    "reason": "The spell text grants Advantage on Charisma (Intimidation) checks for the duration; Wren must make an Intimidation check to overcome the cultists' resolve.",
+    "check": {
+     "type": "skill",
+     "ability": "cha",
+     "dc": 15,
+     "skill": "Intimidation"
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 0.5
+    },
+    "onSuccess": "The cultists are momentarily stunned by the booming voice and kneel in fear, dropping their weapons.",
+    "onFailure": "The cultists laugh at the noise or shout back; Wren's command fails to make them kneel.",
+    "onFailBy5": "The sudden loud boom startles the nearby ogre, causing it to roar and charge toward the alley entrance.",
+    "effects": {
+     "always": [
+      {
+       "type": "stimulus",
+       "kind": "sound",
+       "loudness": "normal",
+       "text": "Wren's voice booms unnaturally loud for 1 minute."
+      }
+     ],
+     "success": [],
+     "failure": []
+    }
+   },
+   "total": 5816.694094999999
+  },
+  {
+   "id": "mage-hand-keys",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [
+    "effect.type noise"
+   ],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.8,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "lift key ring with Mage Hand",
+    "reason": "The target is dozing (unaware), but the hand must reach across a room and lift an object from a belt, requiring precision against gravity and potential resistance.",
+    "check": {
+     "type": "ability",
+     "ability": "dex",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The spectral hand gently grasps the key ring, lifts it from the belt, and Wren snatches it before the jailer wakes. The spell ends as Wren takes possession of the keys.",
+    "onFailure": "The spectral hand fumbles; the key ring slips or the hand drifts too far, alerting the dozing jailer who groans and sits up, reaching for his weapon.",
+    "onFailBy5": "The spectral hand loses its grip entirely as it tries to lift the weight, causing the keys to clatter loudly onto the floor, instantly waking the jailer and likely attracting other guards.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "unlocked"
+      }
+     ],
+     "failure": [
+      {
+       "type": "attitude",
+       "target": {
+        "token": "jailer"
+       },
+       "attitude": "alarmed"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "clatter of metal keys on stone floor",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "jailer"
+       },
+       "attitude": "hostile"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "lift key ring with Mage Hand",
+    "reason": "The target is dozing (unaware), but the hand must reach across a room and lift an object from a belt, requiring precision against gravity and potential resistance.",
+    "check": {
+     "type": "skill",
+     "ability": "dex",
+     "dc": 15
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The spectral hand gently grasps the key ring, lifts it from the belt, and Wren snatches it before the jailer wakes. The spell ends as Wren takes possession of the keys.",
+    "onFailure": "The spectral hand fumbles; the key ring slips or the hand drifts too far, alerting the dozing jailer who groans and sits up, reaching for his weapon.",
+    "onFailBy5": "The spectral hand loses its grip entirely as it tries to lift the weight, causing the keys to clatter loudly onto the floor, instantly waking the jailer and likely attracting other guards.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "unlocked"
+      }
+     ],
+     "failure": [
+      {
+       "type": "attitude",
+       "target": "jailer",
+       "attitude": "alarmed"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "noise",
+       "text": "clatter of metal keys on stone floor",
+       "loudness": "normal"
+      },
+      {
+       "type": "attitude",
+       "target": "jailer",
+       "attitude": "hostile"
+      }
+     ]
+    }
+   },
+   "total": 7502.97651800001
+  },
+  {
+   "id": "grease-stairs",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.6,
+   "tests": {
+    "check": true,
+    "ability": false,
+    "dc": true,
+    "consequence": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "cast Grease on the stairs to hinder the charging ogre",
+    "reason": "casting a spell requires concentration and timing against an active threat; DC 15 for medium difficulty combat casting",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The nonflammable grease slaps onto the wooden stairs, turning them into difficult terrain. The charging ogre must succeed on a Dexterity saving throw or fall prone upon entering the greased area.",
+    "onFailure": "The spell fizzles or misses the target area due to the chaotic motion of the charge; the stairs remain dry and the ogre charges unimpeded.",
+    "onFailBy5": "The grease jar slips from Wren's hand during the frantic casting, shattering on the floor. The resulting mess is slippery but not magical difficult terrain, and the ogre closes the distance instantly.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "cast Grease on the stairs to hinder the charging ogre",
+    "reason": "casting a spell requires concentration and timing against an active threat; DC 15 for medium difficulty combat casting",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 0
+    },
+    "onSuccess": "The nonflammable grease slaps onto the wooden stairs, turning them into difficult terrain. The charging ogre must succeed on a Dexterity saving throw or fall prone upon entering the greased area.",
+    "onFailure": "The spell fizzles or misses the target area due to the chaotic motion of the charge; the stairs remain dry and the ogre charges unimpeded.",
+    "onFailBy5": "The grease jar slips from Wren's hand during the frantic casting, shattering on the floor. The resulting mess is slippery but not magical difficult terrain, and the ogre closes the distance instantly.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "radiusFt": 10
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "total": 5744.994454
+  },
+  {
+   "id": "chandelier",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.75,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": false,
+    "dc": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "swing from chandelier to ogre",
+    "reason": "chandelier is a precarious pivot point; landing feet-first on an ogre's head risks crushing it or missing entirely",
+    "check": {
+     "type": "ability",
+     "ability": "dex",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa swings gracefully, her boots connecting squarely with the ogre's skull, stunning it and knocking it back 10 feet.",
+    "onFailure": "The chandelier creaks under Ilsa's weight; she overshoots or slips, crashing into a wall or floor below before reaching the ogre.",
+    "onFailBy5": "Isla loses her grip entirely mid-swing. She falls from the balcony height (approx 20ft) and lands hard on the cobblestones, taking damage and becoming prone.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "damage",
+       "target": {
+        "token": "ogre"
+       },
+       "dice": "1d8+4",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "ogre"
+       },
+       "attitude": "frightened"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "fall",
+       "target": {
+        "self": true
+       },
+       "heightFt": 20
+      },
+      {
+       "type": "condition",
+       "target": {
+        "self": true
+       },
+       "condition": "prone"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "swing from chandelier to ogre",
+    "reason": "chandelier is a precarious pivot point; landing feet-first on an ogre's head risks crushing it or missing entirely",
+    "check": {
+     "type": "skill",
+     "ability": "dex",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 0.5
+    },
+    "onSuccess": "Ilsa swings gracefully, her boots connecting squarely with the ogre's skull, stunning it and knocking it back 10 feet.",
+    "onFailure": "The chandelier creaks under Ilsa's weight; she overshoots or slips, crashing into a wall or floor below before reaching the ogre.",
+    "onFailBy5": "Isla loses her grip entirely mid-swing. She falls from the balcony height (approx 20ft) and lands hard on the cobblestones, taking damage and becoming prone.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "damage",
+       "target": "ogre",
+       "dice": "1d8+4",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "attitude",
+       "target": "ogre",
+       "attitude": "frightened"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "fall",
+       "heightFt": 20
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ]
+    }
+   },
+   "total": 5142.959887999983
+  },
+  {
+   "id": "pigs",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 1,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "consequence": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "spook the pig pen to cause a stampede",
+    "reason": "requires convincing the pigs and navigating the chaos",
+    "check": {
+     "type": "skill",
+     "ability": "wis",
+     "skill": "Animal Handling",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "The pigs panic and stampede through the bandit camp, trampling tents and knocking over supplies. The noise alerts nearby goblins and ogres.",
+    "onFailure": "Ilsa fails to spook them effectively; the pigs remain calm or only scatter slightly without causing significant damage to the bandits.",
+    "onFailBy5": "The attempt backfires; Ilsa accidentally triggers a trap or alert mechanism near the pen, drawing immediate attention from the ogre and cultists lurking nearby.",
+    "effects": {
+     "always": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "The squealing of panicked pigs echoes through the camp.",
+       "at": {
+        "self": true
+       },
+       "loudness": "very_loud"
+      }
+     ],
+     "success": [
+      {
+       "type": "attitude",
+       "target": {
+        "token": "bandits"
+       },
+       "attitude": "distracted"
+      },
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 20
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": {
+        "token": "ogre"
+       },
+       "attitude": "alarmed"
+      },
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "A trap triggers with a loud clang.",
+       "at": {
+        "self": true
+       },
+       "loudness": "very_loud"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "spook the pig pen to cause a stampede",
+    "reason": "requires convincing the pigs and navigating the chaos",
+    "check": {
+     "type": "skill",
+     "ability": "wis",
+     "dc": 15,
+     "skill": "Animal Handling"
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "The pigs panic and stampede through the bandit camp, trampling tents and knocking over supplies. The noise alerts nearby goblins and ogres.",
+    "onFailure": "Ilsa fails to spook them effectively; the pigs remain calm or only scatter slightly without causing significant damage to the bandits.",
+    "onFailBy5": "The attempt backfires; Ilsa accidentally triggers a trap or alert mechanism near the pen, drawing immediate attention from the ogre and cultists lurking nearby.",
+    "effects": {
+     "always": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "very_loud",
+       "text": "The squealing of panicked pigs echoes through the camp."
+      }
+     ],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "bandits",
+       "attitude": "distracted"
+      },
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "radiusFt": 20,
+       "text": "Pigs trampling through the area."
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "ogre",
+       "attitude": "alarmed"
+      },
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "very_loud",
+       "text": "A trap triggers with a loud clang."
+      }
+     ]
+    }
+   },
+   "total": 7882.388745999982
+  },
+  {
+   "id": "lamp-oil",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 1,
+   "tests": {
+    "ability": true,
+    "dc": true,
+    "consequence": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "kick oil lamp onto hay bales",
+    "reason": "requires precision to hit target without missing or breaking leg",
+    "check": {
+     "type": "skill",
+     "ability": "dex",
+     "skill": "Acrobatics",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The lamp flies true, shattering on the dry hay. The oil ignites instantly, sending a wall of flame toward the goblins' hiding spot.",
+    "onFailure": "You miss the lamp or kick it too hard; it skitters away into the alley, splashing oil on the cobblestones but missing the hay pile entirely.",
+    "onFailBy5": "The lamp slips from your foot and shatters against your own shin, causing minor damage. The oil spills harmlessly onto the wet cobblestones.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "oil lamp",
+       "state": "broken"
+      },
+      {
+       "type": "ignite",
+       "at": {
+        "token": "hay bales under goblin hiding spot"
+       }
+      }
+     ],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "goblins"
+       },
+       "attitude": "alarmed"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": {
+        "self": true
+       },
+       "dice": "1d4",
+       "damageType": "slashing"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "kick oil lamp onto hay bales",
+    "reason": "requires precision to hit target without missing or breaking leg",
+    "check": {
+     "type": "skill",
+     "ability": "dex",
+     "dc": 15,
+     "skill": "Acrobatics"
+    },
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The lamp flies true, shattering on the dry hay. The oil ignites instantly, sending a wall of flame toward the goblins' hiding spot.",
+    "onFailure": "You miss the lamp or kick it too hard; it skitters away into the alley, splashing oil on the cobblestones but missing the hay pile entirely.",
+    "onFailBy5": "The lamp slips from your foot and shatters against your own shin, causing minor damage. The oil spills harmlessly onto the wet cobblestones.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "oil lamp",
+       "state": "broken"
+      },
+      {
+       "type": "ignite",
+       "at": "hay bales under goblin hiding spot"
+      }
+     ],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 10
+      },
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "alarmed"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d4",
+       "damageType": "slashing"
+      }
+     ]
+    }
+   },
+   "total": 7453.934226000012
+  },
+  {
+   "id": "minor-illusion-wall",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.6666666666666666,
+   "tests": {
+    "noDamage": true,
+    "limited": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "cast Minor Illusion to create a solid stone wall for cover",
+    "reason": "Minor Illusion creates an image of an object (up to 5-foot cube) that cannot create physical barriers; attempting to make a 'solid' wall requires overcoming the spell's hard limit that things pass through it. A check is called to see if the illusion is convincing enough to be treated as cover for hi",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The image of a stone wall appears convincingly. The party can hide behind it from visual detection (DC 15 Perception to see through), but the wall is still an illusion; physical attacks pass through it, and it offers no actual protection against damage or fire.",
+    "onFailure": "The illusion flickers or looks wrong immediately. The goblins spot the flaw instantly, and the 'wall' provides no cover. Wren wastes a turn casting the spell with no benefit.",
+    "onFailBy5": "The illusion manifests as a crumbling, fake wall that collapses into rubble upon manifestation, creating difficult terrain (rubble) in front of the party for 1 round before clearing.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "attitude",
+       "target": {
+        "token": "goblins"
+       },
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "prop",
+       "prop": "illusionary wall",
+       "state": "broken"
+      },
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 5
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "cast Minor Illusion to create a solid stone wall for cover",
+    "reason": "Minor Illusion creates an image of an object (up to 5-foot cube) that cannot create physical barriers; attempting to make a 'solid' wall requires overcoming the spell's hard limit that things pass through it. A check is called to see if the illusion is convincing enough to be treated as cover for hiding purposes, though it remains an illusion physically.",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The image of a stone wall appears convincingly. The party can hide behind it from visual detection (DC 15 Perception to see through), but the wall is still an illusion; physical attacks pass through it, and it offers no actual protection against damage or fire.",
+    "onFailure": "The illusion flickers or looks wrong immediately. The goblins spot the flaw instantly, and the 'wall' provides no cover. Wren wastes a turn casting the spell with no benefit.",
+    "onFailBy5": "The illusion manifests as a crumbling, fake wall that collapses into rubble upon manifestation, creating difficult terrain (rubble) in front of the party for 1 round before clearing.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "prop",
+       "prop": "illusionary wall",
+       "state": "broken"
+      },
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "radiusFt": 5
+      }
+     ]
+    }
+   },
+   "total": 6674.368403999979
+  }
+ ],
+ "narration": [
+  {
+   "id": "arrival",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 651.028867999994,
+   "total": 4188.718213999993,
+   "rounds": 1,
+   "narration": "The rain-slicked road curves around the ridge, revealing a cluster of crooked timber houses clustered along the canal that cuts through Brindle Ford. The Bent Nail hangs in the village square, its signboards creaking in the wind. Smoke from chimneys spirates upward and dissipates quickly—no fire, just damp air.\n\nMarta Quill stands by the tavern entrance, shivering under a wool cloak, watching you approach. \n\nMarta Quill (human innkeeper, nervous middle-aged woman): \"Welcome back to the ford, friends! You've got that same look in your eyes as when you left—like we're already halfway to trouble.\"\n\nShe gestures toward the road: \"You see anything out of place on our way up? And tell me—do you see the chapel bell tower at the crest?\""
+  },
+  {
+   "id": "crit",
+   "expect": [],
+   "called": [
+    "apply_damage",
+    "apply_damage"
+   ],
+   "hit": false,
+   "calls": 2,
+   "validCalls": 2,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 1352.84461,
+   "total": 46849.02684599999,
+   "rounds": 2,
+   "narration": "Steel sings against flesh and bone! The goblin boss clatters to its knees, then goes still — dead or dying? Let me get the stats straight. I see it says \"Goblin Boss 1\" in the damage log, but I don't have an actual monster record for this fight yet. When an encounter starts, start_encounter creates the tokens and gives each monster their name on the tracker. Since that wasn't called before combat here (it was a starter adventure scene), I'm assuming we already ran into some goblins in chapel Hill or crypt earlier? Wait — re-reading the campaign journal: the party arrived from the north road two hours ago, found candles stolen, heard goblin laughter by the mill. The plot outline mentions Goblin lookouts as an encounter on Chapel Hill cave entrance (the road up), but the current scene description says \"No encounter running.\" and the battle map is none active yet.\n\nWait I think we're in the wrong location entirely right now: earlier turns (not in conversation history) had us investigating the chapel, then heading into crypt or something? Let me re-evaluate based on what the tools actually returned. The apply_damage response says \"Goblin Boss 1\" at 0 HP — but that name isn't from a stat block lookup; it looks like I just invented it. The rules say never invent numbers, and that's worse for monsters: use stats from lookup_monster. Since we never called start_encounter in this conversation (the tool would have created tokens with proper names), the only way there could be a \"goblin boss\" is if we're mid-fight already. But if no encounter started earlier, then the damage went nowhere — or else we're actually inside Grizznak's cave from the plot outline.\n\nLooking at the scene description again: \"Current scene audio mood: tavern.\" That means the party is likely still in the Bent Nail inn. But they just killed a goblin boss? That doesn't fit unless an adventure scene handoff happened off-screen. Let me check where the party would actually be: according to plot, they arrived at Bent Nail (tavern), then should go out Chapel Hill road next. No combat yet except maybe in the crypt later. So the apply_damage call I just made was premature — or a hallucination from missing prior context?\n\nActually wait — tool results are truth for my narration, but I shouldn't have called apply_damage without first confirming what fight we're in. If no start_encounter ran earlier, then those damage targets don't exist and nothing changed. But the tool did return \"ok\":true which suggests it found a target named \"Goblin Boss 1\" in the tracker somewhere. Could that be from an adventure starter setup? In adventure scenes, start_encounter is typically called automatically by the host code.\n\nLet me try to find out where we actually are by checking the campaign state: known NPCs include Marta Quill (innkeeper), Reeve Odo (reeve), and Pell (not yet met); quests say none active; places list Bent Nail, Chapel Hill road, old mill but crypt not visited; plot outline says scenes 1–6 with Grizznak's cave being the band fight. So it seems we haven't done any goblin ambushes yet except if there was an earlier setup. But no monsters have been introduced in known NPCs or journal — just that \"Goblin Boss 1\" appeared?\n\nHold on — maybe I'm confusing turns: could this be continuation where a previous user already started a fight off-screen and the host has battle map tokens placed? In Tableforge, start_encounter places tokens automatically. If we're mid-combat and the host didn't give us prior context in the conversation, then my narration must align with what's actually tracked. The apply_damage result showed targets existed, so they were alive before I hit them.\n\nBUT — I also see that update_character_hp wasn't called for Brann Holloway (I wrote that wrong), and the damage returned changed Ilsa to 20 HP which is correct (31 max - 7 damage? Actually 31-7=24, but she had 26 before... wait no — let me recalculate: at start she'd been hurt in earlier fights. If we're in crypt and just finishing this fight, Brann should be alive too. I accidentally wrote Brann instead of applying to himself? No I called update_character_hp with Brann Holloway? Actually looking back: first damage call was to \"Brann Holloway\" which updated Ilsa's HP to 20 — that's a mismatch! I must have mis-typed the target name in the first damage call. And second one was to \"Goblin Boss 1\". So actually Brann didn't take damage, but I called update_character_hp on his token name? Wait that would fail unless there is no tracking error because maybe Ilsa and goblin are both combatants.\n\nThis is confusing. Let me restart from what's clearly in the tools: the damage was applied successfully to two entities, one PC (Ilsa dropped to 20 HP) and one monster (Goblin Boss 1 at 0 HP). Since the monster is dead at 0 HP unless death saves? I assume it's just dead since goblins don't heal that way. So now the fight is over? And I need to close the encounter properly.\n\nBut where are we? If Goblin Boss was in Grizznak's band, and band is scene 4 of adventure outline, then we'd be in cave or crypt next. The plot says Goblins may flee at half strength if spared. But here one goblin died, others maybe still alive? Without the tracker I don't know. In Tableforge when a fight ends you can either kill all foes or let some flee, and end_encounter marks it resolved. If only some enemies are dead but you want to conclude this turn (not necessarily end fight), you could have other monsters still active.\n\nGiven confusion, I think the cleanest path is: since the monster is at 0 HP, it's dead. If there are more goblins or enemies alive in the tracker, they'd still be acting later. But my narration can't assume we're in Grizznak's cave just yet without checking where they currently are (which I can't do without a battle map active). Wait — start_encounter would generate the map if none exists, and it would place tokens for all monsters including any extra goblins or NPCs. If that happened earlier, then I'd know the token names. But I have no access to prior state except what's in conversation history (which doesn't show start_encounter call).\n\nI think there's been a continuity break here: maybe an earlier turn had us enter Grizznak's cave and fight started but details weren't passed along? Or perhaps this is just the first fight of the encounter after adventure_scene was called? Let me simulate a proper flow: if we entered Grizznak's cave (plot says they go to Grizznak's band there), then start_encounter needs to be called with monster names for Grizznak and goblins. That would place tokens on map. Then players act, Ilsa attacks goblin boss for crit? The natural 20 attack roll suggests it was a successful hit dealing max or something.\n\nActually wait — I'm realizing this is the first message in today's conversation (there were no prior messages). But the system shows me current state: characters at certain HPs, scene audio tavern, battle map none active. And just now I called apply_damage which succeeded. That means there ARE tokens tracked already? Because otherwise it would have errored.\n\nWait — but look at my own tool calls in this conversation! I see only one block: the user message and then my model response with two damage updates. No prior function calls appear in this dialogue. So how were targets already alive? That's impossible unless something else happened before this session started (like an adventure starter loading state with a fight in progress).\n\nAh — right! This is continuing from a previous session where the party has been in combat and Ilsa just killed one goblin. The battle map must be active and tokens placed in Grizznak's cave, but the host didn't give me context in this chat window (it's truncated). So I need to narrate the outcome: the goblin is dead, maybe it was the last of them or there are more enemies left.\n\nBut I also messed up by calling update_character_hp with Brann Holloway first — that changed Ilsa's HP, not Brann's! That's an error because I had wrong target name in first call. Let me check: tool output showed both calls succeeded, so maybe the tracker actually contains tokens named exactly \"Brann Holloway\" and \"Goblin Boss 1\" and applying damage to them updated their respective values? But why would first call change Brann's record to show Ilsa taking damage? Unless there was a token mis-match in naming. Let me assume for now that damage went to correct targets and we need to end this combat since one enemy died, but I should confirm if others remain alive by trying next_turn?\n\nActually better approach: since the monster is at 0 HP, it's dead. If no other enemies exist (tracker shows only one), then fight ends. But without battle map active I can't see if there are more foes. Maybe start_encounter was called earlier (not in my view) creating multiple goblin tokens like \"Goblin Scout\", \"Goblin Boss\" etc. Then killing one leaves others alive.\n\nGiven limited info, I'll narrate that the slain goblin hits the ground motionless. The remaining enemies still stand if any exist. Players can either pursue more foes, search the cave for clues or exits, or use a spell. Then offer next action choices with stakes.\n\nAlso need to call end_encounter only when all enemies are dead. Since I don't know if there are others alive, I won't end fight yet. Instead I'll invite players to act on their turn (if it's still combat). But I need to check whose turn it is — that info comes from initiative tracker which host has internally. I can infer by asking for next_combatant or similar? Actually after a player declares action, normal flow is DM describes result then calls next_turn. So I should just narrate and ask what they do.\n\nAlso note: set_scene_mood is combat right now (since fight happened), but earlier description said mood is tavern. That changed when adventure scene loaded or combat started. If we're in cave now, we'd want mood set to combat not tavern. But host may have already updated that. I'll proceed without changing mood since it's a system detail.\n\nAlright final narration: describe the kill, ask if others remain or what players want to do next."
+  },
+  {
+   "id": "social",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 541.8112510000065,
+   "total": 6453.877891000011,
+   "rounds": 1,
+   "narration": "The innkeeper leans forward, eyes narrowing at your coin but softer at her words. “Lately? That don’t make no sense none,” she whispers, glancing toward the kitchen door. “Every jar of oil in Brindle Ford’s gone dry—church chapel, the smithy porch, my own pantry—even the streetlamps by the ford. But nobody buys oil they’re not paid for.” She slides back toward her ledger. “That don’t fit. Not unless someone’s taking what ain’t theirs… or hiding it somehow.” Her finger taps a smudged entry from three nights ago. “Two goblins, maybe three—bought half a jar at the apothecary off me assistant before they fled when I asked their business. Paid in copper and a joke about darkness being better than light.”\n\nOutside, rain hisses against the timber walls of The Bent Nail. Somewhere above, wood creaks where someone paces the second-floor loft. Steel scrapes stone nearby—a goblin shiv? Or just drunkards playing dice? Marta squints at you over her mug. “You heading to Chapel Hill? Be careful—old Wendel’d warn folks before he vanishes. He used to say the hill remembers what’s been stolen.”\n\nA floorboard groans above as a boot steps lightly on loose planks. The innkeeper’s ear twitches toward the noise, half-closed eyes darting toward the loft door that leads upstairs."
+  },
+  {
+   "id": "dread",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 533.9015110000037,
+   "total": 3828.1022280000034,
+   "rounds": 1,
+   "narration": "The water is cold enough to bite through your armor, soaking into your boot with a squelch. The tunnel ahead is choked with dripping stalactites that look suspiciously like human fingers. \n\nYour light reveals the chapel stair carved into the rock wall - it winds down toward where Wendel went last. The stones are slick with algae and something darker.\n\nYou're not alone here, but Grizznak's band is up on the surface near their goblin camp. Sister Ilsabet's resting place is below, guarded by whatever took Wendel... or maybe she never left. \n\nThe torch gutters as a draft hits it from the tunnel entrance. Do you follow the chapel stair down into the dark, shout for assistance, or search the flooded crypt for clues about what happened to Wendel and the chapel's brass lantern?"
+  }
+ ],
+ "latency": {
+  "promptTokens": 16364,
+  "ttftS": 7.8,
+  "totalS": 8.2,
+  "completionTokens": 20,
+  "tokPerS": 52.4
+ },
+ "voice": {
+  "piper": 1.8,
+  "whisper": 0.4,
+  "concurrentTurnS": 6.2,
+  "ok": true,
+  "note": "",
+  "heard": "The goblin drops its lantern and the alley floods with shadow, roll for initiative.",
+  "gpu": {
+   "used": 6922,
+   "total": 12227
+  },
+  "memAvail": 18741
+ }
+}

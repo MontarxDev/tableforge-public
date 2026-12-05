@@ -1,0 +1,88 @@
+/* First-time tutorial: a lantern-lit guide card, hero picker, coach marks. */
+.tut-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.7rem 0.8rem; margin: 0 0 0.7rem; border-radius: var(--tf-radius, 14px); border: 1px solid #c9a25a; color: #2a1a0c; background: radial-gradient(120% 140% at 0% 0%, #fff6dc 0%, #f3dfae 55%, #e8c987 100%); box-shadow: 0 6px 18px rgba(60, 35, 10, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.6); animation: tut-in 0.35s ease-out; }
+.tut-card.phone { margin: 0.2rem 0 0.7rem; }
+.tut-card.done { background: radial-gradient(120% 140% at 0% 0%, #f4f8e6 0%, #dfe9be 60%, #c8d99a 100%); border-color: #93ab5e; }
+@keyframes tut-in { from { opacity: 0; transform: translateY(6px); } }
+.tut-card header { display: flex; align-items: center; gap: 0.6rem; }
+.tut-lantern { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; color: #ffd27a; background: radial-gradient(circle at 50% 55%, #6b3f12 0%, #2b1808 75%); box-shadow: 0 0 0 2px #b8893f, 0 0 14px rgba(255, 190, 90, 0.55); animation: tut-flicker 3.2s ease-in-out infinite; }
+@keyframes tut-flicker { 0%, 100% { box-shadow: 0 0 0 2px #b8893f, 0 0 12px rgba(255, 190, 90, 0.45); } 45% { box-shadow: 0 0 0 2px #b8893f, 0 0 20px rgba(255, 200, 100, 0.75); } 60% { box-shadow: 0 0 0 2px #b8893f, 0 0 10px rgba(255, 180, 80, 0.4); } }
+.tut-head { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tut-head small { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7a5520; }
+.tut-head b { font-family: var(--tf-font-literary, Georgia, serif); font-size: 1.12rem; line-height: 1.15; }
+.tut-dots { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; max-width: 110px; justify-content: flex-end; }
+.tut-dots li { width: 9px; height: 9px; border-radius: 50%; background: rgba(90, 60, 20, 0.22); box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.2); }
+.tut-dots li.on { background: #8a5a1c; }
+.tut-dots li.cur { background: #e39a2b; box-shadow: 0 0 0 2px rgba(227, 154, 43, 0.35); }
+.tut-goal { margin: 0; font-size: 0.96rem; line-height: 1.4; }
+.tut-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tut-actions button { min-height: 38px; padding: 0.3rem 0.8rem; font-size: 0.86rem; }
+.tut-card .secondary { background: rgba(255, 250, 238, 0.7); color: #3c2610; border-color: #c9a25a; }
+.tut-help { margin-left: auto; }
+
+.tut-pick { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.4rem 0; }
+.tut-pick h2 { margin: 0; font-family: var(--tf-font-literary, Georgia, serif); }
+.tut-lede { margin: 0; color: var(--tf-muted); }
+.tut-pregens { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.6rem; }
+.tut-pregen { display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto auto; gap: 0.2rem 0.7rem; align-items: start; text-align: left; padding: 0.6rem; min-height: 0; border-radius: var(--tf-radius, 14px); border: 1px solid var(--tf-panel-border); background: color-mix(in srgb, var(--tf-panel) 90%, #fff); color: var(--tf-text); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.tut-pregen:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); }
+.tut-pregen img { grid-row: span 2; width: 76px; height: 96px; object-fit: cover; object-position: 50% 18%; border-radius: 10px; box-shadow: 0 0 0 2px #c9a25a; }
+.tut-pg-main { display: flex; flex-direction: column; gap: 0.1rem; }
+.tut-pg-main b { font-family: var(--tf-font-literary, Georgia, serif); font-size: 1.05rem; }
+.tut-pg-main small { color: var(--tf-accent); font-weight: 600; font-size: 0.8rem; }
+.tut-pg-main span { font-size: 0.84rem; line-height: 1.35; color: var(--tf-muted); }
+.tut-pregen em { grid-column: 2; font-style: normal; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tf-muted); }
+
+.tut-tv { position: fixed; z-index: 30; right: 1.4vw; bottom: 9vh; width: min(27vw, 380px); padding: 0.9rem 1.1rem; border-radius: 16px; color: #2a1a0c; border: 1px solid #c9a25a; background: radial-gradient(120% 140% at 0% 0%, #fff6dc, #ecd29a); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; gap: 0.3rem; }
+.tut-tv small { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7a5520; }
+.tut-tv b { font-family: var(--tf-font-literary, Georgia, serif); font-size: 1.7rem; line-height: 1.1; }
+.tut-tv p { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+.tut-tv .tut-dots { max-width: none; justify-content: flex-start; }
+
+.coach-ring { position: fixed; z-index: 1200; pointer-events: none; border-radius: 14px; border: 2px solid #ffc861; box-shadow: 0 0 0 4px rgba(255, 200, 97, 0.25), 0 0 22px rgba(255, 190, 80, 0.6); animation: coach-pulse 1.8s ease-in-out infinite; transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease; }
+@keyframes coach-pulse { 50% { box-shadow: 0 0 0 9px rgba(255, 200, 97, 0.08), 0 0 30px rgba(255, 190, 80, 0.8); } }
+.coach-tip { position: fixed; z-index: 1201; padding: 0.65rem 0.75rem 0.55rem; border-radius: 12px; color: #fbeed2; background: linear-gradient(160deg, #3b2412, #24150a); border: 1px solid #b8893f; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); animation: tut-in 0.3s ease-out; }
+.coach-tip p { margin: 0.15rem 0 0.45rem; font-size: 0.9rem; line-height: 1.38; }
+.coach-title { display: block; font-family: var(--tf-font-literary, Georgia, serif); color: #ffd27a; font-size: 0.95rem; }
+.coach-arrow { position: absolute; width: 14px; height: 14px; background: #2f1d0e; border: 1px solid #b8893f; transform: translateX(-50%) rotate(45deg); }
+.coach-tip.below .coach-arrow { top: -8px; border-right: none; border-bottom: none; }
+.coach-tip.above .coach-arrow { bottom: -8px; border-left: none; border-top: none; background: #24150a; }
+.coach-actions { display: flex; gap: 0.4rem; align-items: center; justify-content: space-between; }
+.coach-actions button { min-height: 32px; padding: 0.15rem 0.7rem; font-size: 0.8rem; }
+.coach-ok { background: #e3a43b; color: #2a1608; border: none; font-weight: 700; }
+.coach-off { background: transparent; color: #d9c29a; border: none; text-decoration: underline; padding-inline: 0.2rem; }
+@media (prefers-reduced-motion: reduce) { .coach-ring, .tut-lantern { animation: none; } }
+
+/* Sheet: attacks + rests (used by the tutorial, handy for everyone). */
+.ps-attacks, .ps-rest { margin-top: 0.8rem; }
+.ps-attacks h4, .ps-rest h4 { margin: 0 0 0.4rem; }
+.ps-attacks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.ps-atk { display: grid; grid-template-columns: 1fr auto auto; gap: 0.4rem; align-items: center; padding: 0.45rem 0.55rem; border-radius: 10px; border: 1px solid var(--tf-panel-border); background: color-mix(in srgb, var(--tf-panel) 92%, #fff); }
+.ps-atk-name b { display: block; }
+.ps-atk-name small { color: var(--tf-muted); font-size: 0.78rem; }
+.ps-atk button { min-height: 40px; padding: 0.2rem 0.7rem; font-size: 0.85rem; }
+.ps-rest-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.ps-rest-row button { min-height: 40px; }
+
+/* Create page: "Try a tutorial". */
+.tut-start { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; margin: 0 0 1rem; border-radius: var(--tf-radius, 14px); border: 1px solid #c9a25a; color: #2a1a0c; background: radial-gradient(120% 160% at 0% 0%, #fff6dc 0%, #f1dba6 60%, #e2c07c 100%); box-shadow: 0 8px 22px rgba(60, 35, 10, 0.25); }
+.tut-start .tut-lantern { width: 46px; height: 46px; flex-basis: 46px; }
+.tut-start-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.tut-start-main b { font-family: var(--tf-font-literary, Georgia, serif); font-size: 1.15rem; }
+.tut-start-main span { font-size: 0.92rem; line-height: 1.4; }
+.tut-start-ai { display: flex; gap: 0.4rem; align-items: center; font-size: 0.82rem; margin-top: 0.2rem; }
+.tut-start > button { flex: 0 0 auto; min-height: 44px; padding: 0.4rem 1.1rem; font-weight: 700; }
+@media (max-width: 560px) { .tut-start { flex-wrap: wrap; } .tut-start > button { width: 100%; } }
+
+/* Phone map tab: keep the tutorial card compact so the whole battle map fits on screen. */
+.ps-body.tab-map > .tut-card { padding: 0.55rem 0.75rem; gap: 0.3rem; }
+.ps-body.tab-map > .tut-card .tut-lantern { display: none; }
+.ps-body.tab-map > .tut-card .tut-goal { font-size: 0.88rem; line-height: 1.3; margin: 0; }
+.ps-body.tab-map > .tut-card .tut-actions { margin-top: 0.1rem; }
+.ps-body.tab-map > .tut-card .tut-actions > :not(.tut-skip) { display: none; }
+.ps-body.tab-map > .tut-card .tut-actions > .tut-skip { padding: 0.3rem 0.7rem; font-size: 0.82rem; }
+.ps-body.tab-map:has(> .tut-card) .ps-map { height: calc(100dvh - 12.5rem - var(--tut-card-h, 9rem)); min-height: 300px; }
+
+.tut-card.phone.compact { padding: 0.35rem 0.7rem; }
+.tut-compact-line { width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; font-weight: 650; cursor: pointer; padding: 0.15rem 0; }
+.tut-card.phone.compact > :not(.tut-compact-line) { display: none; }
+.tut-tv { max-height: calc(100dvh - 9vh - max(env(safe-area-inset-top), 12px)); overflow: auto; }

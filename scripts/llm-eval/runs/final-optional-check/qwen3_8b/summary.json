@@ -1,0 +1,72 @@
+{
+ "model": "qwen3:8b",
+ "mem": {
+  "loadS": 1.9,
+  "sizeMiB": 7172,
+  "vramMiB": 7172,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 7404,
+   "total": 12227
+  },
+  "memAvailBefore": 18699,
+  "memAvailAfter": 18215,
+  "runnerRssMiB": 990,
+  "gpuPeak": {
+   "used": 7416,
+   "total": 12227
+  }
+ },
+ "tools": {
+  "hit": 3,
+  "of": 14,
+  "calls": 3,
+  "valid": 3,
+  "validPct": 100,
+  "leaked": 0
+ },
+ "rules": {
+  "correct": 14,
+  "cited": 15,
+  "of": 15
+ },
+ "freeform": {
+  "valid": 2,
+  "firstTry": 1,
+  "rawSchemaOk": 1,
+  "of": 10,
+  "sensePct": 13
+ },
+ "turn": {
+  "medianS": 2.7,
+  "p90S": 3.5,
+  "firstTokenMedianS": 0.1,
+  "rulesMedianS": 0.9,
+  "refereeMedianS": 7.3
+ },
+ "latency16k": {
+  "promptTokens": 15723,
+  "ttftS": 7.7,
+  "totalS": 9.5,
+  "completionTokens": 70,
+  "tokPerS": 53.3
+ },
+ "voice": {
+  "piper": 2.3,
+  "whisper": 0.5,
+  "concurrentTurnS": 2.7,
+  "ok": true,
+  "note": "",
+  "heard": "The gobbling rops its lantern and the alley floods with shadow, roll, for initiative.",
+  "gpu": {
+   "used": 7416,
+   "total": 12227
+  },
+  "memAvail": 16929
+ }
+}

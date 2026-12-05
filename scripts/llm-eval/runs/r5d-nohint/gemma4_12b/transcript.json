@@ -1,0 +1,76 @@
+{
+ "model": "gemma4:12b",
+ "mem": {
+  "loadS": 3,
+  "sizeMiB": 1289,
+  "vramMiB": 1289,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 9346,
+   "total": 12227
+  },
+  "memAvailBefore": 22524,
+  "memAvailAfter": 21749,
+  "runnerRssMiB": 1941
+ },
+ "tools": [
+  {
+   "id": "quest",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 7748.462057999997,
+   "firstWord": 8153.0656500000005,
+   "total": 12731.632482999998,
+   "rounds": 1,
+   "narration": "Marta leans across the scarred wooden table, her weary face illuminated by the flickering hearth. A small, knowing smile plays on her lips as she gives a firm nod of approval.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged woman, weary but sturdy innkeeper\">\"The village is frightened, and the chapel is a hollow shell without its lights. Bring Old Wendel back to us safe and sound, and I'll see to it you receive twenty-five gold pieces. Besides the coin, you'll have a room and a hot meal at the Bent Nail for as long as you need while you're in Brindle Ford.\"</npc>\n\nShe reaches beneath the counter and pulls out a small, weathered piece of parchment, sliding it toward the center of the table."
+  },
+  {
+   "id": "quest-2",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 261.3032660000026,
+   "firstWord": 562.2947350000031,
+   "total": 7441.625332999996,
+   "rounds": 1,
+   "narration": "The Reeve's face tightens, his jaw set like a mallet. He looks from you to your companions, his eyes searching for any sign of hesitation in your stance. He lets out a short, sharp exhale—a sound of begrudging acceptance.\n\n<npc name=\"Odo\" traits=\"grumpy, middle-aged human man, authoritative\">\"Half up front? Hmph. You're a sharp lot, I'll give you that. It's a bold demand for a village in such a... delicate state, but I'd rather have honest folk with a vested interest than a crowd of amateurs looking for a handout.\"</npc>\n\nHe reaches into a heavy leather pouch at his belt, his fingers trembling slightly with irritation as he pulls out two silver coins. He tosses them into the air, and they clink against each other before landing in your palm.\n\n<npc name=\"Odo\" traits=\"grumpy, middle-aged human man, authoritative\">\"There’s your deposit. Find your culprits, bring them to the square, and see that the sheepfold gates are secured. I expect a report by the time the harvest moon rises. Don't make me regret this.\"</npc>\n\nHe turns his back on you, his shoulders hunched as he begins to stomp toward the village square."
+  }
+ ],
+ "rules": [],
+ "freeform": [],
+ "narration": [],
+ "latency": null,
+ "voice": null
+}

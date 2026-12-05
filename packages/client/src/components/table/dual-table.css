@@ -1,0 +1,94 @@
+/* TV / second-monitor table. Parchment ink on a dark ground, large enough to read across a room. */
+.dual-root {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem 1.25rem;
+  background: #1a1410;
+  color: #f6edd8;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+.dual-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+.dual-kicker { margin: 0; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.95rem; color: #e7c27a; }
+.dual-title { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; color: #fff8ea; }
+.dual-fs, .dual-root button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1a1410;
+  background: #e7c27a;
+  border: 2px solid #fff1cc;
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+.dual-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 34vw); gap: 1rem; flex: 1; min-height: 0; }
+.dual-stage {
+  min-height: 52vh;
+  background: #120e0b;
+  border: 3px solid #e7c27a;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dual-side { display: flex; flex-direction: column; gap: 0.75rem; min-height: 0; }
+.dual-card {
+  background: #2a2118;
+  border: 2px solid #f4e4c1;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+}
+.dual-card h2 { margin: 0 0 0.4rem; font-size: 1.45rem; color: #fff8ea; }
+.dual-card h2 span { font-size: 1rem; color: #e7c27a; margin-left: 0.4rem; }
+.dual-reveal img { width: 100%; max-height: 28vh; object-fit: contain; background: #120e0b; border-radius: 8px; }
+.dual-reveal p, .dual-card p { font-size: 1.25rem; line-height: 1.35; margin: 0.35rem 0 0; }
+.dual-turns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.dual-turns li {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.55rem;
+  align-items: center;
+  padding: 0.35rem 0.45rem;
+  border-radius: 8px;
+  font-size: 1.2rem;
+}
+.dual-turns li.is-turn { outline: 3px solid #ffd166; background: #3a2a16; }
+.dual-now, .dual-init { grid-row: 1 / span 2; font-weight: 700; color: #ffd166; }
+.dual-name { font-weight: 700; }
+.dual-meta { color: #f0d7a8; font-size: 1.05rem; }
+.dual-status.bloodied { color: #ffb020; }
+.dual-status.down { color: #ff6b5a; }
+.dual-status.healthy { color: #8dce7a; }
+.dual-party { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.dual-pc {
+  display: flex;
+  gap: 0.7rem;
+  min-width: min(100%, 280px);
+  flex: 1;
+  background: #2a2118;
+  border: 2px solid #f4e4c1;
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+}
+.dual-portrait { width: 72px; height: 72px; border-radius: 10px; overflow: hidden; background: #120e0b; border: 2px solid #e7c27a; flex: none; }
+.dual-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.dual-pc-name { font-size: 1.45rem; font-weight: 700; }
+.dual-pc-sub, .dual-hp-num, .dual-cond { font-size: 1.1rem; color: #f0d7a8; }
+.dual-bar { height: 18px; margin: 0.3rem 0; background: #120e0b; border: 2px solid #f4e4c1; border-radius: 999px; overflow: hidden; }
+.dual-bar span { display: block; height: 100%; background: #7dce4a; }
+.dual-pc.bloodied .dual-bar span { background: #e3a33b; }
+.dual-pc.down .dual-bar span { background: #c8412f; }
+.dual-empty { color: #f0d7a8; font-size: 1.35rem; }
+.live-dot.live { color: #8dce7a; }
+.live-dot.offline { color: #ffb020; }
+@media (max-width: 900px) {
+  .dual-main { grid-template-columns: 1fr; }
+  .dual-stage { min-height: 46vh; }
+}
+@media (prefers-contrast: more) {
+  .dual-root { background: #000; color: #fff; }
+  .dual-stage, .dual-card, .dual-pc, .dual-portrait { border-color: #fff; }
+  .dual-turns li.is-turn { outline-color: #fff; }
+}

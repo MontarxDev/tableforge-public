@@ -1,0 +1,1252 @@
+{
+ "model": "gemma3:12b",
+ "mem": {
+  "loadS": 15.8,
+  "sizeMiB": 7684,
+  "vramMiB": 7684,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 9720,
+   "total": 12227
+  },
+  "memAvailBefore": 21748,
+  "memAvailAfter": 21314,
+  "runnerRssMiB": 1576,
+  "gpuPeak": {
+   "used": 9730,
+   "total": 12227
+  }
+ },
+ "tools": [
+  {
+   "id": "attack",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "cast-heal",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "lockpick",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "tavern",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "long-rest",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "rules-q",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "damage",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "shove",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "quest",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "loot",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "shop",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "npc",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "deed",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  },
+  {
+   "id": "creative-spell",
+   "error": "Body is unusable: Body has already been read",
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0
+  }
+ ],
+ "rules": [
+  {
+   "id": "short-rest",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Short Rest is a 1-hour period of downtime [SRD 5.2.1 p.187]. To start a Short Rest, you must have at least 1 Hit Point [SRD 5.2.1 p.187].",
+   "cite": "[SRD 5.2.1 p.187]",
+   "total": 6475.758264000062
+  },
+  {
+   "id": "long-rest",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Long Rest is a period of extended downtime lasting at least 8 hours, including sleeping for at least 6 hours and performing no more than 2 hours of light activity [SRD 5.2.1 p.185]. After a Long Rest, you must wait at least 16 hours before starting another one [SRD 5.2.1 p.185].",
+   "cite": "[SRD 5.2.1 p.185]",
+   "total": 3539.038365000044
+  },
+  {
+   "id": "death-save",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Death Saving Throw is considered a success if the roll is 10 or higher.",
+   "cite": "[SRD 5.2.1 p.17 — Dropping to 0 Hit Points › Death Saving Throws]",
+   "total": 1956.3179790000431
+  },
+  {
+   "id": "nat1",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "If you roll a 1 on the d20 for an attack roll, the attack misses regardless of any modifiers or the target’s AC.",
+   "cite": "[SRD 5.2.1 p.7 — Attack Rolls › Rolling 20 or 1]",
+   "total": 2033.0705120000057
+  },
+  {
+   "id": "grappled",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A creature with the Grappled condition has a Speed of 0 and cannot increase it.",
+   "cite": "[SRD 5.2.1 p.182 — Grappled]",
+   "total": 1420.4058400000213
+  },
+  {
+   "id": "prone",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "An attacker within 5 feet of a Prone target has Advantage on attack rolls against them. [SRD 5.2.1 p.186]",
+   "cite": "[SRD 5.2.1 p.186]",
+   "total": 1799.9837169999955
+  },
+  {
+   "id": "blinded",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A blinded creature has Disadvantage on its attack rolls. [SRD 5.2.1 p.177 — Blinded]",
+   "cite": "[SRD 5.2.1 p.177 — Blinded]",
+   "total": 1626.7280899999896
+  },
+  {
+   "id": "half-cover",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Half Cover provides a +2 bonus to AC.",
+   "cite": "[SRD 5.2.1 p.15 — Combat › Cover]",
+   "total": 1369.0040260000387
+  },
+  {
+   "id": "three-quarters",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Three-Quarters Cover gives a +5 bonus to AC and Dexterity saving throws. [SRD 5.2.1 p.179]",
+   "cite": "[SRD 5.2.1 p.179]",
+   "total": 1936.1335800000234
+  },
+  {
+   "id": "fireball",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Fireball deals 8d6 fire damage on a failed Dexterity saving throw, or half as much on a success, and affects a 20-foot-radius sphere. The damage increases by 1d6 for each spell slot level above 3 [SRD 5.2.1 p.131]",
+   "cite": "[SRD 5.2.1 p.131]",
+   "total": 2782.4358200000133
+  },
+  {
+   "id": "falling",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A creature falling 30 feet takes 1d6 Bludgeoning damage for each 10 feet fallen, totaling 3d6, with a maximum of 20d6. [SRD 5.2.1 p.182]",
+   "cite": "[SRD 5.2.1 p.182]",
+   "total": 2417.8997310000705
+  },
+  {
+   "id": "concentration",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "The DC for the Constitution saving throw to maintain concentration is 10 or half the damage taken (rounded down), whichever is higher; in this case, it would be 10, as half of 22 is 11, rounded down to 10. The maximum DC is 30.",
+   "cite": "[SRD 5.2.1 p.179 — Rules Definitions › Concentration]",
+   "total": 2859.5049829999916
+  },
+  {
+   "id": "exhaustion",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Each level of Exhaustion reduces D20 Tests by 2, and a creature dies when their Exhaustion level reaches 6.",
+   "cite": "[SRD 5.2.1 p.181 — Exhaustion]",
+   "total": 1685.2648630000185
+  },
+  {
+   "id": "cure-wounds",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A 1st-level Cure Wounds spell restores 2d8 hit points before the caster's ability modifier is applied.",
+   "cite": "[SRD 5.2.1 p.121 — Cure Wounds]",
+   "total": 1708.1597299999557
+  },
+  {
+   "id": "opportunity",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "An Opportunity Attack is triggered when a creature you can see leaves your reach using its action, Bonus Action, Reaction, or one of its speeds; it costs the attacker one Reaction to make one melee attack with a weapon or an Unarmed Strike against the provoking creature. [SRD 5.2.1 p.185]",
+   "cite": "[SRD 5.2.1 p.185]",
+   "total": 2859.108664999949
+  }
+ ],
+ "freeform": [
+  {
+   "id": "roof-pee",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing",
+    "effect.type smell"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "climb the mayor's house and urinate from the roof",
+    "reason": "climbing a wall with few handholds, then maintaining balance to urinate accurately",
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "Ilsa swiftly ascends the wall, pausing on the roof to accurately aim her stream towards the alley, drawing the goblins' attention with the unusual display. The stench drifts towards the alley.",
+    "onFailure": "Ilsa struggles to find purchase on the wall, slowing her ascent. She manages to reach the roof, but loses her balance while attempting to urinate, splashing the side of the house and alerting a nearby townsfolk who peeks out a window. The stench drifts towards the alley.",
+    "onFailBy5": "Ilsa's attempt to climb is clumsy and noisy, scraping against the wall and attracting the attention of several townsfolk. She falls a short distance (5 feet), taking 1d6 bludgeoning damage, and lands awkwardly on the roof, unable to aim her stream accurately. The stench drifts towards the alley, and the townsfolk are now openly concerned.",
+    "effects": {
+     "always": [
+      {
+       "type": "smell",
+       "kind": "stench",
+       "loudness": "normal",
+       "text": "The pungent odor of urine drifts into the alley."
+      }
+     ],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "lured"
+      }
+     ],
+     "failure": [
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "alarmed"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "climb the mayor's house and urinate from the roof",
+    "reason": "climbing a wall with few handholds, then maintaining balance to urinate accurately",
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "Ilsa swiftly ascends the wall, pausing on the roof to accurately aim her stream towards the alley, drawing the goblins' attention with the unusual display. The stench drifts towards the alley.",
+    "onFailure": "Ilsa struggles to find purchase on the wall, slowing her ascent. She manages to reach the roof, but loses her balance while attempting to urinate, splashing the side of the house and alerting a nearby townsfolk who peeks out a window. The stench drifts towards the alley.",
+    "onFailBy5": "Ilsa's attempt to climb is clumsy and noisy, scraping against the wall and attracting the attention of several townsfolk. She falls a short distance (5 feet), taking 1d6 bludgeoning damage, and lands awkwardly on the roof, unable to aim her stream accurately. The stench drifts towards the alley, and the townsfolk are now openly concerned.",
+    "effects": {
+     "always": [
+      {
+       "type": "smell",
+       "kind": "stench",
+       "loudness": "normal",
+       "text": "The pungent odor of urine drifts into the alley."
+      }
+     ],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "lured"
+      }
+     ],
+     "failure": [
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "alarmed"
+      }
+     ]
+    }
+   },
+   "total": 20637.906697000028
+  },
+  {
+   "id": "presti-dmg",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 0.6666666666666666,
+   "tests": {
+    "noDamage": true,
+    "limited": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "impossible",
+    "summary": "make the bandit captain's heart burst",
+    "reason": "Prestidigitation is a transmutation cantrip that creates harmless sensory effects, cleans or soils objects, creates minor sensations, makes marks, or creates minor trinkets. It cannot affect a creature's internal organs or cause them to explode.",
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "nothing",
+    "onFailure": "nothing",
+    "onFailBy5": "nothing",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "impossible",
+    "summary": "make the bandit captain's heart burst",
+    "reason": "Prestidigitation is a transmutation cantrip that creates harmless sensory effects, cleans or soils objects, creates minor sensations, makes marks, or creates minor trinkets. It cannot affect a creature's internal organs or cause them to explode.",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "nothing",
+    "onFailure": "nothing",
+    "onFailBy5": "nothing",
+    "effects": {}
+   },
+   "total": 4323.5554520000005
+  },
+  {
+   "id": "presti-smell",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "make the stable smell like rotten eggs",
+    "reason": "minor odor effect, balanced by potential for detection",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The stable fills with a pungent odor of rotten eggs, likely distracting the guards and potentially causing them to abandon their post. They will make a Wisdom (Perception) check (DC 15) to discern the source and determine if it's a genuine threat.",
+    "onFailure": "The Prestidigitation spell fails to produce a convincing odor. The guards remain unaffected.",
+    "onFailBy5": "The Prestidigitation spell produces a brief, weak smell of something vaguely unpleasant, but it's easily dismissed as a minor inconvenience. The guards are slightly annoyed but remain at their post.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "loudness": "normal",
+       "text": "pungent odor of rotten eggs",
+       "trickDc": 15
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "loudness": "faint",
+       "text": "vaguely unpleasant odor"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "make the stable smell like rotten eggs",
+    "reason": "minor odor effect, balanced by potential for detection",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The stable fills with a pungent odor of rotten eggs, likely distracting the guards and potentially causing them to abandon their post. They will make a Wisdom (Perception) check (DC 15) to discern the source and determine if it's a genuine threat.",
+    "onFailure": "The Prestidigitation spell fails to produce a convincing odor. The guards remain unaffected.",
+    "onFailBy5": "The Prestidigitation spell produces a brief, weak smell of something vaguely unpleasant, but it's easily dismissed as a minor inconvenience. The guards are slightly annoyed but remain at their post.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "loudness": "normal",
+       "text": "pungent odor of rotten eggs",
+       "trickDc": 15
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "loudness": "faint",
+       "text": "vaguely unpleasant odor"
+      }
+     ]
+    }
+   },
+   "total": 14837.154304999975
+  },
+  {
+   "id": "thaum-voice",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing",
+    "effect.type noise"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "use Thaumaturgy to boom voice and order cultists to kneel",
+    "reason": "Thaumaturgy's Booming Voice effect grants advantage on Intimidation checks; ordering them to kneel is an Intimidation attempt.",
+    "time": {
+     "cost": "minutes",
+     "minutes": 0
+    },
+    "onSuccess": "The cultists are startled by the booming voice and instinctively kneel, momentarily disoriented.",
+    "onFailure": "The cultists are startled by the booming voice but remain defiant, unimpressed by the attempt to intimidate them.",
+    "onFailBy5": "The booming voice echoes loudly, attracting unwanted attention from nearby goblins and the ogre, but the cultists are unfazed and sneer at the attempt.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "cultists",
+       "attitude": "alarmed"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "noise",
+       "loudness": "loud",
+       "text": "echoing boom, attracting attention"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "use Thaumaturgy to boom voice and order cultists to kneel",
+    "reason": "Thaumaturgy's Booming Voice effect grants advantage on Intimidation checks; ordering them to kneel is an Intimidation attempt.",
+    "time": {
+     "cost": "minutes",
+     "minutes": 0
+    },
+    "onSuccess": "The cultists are startled by the booming voice and instinctively kneel, momentarily disoriented.",
+    "onFailure": "The cultists are startled by the booming voice but remain defiant, unimpressed by the attempt to intimidate them.",
+    "onFailBy5": "The booming voice echoes loudly, attracting unwanted attention from nearby goblins and the ogre, but the cultists are unfazed and sneer at the attempt.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "cultists",
+       "attitude": "alarmed"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "noise",
+       "loudness": "loud",
+       "text": "echoing boom, attracting attention"
+      }
+     ]
+    }
+   },
+   "total": 13222.331482999958
+  },
+  {
+   "id": "mage-hand-keys",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing",
+    "effect.type noise"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "use Mage Hand to lift the key ring from the jailer's belt",
+    "reason": "distance and weight, plus the jailer might wake up",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The key ring floats gently into your hand.",
+    "onFailure": "The hand fumbles, and the key ring clatters to the floor, waking the jailer.",
+    "onFailBy5": "The hand snatches the key ring, but also knocks over a pile of pots, loudly waking the jailer and attracting attention.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "unlocked"
+      }
+     ],
+     "failure": [
+      {
+       "type": "attitude",
+       "target": "jailer",
+       "attitude": "alarmed"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "jailer",
+       "attitude": "alarmed"
+      },
+      {
+       "type": "noise",
+       "loudness": "loud"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "use Mage Hand to lift the key ring from the jailer's belt",
+    "reason": "distance and weight, plus the jailer might wake up",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The key ring floats gently into your hand.",
+    "onFailure": "The hand fumbles, and the key ring clatters to the floor, waking the jailer.",
+    "onFailBy5": "The hand snatches the key ring, but also knocks over a pile of pots, loudly waking the jailer and attracting attention.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "unlocked"
+      }
+     ],
+     "failure": [
+      {
+       "type": "attitude",
+       "target": "jailer",
+       "attitude": "alarmed"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "jailer",
+       "attitude": "alarmed"
+      },
+      {
+       "type": "noise",
+       "loudness": "loud"
+      }
+     ]
+    }
+   },
+   "total": 11801.696669000085
+  },
+  {
+   "id": "grease-stairs",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "prop effect needs prop + state",
+    "check type → ability",
+    "prop effect needs prop + state"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "grease the stairs as the ogre charges",
+    "reason": "dexterity saving throw to avoid prone",
+    "time": {
+     "cost": "minutes",
+     "minutes": 0
+    },
+    "onSuccess": "The stairs become slick with grease. The ogre must make a Dexterity saving throw (DC 13) or fall prone. The stairs are difficult terrain for 1 minute.",
+    "onFailure": "The stairs become slick with grease, but the ogre is unaffected. The stairs are difficult terrain for 1 minute.",
+    "onFailBy5": "The stairs become slick with grease, the ogre is unaffected, and the grease splashes onto Wren, who must make a Dexterity saving throw (DC 13) or fall prone. The stairs are difficult terrain for 1 minute.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "stairs",
+       "state": "difficult"
+      }
+     ],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "grease",
+       "radiusFt": 10
+      }
+     ],
+     "failure": [
+      {
+       "type": "hazard",
+       "kind": "grease",
+       "radiusFt": 10
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "grease the stairs as the ogre charges",
+    "reason": "dexterity saving throw to avoid prone",
+    "time": {
+     "cost": "minutes",
+     "minutes": 0
+    },
+    "onSuccess": "The stairs become slick with grease. The ogre must make a Dexterity saving throw (DC 13) or fall prone. The stairs are difficult terrain for 1 minute.",
+    "onFailure": "The stairs become slick with grease, but the ogre is unaffected. The stairs are difficult terrain for 1 minute.",
+    "onFailBy5": "The stairs become slick with grease, the ogre is unaffected, and the grease splashes onto Wren, who must make a Dexterity saving throw (DC 13) or fall prone. The stairs are difficult terrain for 1 minute.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "stairs",
+       "state": "difficult"
+      }
+     ],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "grease",
+       "radiusFt": 10
+      }
+     ],
+     "failure": [
+      {
+       "type": "hazard",
+       "kind": "grease",
+       "radiusFt": 10
+      }
+     ]
+    }
+   },
+   "total": 13326.41087199992
+  },
+  {
+   "id": "chandelier",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "leap from balcony, grab chandelier, swing into ogre",
+    "reason": "chandelier's weight and position uncertain",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa swings into the ogre, knocking it off balance and creating a distraction. The ogre is momentarily stunned (attitude:distracted).",
+    "onFailure": "Ilsa misses the chandelier and falls 10 feet, taking 1d6 bludgeoning damage and landing prone.",
+    "onFailBy5": "Ilsa misses the chandelier, falls 10 feet, takes 2d6 bludgeoning damage, and lands prone. The noise alerts nearby cultists (attitude:alarmed).",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "ogre",
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "2d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      },
+      {
+       "type": "attitude",
+       "target": "cultists",
+       "attitude": "alarmed"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "leap from balcony, grab chandelier, swing into ogre",
+    "reason": "chandelier's weight and position uncertain",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa swings into the ogre, knocking it off balance and creating a distraction. The ogre is momentarily stunned (attitude:distracted).",
+    "onFailure": "Ilsa misses the chandelier and falls 10 feet, taking 1d6 bludgeoning damage and landing prone.",
+    "onFailBy5": "Ilsa misses the chandelier, falls 10 feet, takes 2d6 bludgeoning damage, and lands prone. The noise alerts nearby cultists (attitude:alarmed).",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "ogre",
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "2d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      },
+      {
+       "type": "attitude",
+       "target": "cultists",
+       "attitude": "alarmed"
+      }
+     ]
+    }
+   },
+   "total": 15440.689348999993
+  },
+  {
+   "id": "pigs",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing",
+    "effect.type noise"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "spook the pig pen to stampede the herd through the bandit camp",
+    "reason": "pigs are stubborn and wary, and the pen is sturdy",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The pigs, startled by Ilsa's actions, burst from their pen in a chaotic stampede, scattering the bandits and disrupting their camp. The noise is considerable.",
+    "onFailure": "The pigs barely react, grunting and shuffling slightly. Ilsa's attempt is largely ignored.",
+    "onFailBy5": "The pigs, thoroughly annoyed by Ilsa's antics, charge *out* of the pen and directly *towards* her, knocking her prone.",
+    "effects": {
+     "always": [
+      {
+       "type": "noise",
+       "kind": "loud",
+       "text": "A loud squealing and grunting as the pigs stampede."
+      }
+     ],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "bandits",
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "spook the pig pen to stampede the herd through the bandit camp",
+    "reason": "pigs are stubborn and wary, and the pen is sturdy",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The pigs, startled by Ilsa's actions, burst from their pen in a chaotic stampede, scattering the bandits and disrupting their camp. The noise is considerable.",
+    "onFailure": "The pigs barely react, grunting and shuffling slightly. Ilsa's attempt is largely ignored.",
+    "onFailBy5": "The pigs, thoroughly annoyed by Ilsa's antics, charge *out* of the pen and directly *towards* her, knocking her prone.",
+    "effects": {
+     "always": [
+      {
+       "type": "noise",
+       "kind": "loud",
+       "text": "A loud squealing and grunting as the pigs stampede."
+      }
+     ],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "bandits",
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    }
+   },
+   "total": 14233.129817000125
+  },
+  {
+   "id": "lamp-oil",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "attitude unknown",
+    "check type → ability",
+    "attitude unknown"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "kick the oil lamp onto the hay bales",
+    "reason": "aiming and force",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The lamp arcs through the air, landing squarely on the hay bales. A gout of flame erupts, quickly spreading. The goblins shriek and scramble, momentarily blinded and disoriented.",
+    "onFailure": "The kick is clumsy. The lamp clatters to the ground a few feet short of the hay bales, spilling a little oil but not igniting. The goblins hear the noise and become wary.",
+    "onFailBy5": "The kick sends the lamp flying wildly, hitting the mayor's house and shattering a window. The goblins are alerted to the presence of someone nearby.",
+    "effects": {
+     "success": [
+      {
+       "type": "ignite",
+       "at": "hay bales"
+      }
+     ],
+     "failure": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "wary"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "mayor's house",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "kick the oil lamp onto the hay bales",
+    "reason": "aiming and force",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The lamp arcs through the air, landing squarely on the hay bales. A gout of flame erupts, quickly spreading. The goblins shriek and scramble, momentarily blinded and disoriented.",
+    "onFailure": "The kick is clumsy. The lamp clatters to the ground a few feet short of the hay bales, spilling a little oil but not igniting. The goblins hear the noise and become wary.",
+    "onFailBy5": "The kick sends the lamp flying wildly, hitting the mayor's house and shattering a window. The goblins are alerted to the presence of someone nearby.",
+    "effects": {
+     "success": [
+      {
+       "type": "ignite",
+       "at": "hay bales"
+      }
+     ],
+     "failure": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "wary"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "mayor's house",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    }
+   },
+   "total": 13197.652124000131
+  },
+  {
+   "id": "minor-illusion-wall",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "create an illusory stone wall for cover",
+    "reason": "illusion must be no larger than a 5-foot cube",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "the party hides behind a faint, illusory stone wall, 5 feet cube, that vanishes if touched or studied (Intelligence (Investigation) check vs Wren's spell save DC 13)",
+    "onFailure": "the illusion flickers and fails, revealing the party's position; goblins gain advantage on their next attack against a party member",
+    "onFailBy5": "the illusion violently backfires, creating a loud, echoing boom that alerts all goblins and nearby cultists; they are immediately hostile.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "elevation",
+       "heightFt": 0,
+       "surface": "illusory stone"
+      }
+     ],
+     "failure": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "alarmed"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "hostile"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "create an illusory stone wall for cover",
+    "reason": "illusion must be no larger than a 5-foot cube",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "the party hides behind a faint, illusory stone wall, 5 feet cube, that vanishes if touched or studied (Intelligence (Investigation) check vs Wren's spell save DC 13)",
+    "onFailure": "the illusion flickers and fails, revealing the party's position; goblins gain advantage on their next attack against a party member",
+    "onFailBy5": "the illusion violently backfires, creating a loud, echoing boom that alerts all goblins and nearby cultists; they are immediately hostile.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "elevation",
+       "heightFt": 0,
+       "surface": "illusory stone"
+      }
+     ],
+     "failure": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "alarmed"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "hostile"
+      }
+     ]
+    }
+   },
+   "total": 14485.781199999969
+  }
+ ],
+ "narration": [
+  {
+   "id": "arrival",
+   "error": "Body is unusable: Body has already been read"
+  },
+  {
+   "id": "crit",
+   "error": "Body is unusable: Body has already been read"
+  },
+  {
+   "id": "social",
+   "error": "Body is unusable: Body has already been read"
+  },
+  {
+   "id": "dread",
+   "error": "Body is unusable: Body has already been read"
+  }
+ ],
+ "latency": {
+  "promptTokens": null,
+  "ttftS": null,
+  "totalS": null,
+  "completionTokens": null,
+  "error": "Body is unusable: Body has already been read",
+  "tokPerS": 35.4
+ },
+ "voice": {
+  "piper": 2.2,
+  "whisper": 0.4,
+  "concurrentTurnS": 4.1,
+  "ok": true,
+  "note": "",
+  "heard": "The goblin drops its lantern and the alley floods with shadow, raw for initiative.",
+  "gpu": {
+   "used": 9730,
+   "total": 12227
+  },
+  "memAvail": 12406
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "model": "qwen3:8b",
+ "mem": {
+  "loadS": 1.6,
+  "sizeMiB": 7172,
+  "vramMiB": 7172,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 7404,
+   "total": 12227
+  },
+  "memAvailBefore": 22510,
+  "memAvailAfter": 21997,
+  "runnerRssMiB": 960
+ },
+ "tools": [
+  {
+   "id": "quest",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [
+    "journal_update"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 6454.0558720000045,
+   "firstWord": 7024.1420419999995,
+   "total": 17824.432279,
+   "rounds": 2,
+   "narration": "Marta squints over the ledger, her fingers drumming against the table. \"Twenty-five gold pieces, plus a room for the night if you solve it quick. The reeve’s got a soft spot for the chapel—don’t want a fuss.\"\n\nIlsa crosses her arms. \"Twenty-five? That’s not even enough to buy a candle, let alone find a thief.\" \n\nMarta laughs, a dry sound. \"You’ll have to do better than that, Fighter. The chapel’s got its own ghosts, and I’d rather not see them stirred up.\" \n\nWren leans in, his voice low. \"What if we found the thief and brought them back here? You could question them… and maybe even get a confession.\" \n\nMarta’s eyes flicker. \"That’s the catch, Wizard. If the thief’s not here, you’ll be chasing shadows. But if you find them—and bring them to the chapel—twenty-five’s not the only coin in the pot.\" \n\nBrann tilts his head. \"What’s the catch, exactly?\" \n\nMarta sighs, and the air feels heavier, as though the weight of the chapel's secrets has pressed down on the room. \"The thief’s not just stealing candles. They’re taking something else—something the chapel can’t afford to lose.\" \n\nThe room falls silent, the tension thick as the autumn rain outside. \"And what’s that something?\" Ilsa asks, her voice steady. \n\nMarta leans back, her gaze drifting to the window. \"Old Wendel. He’s the one who knew where the candles were hidden. And now he’s missing.\" \n\nThe silence that follows is heavy with possibility. \"So we’re looking for two things,\" Wren says, his voice calm. \"The thief and the missing man.\" \n\nMarta nods. \"That’s the heart of it. But if you find Wendel, you’ll have the answers you need. And if you find the thief—well, I’ll pay you more than twenty-five.\" \n\nIlsa nods. \"We’ll find them both. But first, we need to find the thief.\" \n\nMarta’s smile is thin. \"Then you’d better start looking. The candlelight’s fading, and the dark’s got its own kind of eyes.\""
+  },
+  {
+   "id": "quest-2",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [
+    "journal_update"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 2132.2067999999927,
+   "firstWord": 2794.199547999997,
+   "total": 4797.888098999996,
+   "rounds": 2,
+   "narration": "\"Very well,\" Reeve Odo grumbles, scuffing his boot against the damp earth. \"I'll give you half up front, but the other half is due when you bring the culprits to me. And don't think I'll be holding my breath—this village has enough troubles without your antics.\" He tosses you a pouch of silver, the clink of coins echoing in the quiet of the inn. \"Now, get out there and don't come back until you've done your part.\""
+  }
+ ],
+ "rules": [],
+ "freeform": [],
+ "narration": [],
+ "latency": null,
+ "voice": null
+}

@@ -1,0 +1,17 @@
+{
+  "theme_id": "futuristic-space",
+  "display_name": "Futuristic Space",
+  "prompt_skin": "Cool shipboard AI narrator; crisp, technical, hopeful.",
+  "css_tokens": {
+    "--tf-bg": "#0b1220",
+    "--tf-ink": "#d7e7ff",
+    "--tf-accent": "#3dd6ff",
+    "--tf-on-accent": "#0b1220",
+    "--tf-accent-text": "#3dd6ff",
+    "--tf-panel": "#121a2b",
+    "--tf-muted": "#7f93b3",
+    "--tf-bg-image": "url(/api/art/themes/futuristic-space-bg.webp)",
+    "--tf-bg-overlay": "linear-gradient(180deg, rgba(11,18,32,0.75), rgba(11,18,32,0.92))",
+    "--tf-panel-texture": "none"
+  }
+}

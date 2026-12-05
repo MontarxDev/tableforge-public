@@ -1,0 +1,76 @@
+{
+ "model": "qwen3:8b",
+ "mem": {
+  "loadS": 1.6,
+  "sizeMiB": 7172,
+  "vramMiB": 7172,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 7404,
+   "total": 12227
+  },
+  "memAvailBefore": 22527,
+  "memAvailAfter": 22038,
+  "runnerRssMiB": 958
+ },
+ "tools": [
+  {
+   "id": "quest",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 4719.217909,
+   "firstWord": 5388.787432,
+   "total": 7053.030351,
+   "rounds": 1,
+   "narration": "<npc name=\"Marta Quill\" traits=\"friendly human innkeeper\">\"Aye, that's a fine offer, Ilsa. The chapel-keeper, Old Wendel, vanished two nights ago, last seen climbing Chapel Hill with his brass lantern. I'll pay you 25 gold pieces for him — and free rooms for life if you bring him back.\"</npc> \n\nDo you head up Chapel Hill, or ask about the goblin laughter near the old mill?"
+  },
+  {
+   "id": "quest-2",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 94.03551300000072,
+   "firstWord": 1269.0633699999998,
+   "total": 2698.3568410000007,
+   "rounds": 1,
+   "narration": "<npc name=\"Reeve Odo\" traits=\"middle-aged man, stern\">\"Aye, aye. Half now, half when the thieves are caught. You'll find the sheepfolds on the east road, past the old mill.\" </npc>\n\nThe rain has eased to a drizzle as you set off eastward, the path leading toward the old mill and the first signs of the raiders' trail. The air is heavy with the scent of damp earth and the distant echo of goblin laughter. What do you do?"
+  }
+ ],
+ "rules": [],
+ "freeform": [],
+ "narration": [],
+ "latency": null,
+ "voice": null
+}

@@ -1,0 +1,8 @@
+{
+  "catalog_id": "fate.core.oGL.v1",
+  "system_id": "fate",
+  "edition_id": "v1",
+  "display_name": "Fate Core (OGL subset stub)",
+  "license_spdx": "CC-BY-4.0",
+  "content_hash": "phase8-stub"
+}

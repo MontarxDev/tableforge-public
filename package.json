@@ -1,0 +1,19 @@
+{
+  "name": "tableforge",
+  "private": true,
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "test": "pnpm -r test",
+    "bench:rules": "pnpm --filter @tableforge/host exec vitest run tests/rules-bench.test.ts",
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @tableforge/host --filter @tableforge/client -r --parallel dev",
+    "generate-art": "node scripts/generate-art.mjs",
+    "appimage": "bash packaging/appimage/build.sh",
+    "mobile:sync": "pnpm --filter @tableforge/mobile sync",
+    "mobile:android": "pnpm --filter @tableforge/mobile android",
+    "mobile:sync:android": "pnpm --filter @tableforge/mobile sync:android"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

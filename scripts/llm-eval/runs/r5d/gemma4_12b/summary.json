@@ -1,0 +1,57 @@
+{
+ "model": "gemma4:12b",
+ "mem": {
+  "loadS": 3,
+  "sizeMiB": 1289,
+  "vramMiB": 1289,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 9346,
+   "total": 12227
+  },
+  "memAvailBefore": 22489,
+  "memAvailAfter": 21737,
+  "runnerRssMiB": 1942
+ },
+ "tools": {
+  "hit": 15,
+  "hitValid": 15,
+  "of": 15,
+  "calls": 20,
+  "valid": 20,
+  "validPct": 100,
+  "rawValid": 19,
+  "rawValidPct": 95,
+  "blockedCases": 1,
+  "rescued": 0,
+  "leaked": 0
+ },
+ "rules": {
+  "correct": 0,
+  "cited": 0,
+  "of": 0
+ },
+ "freeform": {
+  "valid": 0,
+  "firstTry": 0,
+  "rawSchemaOk": 0,
+  "of": 0,
+  "sensePct": null
+ },
+ "turn": {
+  "medianS": 7.2,
+  "p90S": 15.4,
+  "firstTokenMedianS": 0.8,
+  "firstWordMedianS": 2.7,
+  "firstWordP90S": 8,
+  "rulesMedianS": null,
+  "refereeMedianS": null
+ },
+ "latency16k": null,
+ "voice": null
+}

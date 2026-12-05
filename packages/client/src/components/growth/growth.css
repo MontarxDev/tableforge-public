@@ -1,0 +1,319 @@
+/* Level-up wizard + character growth. Parchment-premium: gilt hairlines, literary headings, warm glow. */
+.lu-sheet { display: flex; flex-direction: column; gap: 0.6rem; }
+.lu-head h2 { font-family: var(--tf-font-literary); font-size: clamp(1.5rem, 4.6vw, 2.1rem); margin: 0.1rem 0 0.15rem; letter-spacing: 0.01em; }
+.lu-sub { margin: 0; color: var(--tf-muted); font-size: 0.92rem; }
+.lu-steps { list-style: none; display: flex; gap: 0.25rem; margin: 0.8rem 0 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+.lu-steps::-webkit-scrollbar { display: none; }
+.lu-steps li button {
+  display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; background: transparent; border: 1px solid var(--tf-panel-border);
+  color: var(--tf-muted); padding: 0.28rem 0.6rem 0.28rem 0.3rem; border-radius: 999px; font-size: 0.8rem; min-height: 32px; box-shadow: none;
+}
+.lu-steps li i { font-style: normal; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--tf-ink) 10%, transparent); font-size: 0.72rem; font-weight: 700; }
+.lu-steps li.done button { color: var(--tf-ink); }
+.lu-steps li.done i { background: color-mix(in srgb, var(--tf-gold, #d4a64a) 55%, transparent); color: #1a120a; }
+.lu-steps li.on button { color: var(--tf-ink); border-color: color-mix(in srgb, var(--tf-gold, #d4a64a) 70%, transparent); background: color-mix(in srgb, var(--tf-accent) 16%, transparent); }
+.lu-steps li.on i { background: var(--tf-accent); color: var(--tf-on-accent, #fff8f0); }
+.lu-body { flex: 1; animation: lu-in 0.24s ease-out; padding: 0.3rem 0; }
+@keyframes lu-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lu-loading { padding: 3rem 0; text-align: center; font-family: var(--tf-font-literary); font-size: 1.3rem; color: var(--tf-muted); }
+.lu-foot {
+  position: sticky; bottom: -1rem; display: flex; align-items: center; gap: 0.6rem; justify-content: space-between;
+  padding: 0.75rem 0 calc(0.4rem + env(safe-area-inset-bottom)); margin-top: auto;
+  background: linear-gradient(180deg, transparent, var(--tf-panel) 30%);
+}
+.lu-foot button { min-height: 46px; min-width: 96px; }
+.lu-blocker { font-size: 0.82rem; text-align: center; flex: 1; }
+.lu-go { font-family: var(--tf-font-literary); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em; box-shadow: 0 0 0 1px color-mix(in srgb, var(--tf-gold, #d4a64a) 70%, black), 0 10px 30px var(--tf-glow); }
+.lu-err { margin: 0; }
+.lu-note { grid-column: 1 / -1; font-size: 0.85rem; }
+.lu-warn { color: var(--tf-danger); font-style: normal; font-size: 0.78rem; }
+
+.lu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.55rem; }
+.lu-grid-wide { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.lu-card, .lu-choice, .lu-feat {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; text-align: left; padding: 0.75rem 0.85rem; min-height: 64px;
+  background: color-mix(in srgb, var(--tf-panel) 80%, black); color: var(--tf-ink); border: 1px solid var(--tf-panel-border); border-radius: var(--tf-radius);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 180, 0.04); transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.lu-card strong, .lu-choice strong, .lu-feat strong { font-family: var(--tf-font-literary); font-size: 1.15rem; font-weight: 700; }
+.lu-card small, .lu-choice small { color: var(--tf-muted); font-size: 0.8rem; }
+.lu-card:hover:not(:disabled), .lu-choice:hover:not(:disabled), .lu-feat:hover:not(:disabled) { border-color: color-mix(in srgb, var(--tf-gold, #d4a64a) 55%, transparent); transform: translateY(-1px); }
+.lu-card.picked, .lu-choice.picked, .lu-feat.picked {
+  border-color: color-mix(in srgb, var(--tf-gold, #d4a64a) 85%, transparent);
+  background: radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--tf-accent) 22%, transparent), transparent 70%), color-mix(in srgb, var(--tf-panel) 80%, black);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tf-gold, #d4a64a) 40%, transparent), 0 8px 26px var(--tf-glow);
+}
+.lu-card:disabled, .lu-feat:disabled, .lu-choice:disabled { opacity: 0.5; cursor: not-allowed; }
+.lu-summary { color: var(--tf-muted); font-size: 0.82rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+.lu-hp { display: grid; gap: 0.8rem; justify-items: center; text-align: center; }
+.lu-hp p { max-width: 520px; margin: 0; color: var(--tf-muted); }
+.lu-hp-die {
+  width: 96px; height: 96px; display: grid; place-items: center; font-family: var(--tf-font-literary); font-size: 2rem; font-weight: 700;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: radial-gradient(circle at 35% 30%, #f6d58a, #b77a2a 55%, #6b3f12); color: #2a1606; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+}
+.lu-hp-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; width: 100%; max-width: 520px; }
+.lu-choice { align-items: center; text-align: center; min-height: 84px; justify-content: center; }
+.lu-total { font-family: var(--tf-font-literary); font-size: 1.6rem; font-weight: 700; color: var(--tf-ink); }
+.lu-total .muted { font-family: var(--tf-font-ui); font-size: 0.9rem; font-weight: 400; }
+
+.lu-features { display: grid; gap: 0.55rem; }
+.lu-feature { border: 1px solid var(--tf-panel-border); border-radius: var(--tf-radius); padding: 0.65rem 0.85rem; background: color-mix(in srgb, var(--tf-panel) 85%, black); }
+.lu-feature summary { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; cursor: pointer; list-style: none; }
+.lu-feature summary::-webkit-details-marker { display: none; }
+.lu-feature h4 { margin: 0; font-family: var(--tf-font-literary); font-size: 1.2rem; }
+.lu-feature summary small { color: var(--tf-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.lu-feature p { margin: 0.45rem 0 0; white-space: pre-line; line-height: 1.5; font-size: 0.92rem; }
+.lu-pill { justify-self: start; padding: 0.3rem 0.8rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; background: color-mix(in srgb, var(--tf-gold, #d4a64a) 22%, transparent); border: 1px solid color-mix(in srgb, var(--tf-gold, #d4a64a) 55%, transparent); }
+
+.lu-seg { display: inline-flex; border: 1px solid var(--tf-panel-border); border-radius: 999px; padding: 3px; margin-bottom: 0.7rem; }
+.lu-seg button { background: transparent; color: var(--tf-muted); box-shadow: none; border-radius: 999px; padding: 0.4rem 1rem; min-height: 38px; }
+.lu-seg button[aria-selected="true"] { background: var(--tf-accent); color: var(--tf-on-accent, #fff8f0); }
+.lu-abilities { display: grid; gap: 0.35rem; }
+.lu-ab { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.6rem; padding: 0.45rem 0.7rem; border-radius: var(--tf-radius-sm); border: 1px solid var(--tf-panel-border); }
+.lu-ab.up { border-color: color-mix(in srgb, var(--tf-gold, #d4a64a) 70%, transparent); background: color-mix(in srgb, var(--tf-accent) 10%, transparent); }
+.lu-ab-name { font-weight: 600; }
+.lu-ab-val { font-family: var(--tf-font-literary); font-size: 1.3rem; font-weight: 700; min-width: 72px; text-align: right; }
+.lu-ab-val small { font-family: var(--tf-font-ui); font-size: 0.8rem; color: var(--tf-muted); font-weight: 400; }
+.lu-ab-ctl { display: inline-flex; align-items: center; gap: 0.3rem; }
+.lu-ab-ctl button { width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 1.2rem; }
+.lu-ab-ctl b { width: 24px; text-align: center; color: var(--tf-gold, #d4a64a); }
+.lu-search { width: 100%; margin-bottom: 0.5rem; }
+.lu-feat-list { display: grid; gap: 0.45rem; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+.lu-feat span { display: flex; align-items: center; gap: 0.5rem; }
+.lu-tag { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--tf-muted); border: 1px solid var(--tf-panel-border); border-radius: 999px; padding: 0.05rem 0.45rem; }
+.lu-sub-choice { display: grid; gap: 0.35rem; margin-top: 0.7rem; padding: 0.7rem; border-radius: var(--tf-radius); border: 1px dashed color-mix(in srgb, var(--tf-gold, #d4a64a) 45%, transparent); }
+.lu-sub-choice > span { font-size: 0.85rem; color: var(--tf-muted); }
+
+.lu-review, .lu-spell-growth { display: grid; gap: 0.1rem; border: 1px solid var(--tf-panel-border); border-radius: var(--tf-radius); padding: 0.4rem 0.9rem; background: color-mix(in srgb, var(--tf-panel) 85%, black); }
+.lu-spell-growth { margin-bottom: 0.7rem; }
+.lu-review-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid color-mix(in srgb, var(--tf-ink) 7%, transparent); }
+.lu-review-row:last-child { border-bottom: 0; }
+.lu-review-row span { color: var(--tf-muted); }
+.lu-review-row b { text-align: right; }
+.lu-review-row em { color: var(--tf-gold, #d4a64a); font-style: normal; }
+
+/* "Level up ready" banner (phone sheet + desktop) — Gilded Tome seal */
+.lu-banner {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.7rem 0.9rem; border-radius: 2px; text-align: left;
+  color: var(--tf-c-gold, #d4af5a); border: 1px solid var(--tf-c-gilt-deep, #7A5A28);
+  background: linear-gradient(180deg, #1a1610, #0c0a08);
+  box-shadow: 0 8px 22px #0008, inset 0 0 0 1px rgba(232, 203, 134, 0.12);
+  animation: none;
+}
+.lu-banner strong { font-family: var(--tf-font-display, var(--tf-font-literary)); font-size: 1.15rem; display: block; letter-spacing: 0.05em; color: var(--tf-c-gilt-bright, #E8CB86); }
+.lu-banner small { color: var(--tf-c-vellum-dim, #B9A886); }
+.lu-banner .lu-star { font-size: 1.4rem; color: var(--tf-c-gold, #d4af5a); filter: none; }
+@keyframes lu-shimmer { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .lu-banner { animation: none; } .lu-body { animation: none; } }
+
+/* Builder: ability method tabs, point buy, rolled pool */
+.cb-methods { display: inline-flex; flex-wrap: wrap; gap: 4px; border: 1px solid var(--tf-panel-border); border-radius: 999px; padding: 3px; margin: 0.25rem 0 0.6rem; }
+.cb-methods button { background: transparent; color: var(--tf-muted); box-shadow: none; border-radius: 999px; padding: 0.35rem 0.9rem; min-height: 36px; }
+.cb-methods button[aria-selected="true"] { background: var(--tf-accent); color: var(--tf-on-accent, #fff8f0); }
+.cb-pb { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.45rem; }
+.cb-pb-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.4rem; padding: 0.4rem 0.6rem; border: 1px solid var(--tf-panel-border); border-radius: var(--tf-radius-sm); }
+.cb-pb-row b { font-family: var(--tf-font-literary); font-size: 1.25rem; }
+.cb-pb-row .lu-ab-ctl button { width: 34px; height: 34px; }
+.cb-budget { font-weight: 700; }
+.cb-budget.over { color: var(--tf-danger); }
+.cb-rolls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.cb-roll { display: inline-flex; flex-direction: column; align-items: center; min-width: 56px; padding: 0.35rem 0.5rem; border-radius: var(--tf-radius-sm); border: 1px solid color-mix(in srgb, var(--tf-gold, #d4a64a) 50%, transparent); background: color-mix(in srgb, var(--tf-panel) 80%, black); }
+.cb-roll b { font-family: var(--tf-font-literary); font-size: 1.4rem; }
+.cb-roll small { font-size: 0.68rem; color: var(--tf-muted); }
+.cb-roll s { opacity: 0.6; }
+.cb-start { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.8rem; background: color-mix(in srgb, var(--tf-gold, #d4a64a) 20%, transparent); border: 1px solid color-mix(in srgb, var(--tf-gold, #d4a64a) 50%, transparent); }
+.dm-growth { display: grid; gap: 0.5rem; margin: 0.4rem 0 0.8rem; padding: 0.6rem 0; border-top: 1px solid var(--tf-panel-border); border-bottom: 1px solid var(--tf-panel-border); }
+.dm-xp { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.4rem; align-items: end; }
+.dm-rules summary { cursor: pointer; color: var(--tf-muted); font-size: 0.88rem; }
+.dm-rules[open] { display: grid; gap: 0.45rem; }
+
+.lu-rec {
+  display: inline-block; margin-left: 0.4rem; padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tf-gold, #d4a64a) 28%, transparent);
+  color: var(--tf-gold, #c4922e);
+  font: 700 0.62rem/1.4 var(--tf-font-ui);
+  letter-spacing: 0.1em; text-transform: uppercase; vertical-align: middle;
+}
+.lu-rec-why { display: block; margin-top: 0.2rem; font: 500 0.78rem/1.35 var(--tf-font-ui); color: var(--tf-muted); font-style: normal; }
+.lu-rec-use { margin-left: auto; }
+
+/* Gilded Tome full-screen level-up ceremony */
+.lu-overlay.lu-ceremony {
+  background: color-mix(in srgb, var(--tf-c-abyss, #07070c) 88%, #000);
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+.lu-ceremony .lu-sheet {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  border-radius: 0;
+  padding: 1rem 1.25rem calc(0.6rem + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.7rem;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, color-mix(in srgb, var(--tf-c-gold, #d4af5a) 12%, transparent), transparent 60%),
+    var(--tf-c-abyss, #07070c);
+  border: 0;
+}
+.lu-ceremony .sb-grabber { display: none; }
+.lu-title {
+  font-family: var(--tf-font-display, var(--tf-font-literary));
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tf-c-gold, #d4af5a);
+  text-align: center;
+  margin: 0;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--tf-c-gold, #d4af5a) 35%, transparent);
+}
+.lu-ceremony-grid {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(12rem, 18rem) minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 0;
+  align-items: stretch;
+}
+.lu-ladder, .lu-hero-stage, .lu-ceremony .lu-body {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.lu-ceremony .lu-steps {
+  flex-direction: column;
+  overflow: visible;
+  margin: 0;
+  gap: 0.15rem;
+}
+.lu-ceremony .lu-steps li button {
+  width: 100%;
+  border-radius: 2px;
+  padding: 0.4rem 0.55rem;
+  min-height: 44px;
+  background: transparent;
+  border-color: transparent;
+  justify-content: flex-start;
+}
+.lu-ceremony .lu-steps li i {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: color-mix(in srgb, var(--tf-c-gold, #d4af5a) 18%, #1a140c);
+  color: var(--tf-c-bone, #efe6d2);
+}
+.lu-ceremony .lu-steps li.done i {
+  background: var(--tf-c-gold, #d4af5a);
+  color: #1a120a;
+}
+.lu-ceremony .lu-steps li.on button {
+  background: color-mix(in srgb, var(--tf-c-gold, #d4af5a) 16%, transparent);
+  border-color: color-mix(in srgb, var(--tf-c-gold, #d4af5a) 70%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--tf-c-gold, #d4af5a) 25%, transparent);
+}
+.lu-ceremony .lu-steps li.on i {
+  background: var(--tf-c-gold, #d4af5a);
+  color: #1a120a;
+}
+.lu-step-blurb {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--tf-muted);
+  font-weight: 400;
+  white-space: normal;
+  line-height: 1.25;
+  margin-left: 1.7rem;
+}
+.lu-you-gain {
+  margin-top: 1rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 35%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tf-c-abyss, #07070c) 70%, #1a140c);
+}
+.lu-you-gain h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--tf-font-display, var(--tf-font-literary));
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tf-c-gold, #d4af5a);
+}
+.lu-you-gain ul { margin: 0; padding: 0 0 0 1rem; font-size: 0.82rem; line-height: 1.45; }
+.lu-hero-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding-top: 0.4rem;
+}
+.lu-hero-frame {
+  width: 12.5rem;
+  height: 16rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #120e0a;
+  border: 2px solid var(--tf-c-gold, #d4af5a);
+  box-shadow: inset 0 0 0 1px #000, 0 10px 28px #0008;
+}
+.lu-hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+.lu-hero-initial {
+  font-family: var(--tf-font-display, var(--tf-font-literary));
+  font-size: 4rem;
+  color: var(--tf-c-gold, #d4af5a);
+}
+.lu-nameplate {
+  text-align: center;
+  padding: 0.35rem 0.8rem 0.45rem;
+  min-width: 12rem;
+  border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 55%, transparent);
+  background: linear-gradient(180deg, #2a2216, #120e0a);
+}
+.lu-nameplate strong {
+  display: block;
+  font-family: var(--tf-font-display, var(--tf-font-literary));
+  color: var(--tf-c-gold, #d4af5a);
+  letter-spacing: 0.06em;
+}
+.lu-nameplate span { font-size: 0.8rem; color: var(--tf-c-bone, #efe6d2); }
+.lu-ceremony .lu-body { padding: 0.2rem 0.2rem 0.6rem; }
+.lu-ceremony .lu-foot {
+  position: static;
+  background: transparent;
+  border-top: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 25%, transparent);
+  padding-top: 0.7rem;
+}
+.lu-ceremony .lu-ab-ctl button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+@media (max-width: 1099px) {
+  .lu-ceremony-grid { grid-template-columns: 1fr; }
+  .lu-ceremony .lu-steps { flex-direction: row; overflow-x: auto; }
+  .lu-ceremony .lu-steps li button { width: auto; }
+  .lu-step-blurb { display: none; }
+  .lu-hero-stage { flex-direction: row; justify-content: center; }
+  .lu-hero-frame { width: 5.5rem; height: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lu-ceremony .lu-body { animation: none; }
+}
+
+/* Level-up ready seal */
+.lu-banner {
+  border-radius: 2px;
+  padding: 0.55rem 1rem 0.55rem 0.7rem;
+  background: linear-gradient(180deg, #1a1610, #0c0a08);
+  color: var(--tf-c-gold, #d4af5a);
+  border: 1px solid var(--tf-c-gilt-deep, #7A5A28);
+  box-shadow: 0 8px 22px #0008, inset 0 0 0 1px rgba(232, 203, 134, 0.12);
+  animation: none;
+  max-width: 22rem;
+}
+.lu-banner strong { font-family: var(--tf-font-display, var(--tf-font-literary)); letter-spacing: 0.05em; color: var(--tf-c-gilt-bright, #E8CB86); }

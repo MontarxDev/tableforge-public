@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Tableforge
+GenericName=AI Dungeon Master
+Comment=Local D&D table — host for your group (LAN). Models download on first run.
+Exec=AppRun
+Icon=tableforge
+Terminal=false
+Categories=Game;RolePlaying;
+Keywords=dnd;d&d;dungeon;master;rpg;tabletop;tableforge;
+StartupNotify=true
+X-AppImage-Version=0.1.0

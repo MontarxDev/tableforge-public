@@ -1,0 +1,73 @@
+{
+ "model": "gemma3:12b",
+ "mem": {
+  "loadS": 15.8,
+  "sizeMiB": 7684,
+  "vramMiB": 7684,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 9720,
+   "total": 12227
+  },
+  "memAvailBefore": 21748,
+  "memAvailAfter": 21314,
+  "runnerRssMiB": 1576,
+  "gpuPeak": {
+   "used": 9730,
+   "total": 12227
+  }
+ },
+ "tools": {
+  "hit": 0,
+  "of": 14,
+  "calls": 0,
+  "valid": 0,
+  "validPct": null,
+  "leaked": 0
+ },
+ "rules": {
+  "correct": 15,
+  "cited": 15,
+  "of": 15
+ },
+ "freeform": {
+  "valid": 1,
+  "firstTry": 1,
+  "rawSchemaOk": 1,
+  "of": 10,
+  "sensePct": 7
+ },
+ "turn": {
+  "medianS": null,
+  "p90S": null,
+  "firstTokenMedianS": null,
+  "rulesMedianS": 2,
+  "refereeMedianS": 13.3
+ },
+ "latency16k": {
+  "promptTokens": null,
+  "ttftS": null,
+  "totalS": null,
+  "completionTokens": null,
+  "error": "Body is unusable: Body has already been read",
+  "tokPerS": 35.4
+ },
+ "voice": {
+  "piper": 2.2,
+  "whisper": 0.4,
+  "concurrentTurnS": 4.1,
+  "ok": true,
+  "note": "",
+  "heard": "The goblin drops its lantern and the alley floods with shadow, raw for initiative.",
+  "gpu": {
+   "used": 9730,
+   "total": 12227
+  },
+  "memAvail": 12406
+ }
+}

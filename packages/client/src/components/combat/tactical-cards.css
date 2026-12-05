@@ -1,0 +1,37 @@
+.tactical-move, .tactical-carry { position: relative; height: 1.1rem; border-radius: .55rem; background: #0005; overflow: hidden; }
+.tactical-move-fill, .tactical-carry > span { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #d9a441, #f0c96a); transition: width .25s ease; }
+.tactical-carry.over > span { background: #d0473d; }
+.tactical-move small, .tactical-carry small { position: relative; display: block; text-align: center; font-size: .7rem; line-height: 1.1rem; }
+.tactical-adv { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.tactical-adv .chip { font-size: .72rem; padding: .1rem .45rem; border-radius: 1rem; }
+.tactical-adv .adv { background: #2e6b3a; color: #fff; } .tactical-adv .dis { background: #7a2a26; color: #fff; }
+.tactical-adv.cancelled .chip { text-decoration: line-through; opacity: .7; }
+.tactical-roll { display: grid; justify-items: center; gap: .4rem; padding: 1.1rem 1.3rem 1.2rem; border-radius: 2px; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--tf-c-gold, #d4af5a) 18%, transparent), #0c0a08 58%), #0c0a08; border: 1px solid var(--tf-c-gold, #d4af5a); box-shadow: inset 0 0 0 1px #000, 0 18px 48px #000a; color: var(--tf-c-bone, #efe6d2); }
+.tactical-roll.ok { border-color: #3fae4a; } .tactical-roll.fail { border-color: #8a1f1a; }
+.tactical-roll-kind { margin: 0; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--tf-c-bone, #efe6d2) 70%, transparent); }
+.tactical-roll header, .tactical-roll-name { font-family: var(--tf-font-display, Cinzel, serif); font-weight: 600; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; color: var(--tf-c-gold, #d4af5a); font-size: 1.15rem; margin: 0; }
+.tactical-dc, .tactical-dc-plaque { font-family: var(--tf-font-ui, inherit); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .55rem; border: 1px solid var(--tf-c-gold, #d4af5a); border-radius: 0; color: var(--tf-c-gold, #d4af5a); }
+.tactical-d20 { position: relative; width: 6rem; height: 6rem; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: radial-gradient(circle at 40% 35%, #f0c96a, #9c6b1f); color: #1a1410; font-size: 2.6rem; font-weight: 800; animation: tactical-land 0.8s var(--tf-ease-dice, cubic-bezier(0.18, 0.89, 0.32, 1.12)) both; }
+.tactical-roll.nat20 .tactical-d20 { background: radial-gradient(circle at 40% 35%, #fff2b0, #e0a020); box-shadow: 0 0 32px #ffd560, 0 0 64px #d4af5a88; }
+.tactical-roll.nat20 { box-shadow: inset 0 0 0 1px #000, 0 0 48px #d4af5a99, 0 18px 48px #000a; }
+.tactical-roll.nat1 .tactical-d20 { background: radial-gradient(circle at 40% 35%, #c0605a, #5a1a16); color: #fff; }
+.tactical-roll.nat1 { background: radial-gradient(120% 90% at 50% 0%, #5a1a1688, #0c0a08 58%), #0c0a08; }
+.tactical-dropped { position: absolute; right: -1.6rem; top: .2rem; font-size: 1rem; opacity: .5; text-decoration: line-through; }
+.tactical-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin: 0; padding: 0; }
+.tactical-chip { font-size: .78rem; padding: .15rem .5rem; border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 45%, transparent); animation: tactical-chip-in 0.28s ease both; animation-delay: calc(var(--i, 0) * 80ms); }
+.tactical-break { margin: 0; font-size: .85rem; opacity: .9; }
+.tactical-total { margin: 0; font-size: 1.6rem; } .tactical-total em, .tactical-seal { font-size: .78rem; font-style: normal; margin-left: .5rem; letter-spacing: .14em; font-weight: 700; }
+.tactical-roll.ok .tactical-seal { color: #6fbf6a; } .tactical-roll.fail .tactical-seal { color: #d0473d; }
+@keyframes tactical-chip-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.tactical-react { position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 60; padding: .9rem; border-radius: 1rem; background: #241c14; border: 2px solid #d9a441; box-shadow: 0 8px 30px #000a; }
+.tactical-react-btns { display: flex; gap: .5rem; } .tactical-react-btns button { flex: 1; min-height: 3rem; }
+.tactical-prefs { display: grid; gap: .35rem; } .tactical-prefs label { display: flex; justify-content: space-between; gap: .5rem; text-transform: capitalize; }
+@keyframes tactical-land { from { transform: scale(.3) rotate(-120deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tactical-d20, .tactical-chip { animation: none; } .tactical-move-fill { transition: none; } }
+@media (min-width: 700px) { .tactical-react { left: auto; width: 24rem; } }
+.tactical-move.compact { height: .35rem; min-width: 3rem; display: inline-block; vertical-align: middle; margin-left: .3rem; }
+.tactical-react-dock { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60; width: min(420px, 94vw); }
+
+/* Dock owns placement so the dialog does not sit on top of the player tab bar. */
+.tactical-react-dock .tactical-react { position: relative; left: auto; right: auto; bottom: auto; width: 100%; }
+html[data-view="player"] .tactical-react-dock { bottom: calc(var(--ps-nav-h, 62px) + 12px); }

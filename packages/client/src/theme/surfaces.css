@@ -1,0 +1,119 @@
+/* Gilded Tome surfaces: panels, frames, and buttons.
+   Import after theme/tokens.css. Map tools and other unclassed <button>s stay unstyled. */
+
+.panel {
+  background: var(--tf-surface-panel);
+  border: var(--tf-border-gilt);
+  box-shadow: var(--tf-e-2), var(--tf-border-inset);
+  border-radius: var(--tf-r-1);
+  padding: 1.1rem 1.2rem;
+  position: relative;
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, 0.06);
+}
+.panel--leather,
+.panel-leather {
+  background: var(--tf-surface-leather);
+  border: var(--tf-border-gilt);
+  box-shadow: var(--tf-e-3), var(--tf-border-inset);
+  border-radius: var(--tf-r-2);
+}
+.panel--parchment,
+.parchment {
+  background: var(--tf-surface-parchment);
+  color: var(--tf-c-ink);
+  font-family: var(--tf-font-prose);
+}
+.frame {
+  border: 28px solid transparent;
+  border-image: var(--tf-frame-ornate);
+}
+.frame-thin {
+  border: 10px solid transparent;
+  border-image: var(--tf-frame-thin);
+}
+
+.btn,
+button.secondary,
+button.ghost,
+.btn-primary,
+.btn-ghost,
+button[type="submit"]:not(.secondary):not(.ghost):not(.btn-ghost):not(.small):not(.tr-mini):not(.tr-ov-btn):not(.au-link):not(.chat-undelivered) {
+  font: 600 var(--tf-fs-sm)/1 var(--tf-font-display);
+  letter-spacing: 0.08em;
+  padding: 12px 22px;
+  border-radius: var(--tf-r-1);
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-shadow: none;
+  transition: border-color var(--tf-dur-fast) var(--tf-ease-standard),
+    color var(--tf-dur-fast) var(--tf-ease-standard),
+    filter var(--tf-dur-fast) var(--tf-ease-standard),
+    box-shadow var(--tf-dur-fast) var(--tf-ease-standard),
+    transform 80ms var(--tf-ease-standard);
+}
+.btn,
+button.secondary {
+  color: var(--tf-c-gilt-bright);
+  background: linear-gradient(180deg, #2E241A, #1A140E);
+  border: 1px solid var(--tf-c-gilt-deep);
+  box-shadow: inset 0 0 0 1px rgba(232, 203, 134, 0.12), var(--tf-e-1);
+}
+.btn:hover:not(:disabled),
+button.secondary:hover:not(:disabled) {
+  border-color: var(--tf-c-gilt);
+  color: #FFF1CC;
+  filter: brightness(1.06);
+}
+.btn-primary,
+button[type="submit"]:not(.secondary):not(.ghost):not(.btn-ghost):not(.small):not(.tr-mini):not(.tr-ov-btn):not(.au-link):not(.chat-undelivered) {
+  color: var(--tf-c-ink);
+  background: linear-gradient(180deg, #F1D795 0%, #C9A25A 55%, #9C7838 100%);
+  border: 1px solid #5E4520;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.25), var(--tf-e-2);
+}
+.btn-primary:hover:not(:disabled),
+button[type="submit"]:not(.secondary):not(.ghost):not(.btn-ghost):not(.small):not(.tr-mini):not(.tr-ov-btn):hover:not(:disabled) {
+  filter: brightness(1.05);
+  border-color: var(--tf-c-gilt);
+}
+.btn-ghost,
+button.ghost {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--tf-c-vellum-dim);
+  box-shadow: none;
+}
+.btn-ghost:hover:not(:disabled),
+button.ghost:hover:not(:disabled) {
+  border-color: var(--tf-c-gilt-deep);
+  color: var(--tf-c-gilt-bright);
+}
+.btn:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.btn-ghost:active:not(:disabled),
+button.secondary:active:not(:disabled),
+button.ghost:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled,
+.btn-primary:disabled,
+.btn-ghost:disabled,
+button.secondary:disabled,
+button.ghost:disabled,
+button[type="submit"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+  transform: none;
+}

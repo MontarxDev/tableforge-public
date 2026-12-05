@@ -1,0 +1,18 @@
+POCKET GUIDE
+
+An invented plain-text booklet used to test heading detection.
+
+Lantern Etiquette
+Travellers in this made-up world leave a lamp burning at crossroads so the next traveller can find the way. Snuffing a crossroads lamp is a grave insult.
+
+Quickstep Charm
+1st-level transmutation
+Casting Time: 1 bonus action
+Range: Touch
+Components: V
+Duration: 1 minute
+The touched creature's speed increases by 10 feet for the duration.
+
+Ring of Second Breakfast
+Ring, uncommon
+While wearing this invented ring, you need half as much food each day.

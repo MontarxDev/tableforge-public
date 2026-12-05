@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Tableforge
+GenericName=AI Dungeon Master
+Comment=Start the local D&D table (host, voices, UI) and open it
+Exec="@ROOT@/scripts/omarchy-launch.sh"
+Icon=tableforge
+Terminal=false
+Categories=Game;RolePlaying;
+Keywords=dnd;d&d;dungeon;master;rpg;tabletop;
+StartupNotify=true
+Actions=stop;
+
+[Desktop Action stop]
+Name=Stop Tableforge
+Exec="@ROOT@/scripts/omarchy-launch.sh" --stop

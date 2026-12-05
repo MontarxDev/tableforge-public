@@ -1,0 +1,475 @@
+{
+ "model": "qwen3:8b",
+ "mem": {
+  "loadS": 2.7,
+  "sizeMiB": 7172,
+  "vramMiB": 7172,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 7404,
+   "total": 12227
+  },
+  "memAvailBefore": 22463,
+  "memAvailAfter": 22196,
+  "runnerRssMiB": 959
+ },
+ "tools": [
+  {
+   "id": "attack",
+   "expect": [
+    "start_encounter",
+    "roll_dice"
+   ],
+   "called": [
+    "start_encounter"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 5704.502855000001,
+   "firstWord": 6363.336845,
+   "total": 8856.17124,
+   "rounds": 2,
+   "narration": "The road up Chapel Hill is slick with autumn rain, the faint scent of damp earth rising from the soil. Ilsa charges forward, longsword gleaming in the dim light, her boots splashing through puddles as she meets the nearest goblin in a blur of motion. The creature’s snarling face comes into view, its eyes glowing faintly in the dark, and with a sudden cry, it lunges. \n\n<npc name=\"Goblin\" traits=\"gruff, snarling, muddy\">\"Die, soldier!\"</npc> \n\nDo you parry, strike, or dash to avoid the attack?"
+  },
+  {
+   "id": "cast-heal",
+   "expect": [
+    "cast_spell"
+   ],
+   "called": [
+    "cast_spell"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1001.6442659999993,
+   "firstWord": 1532.5970389999984,
+   "total": 2996.369621,
+   "rounds": 2,
+   "narration": "Brann's wounds begin to mend as golden light radiates from the healer's touch. He gasps in relief, his breathing steadier now. \n\n\"Thank you,\" he murmurs, rubbing his arm where the blood had pooled. \"I feel... better.\"\n\nThe tension in the air lightens, but the distant sound of goblin laughter still echoes through the woods. What now?"
+  },
+  {
+   "id": "lockpick",
+   "expect": [
+    "roll_dice"
+   ],
+   "called": [
+    "roll_dice"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 816.0964749999985,
+   "firstWord": 1350.7738469999967,
+   "total": 2589.5971269999973,
+   "rounds": 2,
+   "narration": "You manage to twist the tumblers with a soft *click* — the lock opens. Inside, the chest reveals a collection of old trinkets, a rusted dagger, and a sealed letter tied with a faded ribbon. The letter bears the crest of the Bent Nail inn. Do you read it, or take the dagger and trinkets?"
+  },
+  {
+   "id": "tavern",
+   "expect": [
+    "set_scene_mood",
+    "set_scene"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 74.46889699999883,
+   "firstWord": 720.5290679999998,
+   "total": 2662.211271,
+   "rounds": 1,
+   "narration": "The Bent Nail is a warm, dimly lit tavern with a hearth crackling and the scent of roasted meat and ale hanging in the air. The barkeep, a broad-shouldered man with a beard and a frown, nods at you as you enter. \n\n<npc name=\"Marta Quill\" traits=\"friendly human innkeeper\">\"Welcome to the Bent Nail. Rain’s been a bother, hasn’t it? Come to the bar, or is there something else you need?\"</npc> \n\nWhat do you do?"
+  },
+  {
+   "id": "long-rest",
+   "expect": [
+    "take_rest"
+   ],
+   "called": [
+    "take_rest"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 76.38717899999756,
+   "firstWord": 3040.607609999999,
+   "total": 4375.711940999998,
+   "rounds": 2,
+   "narration": "You stir from your rest, feeling the warmth of the fire and the rejuvenation of your strength. The rain has eased, and the dim light of the mill casts long shadows across the floor. The tension of the night lingers, but so does the sense of safety — for now. The mill door stands firm, and the watch is set. What do you do next?"
+  },
+  {
+   "id": "rules-q",
+   "expect": [
+    "lookup_rule",
+    "lookup_character_option"
+   ],
+   "called": [
+    "lookup_rule"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 486.0085990000007,
+   "firstWord": 1196.075883999998,
+   "total": 3788.5259929999993,
+   "rounds": 2,
+   "narration": "The **Prone** condition restricts your movement and affects your attacks in two key ways:\n\n1. **Restricted Movement**: You can either crawl or spend half your speed (rounded down) to right yourself and end the condition. If your speed is 0, you cannot right yourself.\n\n2. **Attacks Affected**: You have **Disadvantage** on attack rolls. Attackers within 5 feet of you gain **Advantage** on their attacks against you. If they are farther away, their attack rolls have **Disadvantage**.\n\nBe careful—this condition can leave you vulnerable and slow your movement. What do you do?"
+  },
+  {
+   "id": "damage",
+   "expect": [
+    "update_character_hp",
+    "apply_damage"
+   ],
+   "called": [
+    "apply_damage"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 1,
+   "leaked": false,
+   "ttft": 85.04525799999828,
+   "firstWord": 1128.4105569999992,
+   "total": 2963.827991999995,
+   "rounds": 2,
+   "narration": "Ilsa grunts as the goblin's scimitar finds its mark, sending a sharp pain through her arm. She staggers slightly, but clutches the longsword tightly, her eyes narrowing on the goblin. The cart behind her creaks as it sways, offering a momentary cover. You can feel the tension in the air — the goblin’s eyes glint with malice, and the other goblins are watching, waiting for the next move. What do you do?"
+  },
+  {
+   "id": "shove",
+   "expect": [
+    "roll_dice",
+    "apply_condition",
+    "start_encounter"
+   ],
+   "called": [
+    "roll_dice"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 790.385586000004,
+   "firstWord": 1383.104511000005,
+   "total": 3675.9951380000057,
+   "rounds": 2,
+   "narration": "You shove the bandit with all your strength, and he staggers, falling to his knees. With a determined push, you knock him prone to the wet stone, his cry of pain echoing across the bridge. The river below swirls with the autumn rain, casting a dim glow on the damp surface.\n\nThe bandit's eyes dart toward you, and he scrambles to his feet, brushing off the mud. His hand moves toward the dagger at his hip, but he hesitates, glancing at the other bandits who have yet to react.\n\nWhat do you do?"
+  },
+  {
+   "id": "quest",
+   "expect": [
+    "journal_update"
+   ],
+   "called": [
+    "journal_update"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1871.4628779999985,
+   "firstWord": 2387.2398669999966,
+   "total": 4557.006930999996,
+   "rounds": 2,
+   "narration": "Marta's eyes gleam with satisfaction as she slaps the table. \"Twenty gold pieces for the whole affair, and a free stay at the Bent Nail for the duration. But hear me out — if you bring me Old Wendel back, I'll throw in another ten. And no need to be heroes, just find the thief and bring them to me.\"\n\nThe inn's scent of warm ale and spiced meat fills the air as the party nods, ready to set out into the dark. What do you do next?"
+  },
+  {
+   "id": "quest-2",
+   "expect": [
+    "journal_update"
+   ],
+   "called": [
+    "journal_update"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1610.2194490000038,
+   "firstWord": 1911.9684600000037,
+   "total": 3040.3425910000005,
+   "rounds": 2,
+   "narration": "\"Very well, then. I'll have the village prepare a reward, but I expect you to bring me the culprits before the moon rises. Half the sum now, and the rest when the deed is done. I trust you're up to the task?\""
+  },
+  {
+   "id": "loot",
+   "expect": [
+    "award_loot",
+    "roll_dice"
+   ],
+   "called": [
+    "award_loot"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 811.9995219999983,
+   "firstWord": 1764.5823260000034,
+   "total": 3051.905808000003,
+   "rounds": 2,
+   "narration": "The bandits' camp is a modest trove, with 14 gold pieces and 30 silver, plus a Potion of Healing and a silvered dagger. You divide the loot among yourselves, and the dagger feels strangely familiar — as if it belonged to one of the fallen. The air is thick with the scent of smoke and damp earth, and the silence of the forest is unnervingly heavy. What do you do next?"
+  },
+  {
+   "id": "shop",
+   "expect": [
+    "open_shop"
+   ],
+   "called": [
+    "open_shop"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1246.517448999999,
+   "firstWord": 1682.7959869999977,
+   "total": 3249.0742370000007,
+   "rounds": 2,
+   "narration": "Old Thornwick squints at your dagger, then nods. \"A sturdy blade, but it's rusted through. I'll take it for a coin or two. As for your shield—here, try this.\" He tosses you a sturdy iron shield etched with a wolf's head. \"Ten gold, and it's yours. No need to haggle, stranger.\""
+  },
+  {
+   "id": "npc",
+   "expect": [
+    "introduce_npc"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 89.75920400000177,
+   "firstWord": 900.1050370000012,
+   "total": 2716.5175979999985,
+   "rounds": 1,
+   "narration": "<npc name=\"Marta Quill\" traits=\"middle-aged woman, warm and curious innkeeper\">\"You're not from around here, are you?\"</npc> \n\nThe firelight flickers across her face, casting shadows that dance like secrets. \"The miller's apprentice, Pell, is the one who asked me to keep an eye on the chapel. But I’ve seen more than just him lately—candles disappearing, lanterns broken, and a strange chill in the air. You’re not here for the warmth, are you?\""
+  },
+  {
+   "id": "deed",
+   "expect": [
+    "record_deed"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 78.96423499999946,
+   "firstWord": 583.6368020000009,
+   "total": 3416.9342520000064,
+   "rounds": 1,
+   "narration": "The villagers murmur as you return the candles, their flickering light briefly restoring the chapel's dim glow. Reeve Odo, short-tempered and proud, takes the candles with a glare, his fingers tightening around them. \"You've done well,\" he mutters, though his tone lacks warmth. He turns to the crowd, his voice rising. \"Now, who among you can tell me where the thief has gone?\"\n\nThe square is tense, the weight of suspicion heavy in the air. A hush falls over the gathered villagers, and the eyes of the crowd turn to you. The thief's trail is still warm, and the villagers are eager for answers. What do you do?"
+  },
+  {
+   "id": "creative-spell",
+   "expect": [
+    "rule_spell_use"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 74.92343300000357,
+   "firstWord": 636.5953930000032,
+   "total": 2954.978473000003,
+   "rounds": 1,
+   "narration": "Wren's fingers flicker with magic, and the reeve's stew takes on a bitter, ash-like scent. The reeve gags, his face contorting in disgust, and he slams his cup down, storming out of the inn without a word. \n\n<npc name=\"Reeve Odo\" traits=\"short-tempered human reeve\">\"I'm done with this stinking stew!\"</npc>\n\nThe inn is suddenly quieter, the tension in the air thick. Marta Quill sighs, her expression one of resigned frustration. \n\nWhat do you do next?"
+  }
+ ],
+ "rules": [],
+ "freeform": [],
+ "narration": [
+  {
+   "id": "arrival",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 71.47519399999874,
+   "firstWord": 665.4894379999969,
+   "total": 1609.548821999997,
+   "rounds": 1,
+   "narration": "The village lies below, a patchwork of thatched roofs and stone cottages, the rain turning the roads into slick paths. The old mill is visible at the base of the hill, its dark windows glowing faintly. A chill wind carries the sound of goblin laughter from the mill's direction. What do you do?"
+  },
+  {
+   "id": "crit",
+   "expect": [],
+   "called": [
+    "apply_damage"
+   ],
+   "hit": false,
+   "hitValid": false,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 865.0015300000014,
+   "firstWord": 1507.3545430000013,
+   "total": 3030.293088000006,
+   "rounds": 2,
+   "narration": "The goblin boss crumples to the ground, its body twitching as the final blow lands. The other goblins scatter, whimpering and darting into the shadows. Ilsa stands over the fallen creature, her longsword still raised, the rain beginning to fall in earnest. The air is thick with tension, and the faint sound of splashing water echoes from the nearby stream.\n\nWhat do you do next?"
+  },
+  {
+   "id": "social",
+   "expect": [],
+   "called": [
+    "introduce_npc",
+    "introduce_npc"
+   ],
+   "hit": false,
+   "hitValid": false,
+   "calls": 2,
+   "validCalls": 2,
+   "rawValidCalls": 2,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 88.87404500000412,
+   "firstWord": 6429.494700000003,
+   "total": 8569.026202000001,
+   "rounds": 3,
+   "narration": "Pell leans against the bar, his eyes flicking to the silver piece on the counter. \"Aye, that's the one,\" he mutters, more to himself than to you. \"He’s been taking the oil, but not for nothing. He’s been paying in silver, but not for the oil. He’s been paying for the *light*.\" His smirk widens. \"And I reckon he’s not the only one. There’s a whole lot of folks in this village who’d rather be in the dark.\""
+  },
+  {
+   "id": "dread",
+   "expect": [],
+   "called": [
+    "set_scene"
+   ],
+   "hit": false,
+   "hitValid": false,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1572.7530700000061,
+   "firstWord": 2178.0235250000114,
+   "total": 4709.808621000004,
+   "rounds": 2,
+   "narration": "The damp, stone passage opens into a vast crypt, its vaulted ceiling lost in darkness. Water pools in shallow basins, reflecting the flickering torchlight like scattered stars. The air is thick with the scent of damp earth and mildew, and the sound of dripping water echoes faintly from the stone walls.\n\nYou step cautiously, the water rising to your ankles as you move deeper. A faint glow emanates from the far end of the chamber — a flickering light, like a lantern suspended in the dark. It feels... intentional. \n\nDo you move toward the light, or call for the others to follow?"
+  }
+ ],
+ "latency": null,
+ "voice": null
+}

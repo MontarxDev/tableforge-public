@@ -1,0 +1,74 @@
+[
+ {
+  "speaker": "DM",
+  "start": 0.0,
+  "end": 3.33,
+  "text": "Roll for initiative, everyone. The goblins burst out of the brush."
+ },
+ {
+  "speaker": "Ava",
+  "start": 3.93,
+  "end": 5.13,
+  "text": "I got a seventeen."
+ },
+ {
+  "speaker": "Bram",
+  "start": 5.73,
+  "end": 8.15,
+  "text": "Mine is twelve, with my dex bonus."
+ },
+ {
+  "speaker": "Cass",
+  "start": 8.75,
+  "end": 10.18,
+  "text": "I rolled a nineteen!"
+ },
+ {
+  "speaker": "DM",
+  "start": 10.78,
+  "end": 15.74,
+  "text": "Okay. The goblin chief, Grukk, snarls at you. He promised the mayor fifty gold for your heads."
+ },
+ {
+  "speaker": "Ava",
+  "start": 16.34,
+  "end": 18.79,
+  "text": "I cast bless and I'm concentrating on it."
+ },
+ {
+  "speaker": "DM",
+  "start": 19.39,
+  "end": 23.41,
+  "text": "The first goblin attacks Ava from the high ledge. That's a hit, seven damage."
+ },
+ {
+  "speaker": "Bram",
+  "start": 24.01,
+  "end": 27.64,
+  "text": "Can I use my reaction to make an opportunity attack as it leaves?"
+ },
+ {
+  "speaker": "DM",
+  "start": 28.24,
+  "end": 33.31,
+  "text": "Sure. Meanwhile, the old hermit Elric watches from the trees. He knows where the stolen idol is hidden."
+ },
+ {
+  "speaker": "Cass",
+  "start": 33.91,
+  "end": 36.97,
+  "text": "I want to hide behind the wagon and sneak attack the chief."
+ },
+ {
+  "speaker": "DM",
+  "start": 37.57,
+  "end": 40.14,
+  "text": "Grukk is down. The rest flee toward the northern ruins."
+ },
+ {
+  "speaker": "Ava",
+  "start": 40.74,
+  "end": 44.29,
+  "text": "Let's follow them, and we should ask Elric about the idol later."
+ }
+]

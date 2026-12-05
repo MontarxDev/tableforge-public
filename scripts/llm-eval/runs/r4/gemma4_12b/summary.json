@@ -1,0 +1,66 @@
+{
+ "model": "gemma4:12b",
+ "mem": {
+  "loadS": 3.3,
+  "sizeMiB": 1289,
+  "vramMiB": 1289,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 9346,
+   "total": 12227
+  },
+  "memAvailBefore": 22464,
+  "memAvailAfter": 21705,
+  "runnerRssMiB": 1948,
+  "gpuPeak": {
+   "used": 9362,
+   "total": 12227
+  }
+ },
+ "tools": {
+  "hit": 12,
+  "hitValid": 12,
+  "of": 14,
+  "calls": 16,
+  "valid": 16,
+  "validPct": 100,
+  "rawValid": 15,
+  "rawValidPct": 94,
+  "blockedCases": 0,
+  "leaked": 0
+ },
+ "rules": {
+  "correct": 15,
+  "cited": 15,
+  "of": 15
+ },
+ "freeform": {
+  "valid": 0,
+  "firstTry": 0,
+  "rawSchemaOk": 0,
+  "of": 0,
+  "sensePct": null
+ },
+ "turn": {
+  "medianS": 5.6,
+  "p90S": 12.9,
+  "firstTokenMedianS": 0.7,
+  "firstWordMedianS": 1.3,
+  "firstWordP90S": 2.6,
+  "rulesMedianS": 1.2,
+  "refereeMedianS": null
+ },
+ "latency16k": {
+  "promptTokens": 16370,
+  "ttftS": 12.7,
+  "totalS": 12.7,
+  "completionTokens": 13,
+  "tokPerS": 46.2
+ },
+ "voice": null
+}

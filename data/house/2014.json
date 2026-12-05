@@ -1,0 +1,186 @@
+{
+  "source": "tableforge-house",
+  "note": "House content for Tableforge. Not the SRD. Descriptions are original mechanics, not text from a published book.",
+  "entities": [
+    {
+      "entityType": "spell",
+      "slug": "toll-the-dead",
+      "name": "Toll the Dead",
+      "data": {
+        "level": 0,
+        "school": "necromancy",
+        "classes": ["cleric"],
+        "castingTime": "1 action",
+        "range": "60 feet",
+        "components": ["V", "S"],
+        "duration": "Instantaneous",
+        "concentration": false,
+        "save": { "ability": "wis", "onSuccess": "none" },
+        "damageType": "necrotic",
+        "house": true,
+        "houseRule": "toll-the-dead",
+        "source": "tableforge-house"
+      },
+      "textMarkdown": "House cantrip, not from the SRD. Choose one creature that can hear you. It makes a Wisdom saving throw. On a failure it takes 1d8 necrotic damage, or 1d12 necrotic damage if it is already missing any hit points. It takes nothing on a success. You roll one extra die at 5th, 11th, and 17th level."
+    },
+    {
+      "entityType": "spell",
+      "slug": "ray-of-sickness",
+      "name": "Ray of Sickness",
+      "data": {
+        "level": 1,
+        "school": "necromancy",
+        "classes": ["cleric"],
+        "castingTime": "1 action",
+        "range": "60 feet",
+        "components": ["V", "S"],
+        "duration": "Instantaneous",
+        "concentration": false,
+        "attackType": "ranged",
+        "damageType": "poison",
+        "house": true,
+        "source": "tableforge-house"
+      },
+      "textMarkdown": "House spell, not from the SRD. Make a ranged spell attack. On a hit the target takes 2d8 poison damage and must succeed on a Constitution saving throw or be poisoned until the end of your next turn."
+    },
+    {
+      "entityType": "spell",
+      "slug": "ensnaring-strike",
+      "name": "Ensnaring Strike",
+      "data": {
+        "level": 1,
+        "school": "conjuration",
+        "classes": ["paladin"],
+        "castingTime": "1 bonus action",
+        "range": "Self",
+        "components": ["V"],
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true,
+        "house": true,
+        "source": "tableforge-house"
+      },
+      "textMarkdown": "House spell, not from the SRD. The next time you hit a creature with a weapon before this turn ends, it makes a Strength saving throw or is restrained by vines. It repeats the save at the end of each of its turns."
+    },
+    {
+      "entityType": "subclass",
+      "slug": "death-domain",
+      "name": "Death Domain",
+      "data": {
+        "class": "cleric",
+        "flavor": "Divine Domain",
+        "house": true,
+        "source": "tableforge-house",
+        "summary": "House domain. Martial weapons, a necromancy cantrip that can catch a second creature, and a melee burst of necrotic power.",
+        "description": "House divine domain, not from the SRD. You study the moment life fails.",
+        "spells": ["false-life", "ray-of-sickness", "blindness-deafness", "ray-of-enfeeblement", "animate-dead", "vampiric-touch", "blight", "death-ward", "antilife-shell", "cloudkill"],
+        "features": [
+          { "level": 1, "name": "Bonus Proficiency", "text": "You are proficient with martial weapons." },
+          { "level": 1, "name": "Reaper", "text": "When a necromancy cantrip would affect one creature, you may also affect a second creature within 5 feet of the first." },
+          { "level": 2, "name": "Channel Divinity: Touch of Death", "text": "When you hit with a melee attack, you may spend this use to deal extra necrotic damage equal to 5 + twice your cleric level." },
+          { "level": 6, "name": "Inescapable Destruction", "text": "Necrotic damage you deal ignores resistance to necrotic damage." },
+          { "level": 8, "name": "Divine Strike", "text": "Once on each of your turns, a weapon hit deals an extra 1d8 necrotic. This becomes 2d8 at 14th level." },
+          { "level": 17, "name": "Improved Reaper", "text": "When you cast a necromancy spell of 1st through 5th level at one creature, you may also target a second creature within 5 feet of it." }
+        ]
+      },
+      "textMarkdown": "House domain, not the SRD. Martial weapons, Reaper, and Touch of Death. Later features are recorded here as data."
+    },
+    {
+      "entityType": "subclass",
+      "slug": "oath-of-the-ancients",
+      "name": "Oath of the Ancients",
+      "data": {
+        "class": "paladin",
+        "flavor": "Sacred Oath",
+        "house": true,
+        "source": "tableforge-house",
+        "summary": "House oath. Nature's Wrath, Turn the Faithless, and a later aura that dulls spells.",
+        "description": "House paladin oath, not from the SRD. You swear to keep living things in the light.",
+        "spells": ["ensnaring-strike", "speak-with-animals", "moonbeam", "misty-step", "plant-growth", "protection-from-energy", "ice-storm", "stoneskin", "commune-with-nature", "tree-stride"],
+        "features": [
+          { "level": 3, "name": "Nature's Wrath", "text": "Spend this use as an action. One creature you can see within 10 feet makes a Strength or Dexterity save, its choice. On a failure it is restrained and repeats the save at the end of each of its turns." },
+          { "level": 3, "name": "Turn the Faithless", "text": "Spend this use as an action. Each fey or fiend within 30 feet that can see or hear you makes a Wisdom save or is turned for 1 minute." },
+          { "level": 7, "name": "Aura of Warding", "text": "You and allies within 10 feet have resistance to damage from spells. The radius becomes 30 feet at 18th level." },
+          { "level": 15, "name": "Undying Sentinel", "text": "Once per long rest, when you would drop to 0 hit points, you drop to 1 instead." },
+          { "level": 20, "name": "Elder Champion", "text": "Once per long rest, for 1 minute, you regain 10 hit points at the start of each of your turns, and enemies within 10 feet have disadvantage on saves against your paladin spells." }
+        ]
+      },
+      "textMarkdown": "House oath, not the SRD. Oath spells, Nature's Wrath, and Turn the Faithless. Aura of Warding and the later features are data."
+    },
+    {
+      "entityType": "background",
+      "slug": "soldier",
+      "name": "Soldier",
+      "data": {
+        "house": true,
+        "source": "tableforge-house",
+        "skillProficiencies": ["Athletics", "Intimidation"],
+        "toolProficiencies": ["one gaming set", "vehicles (land)"],
+        "feature": {
+          "name": "Rank and File",
+          "text": "You held a rank. Soldiers and guards who share that life will hear you out, tell you the watch's ordinary news, and let you bunk with them if you keep the peace."
+        }
+      },
+      "textMarkdown": "House background, not the SRD. Athletics, Intimidation, a gaming set, and land vehicles. Rank and File: soldiers give you a hearing and a bunk."
+    },
+    {
+      "entityType": "background",
+      "slug": "charlatan",
+      "name": "Charlatan",
+      "data": {
+        "house": true,
+        "source": "tableforge-house",
+        "skillProficiencies": ["Deception", "Sleight of Hand"],
+        "toolProficiencies": ["disguise kit", "forgery kit"],
+        "feature": {
+          "name": "A Second Name",
+          "text": "You keep a spare name, papers, and a costume. People who have not met you accept that name until they have a reason to check."
+        }
+      },
+      "textMarkdown": "House background, not the SRD. Deception, Sleight of Hand, a disguise kit, and a forgery kit. A Second Name is a spare identity people accept at face value."
+    },
+    {
+      "entityType": "subclass",
+      "slug": "oath-of-vengeance",
+      "name": "Oath of Vengeance",
+      "data": {
+        "class": "paladin",
+        "flavor": "Sacred Oath",
+        "house": true,
+        "source": "tableforge-house",
+        "summary": "House oath. Mark one foe, halt another, and later hunt them when they strike.",
+        "description": "House paladin oath, not from the SRD. You swear to chase a wrong until it is finished.",
+        "spells": ["bane", "hunters-mark", "hold-person", "misty-step", "haste", "protection-from-energy", "banishment", "dimension-door", "hold-monster", "scrying"],
+        "features": [
+          { "level": 3, "name": "Abjure Enemy", "text": "Spend this use as an action on one creature you can see within 60 feet. It makes a Wisdom save, with disadvantage if it is a fiend or undead. On a failure it is frightened and its speed is 0 for 1 minute or until it takes damage. On a success its speed is halved for the same duration." },
+          { "level": 3, "name": "Vow of Enmity", "text": "Spend this use as a bonus action on one creature you can see within 10 feet. You have advantage on attack rolls against it for 1 minute, or until it drops to 0 hit points." },
+          { "level": 7, "name": "Relentless Avenger", "text": "When you hit with an opportunity attack, you may move up to half your speed as part of that reaction. That move does not provoke opportunity attacks." },
+          { "level": 15, "name": "Soul of Vengeance", "text": "When the creature under your Vow of Enmity attacks, you may use your reaction to make one melee weapon attack against it if it is within your reach." },
+          { "level": 20, "name": "Avenging Angel", "text": "As an action, once per long rest, for 1 hour you gain a flying speed of 60 feet. The first time an enemy enters 30 feet of you or starts its turn there, it makes a Wisdom save or is frightened of you until it takes damage. Attack rolls against that frightened creature have advantage." }
+        ]
+      },
+      "textMarkdown": "House oath, not the SRD. Oath spells, Abjure Enemy, and Vow of Enmity. Later features are enforced by the engine."
+    },
+    {
+      "entityType": "subclass",
+      "slug": "oath-of-redemption",
+      "name": "Oath of Redemption",
+      "data": {
+        "class": "paladin",
+        "flavor": "Sacred Oath",
+        "house": true,
+        "source": "tableforge-house",
+        "summary": "House oath. Talk first, catch a violent blow, and later stand in for an ally's wound.",
+        "description": "House paladin oath, not from the SRD. You swear to stop a fight before it draws blood.",
+        "spells": ["sanctuary", "sleep", "calm-emotions", "hold-person", "counterspell", "hypnotic-pattern", "resilient-sphere", "stoneskin", "hold-monster", "wall-of-force"],
+        "features": [
+          { "level": 3, "name": "Emissary of Peace", "text": "Spend this use as a bonus action. For 10 minutes you have a +5 bonus on Charisma (Persuasion) checks." },
+          { "level": 3, "name": "Rebuke the Violent", "text": "When a creature you can see within 30 feet hits another creature with an attack, you may use your reaction. The attacker makes a Wisdom save or takes radiant damage equal to the damage it just dealt. On a success it takes half." },
+          { "level": 7, "name": "Aura of the Guardian", "text": "When a creature within 10 feet of you takes damage, you may use your reaction to take that damage instead. The damage is not reduced. The radius becomes 30 feet at 18th level." },
+          { "level": 15, "name": "Protective Spirit", "text": "At the end of your turn, if you have at most half your hit points, you regain hit points equal to 1d6 plus half your paladin level." },
+          { "level": 20, "name": "Emissary of Redemption", "text": "You have resistance to damage dealt by other creatures. When a creature hits you, it takes radiant damage equal to half the damage you took. If you attack a creature, cast a spell on it, or deal it damage any other way, you lose both benefits against that creature until you finish a long rest." }
+        ]
+      },
+      "textMarkdown": "House oath, not the SRD. Oath spells, Emissary of Peace, and Rebuke the Violent. The aura and later features are enforced by the engine."
+    }
+  ]
+}

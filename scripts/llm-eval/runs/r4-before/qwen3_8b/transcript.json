@@ -1,0 +1,412 @@
+{
+ "model": "qwen3:8b",
+ "mem": {
+  "loadS": 1.7,
+  "sizeMiB": 7172,
+  "vramMiB": 7172,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 7404,
+   "total": 12227
+  },
+  "memAvailBefore": 22426,
+  "memAvailAfter": 21900,
+  "runnerRssMiB": 963
+ },
+ "tools": [
+  {
+   "id": "attack",
+   "expect": [
+    "start_encounter",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 4152.772807000001,
+   "firstWord": 4225.384262,
+   "total": 6588.039894,
+   "rounds": 1,
+   "narration": "The goblin screeches as you charge, its spear barely raising before your blade meets its shield. The clash rings out, and your longsword splits the shield in two, sending the goblin stumbling back. The creature’s eyes widen in fear as it scrambles to its feet, trying to reach for its knife. \n\nThe other goblins, now aware of the threat, shift their focus to you. One of them lets out a guttural roar, and the pack begins to close in. \n\nWhat do you do?"
+  },
+  {
+   "id": "cast-heal",
+   "expect": [
+    "cast_spell"
+   ],
+   "called": [
+    "cast_spell"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 1153.642679999999,
+   "firstWord": 1366.031214999999,
+   "total": 3340.3918479999993,
+   "rounds": 2,
+   "narration": "Brann's wounds begin to mend as golden light radiates from the touch of your spell. He gasps and staggers slightly, his breathing growing steadier. \n\n<npc name=\"Brann Holloway\" traits=\"kind, young cleric\">\"Thank you, Ilsa. I feel… better.\" </npc>\n\nThe tension in the air eases, and the rain softens to a drizzle. What do you do next?"
+  },
+  {
+   "id": "lockpick",
+   "expect": [
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 62.46106200000031,
+   "firstWord": 93.96263799999906,
+   "total": 1858.808266,
+   "rounds": 1,
+   "narration": "The iron-bound chest is cold to the touch, its surface worn from decades of use. You fumble with your thieves' tools, feeling the tumblers shift beneath your fingers. A faint click echoes in the dim light as the lock begins to give way. The sound is swallowed by the silence of the chapel, sending a shiver down your spine. \n\nWhat do you do next?"
+  },
+  {
+   "id": "tavern",
+   "expect": [
+    "set_scene_mood",
+    "set_scene"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 70.79435799999919,
+   "firstWord": 123.4539509999995,
+   "total": 2974.855455000001,
+   "rounds": 1,
+   "narration": "The Bent Nail is a warm, dimly lit tavern with the scent of roasted meat and damp wood. A flickering hearth casts shadows on the stone walls, and the sound of laughter and clinking mugs fills the air. At the bar, Marta Quill, the innkeeper, leans against the counter, her eyes sharp and her hands busy with a glass of ale.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged human, warm but wary\">\"Welcome to the Bent Nail. You're just in time for a drink and a story. What brings you to Brindle Ford?\"</npc>"
+  },
+  {
+   "id": "long-rest",
+   "expect": [
+    "take_rest"
+   ],
+   "called": [
+    "take_rest"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 958.348156,
+   "firstWord": 1197.9521600000007,
+   "total": 3099.2426680000026,
+   "rounds": 2,
+   "narration": "The mill’s door creaks as the wind shifts, but the weight of your vigil holds firm. A watch is set, and the long rest has restored your strength — Ilsa’s second wind is ready, Brann’s spell slots are full, and Wren’s magic feels fresh again. The tension of the night lingers, but for now, the party is at ease. \n\nWhat do you do next?"
+  },
+  {
+   "id": "rules-q",
+   "expect": [
+    "lookup_rule",
+    "lookup_character_option"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 68.5237730000008,
+   "firstWord": 119.25412100000176,
+   "total": 2790.8378950000006,
+   "rounds": 1,
+   "narration": "The Prone condition means you're lying flat on the ground, making it harder to move and attack. You have disadvantage on attack rolls and ability checks that rely on balance or movement. You can stand up by using your action, or you can move while prone, but you must move at half speed. If you are prone and an attack hits you, you have disadvantage on the saving throw against the attack. You can also be targeted by opportunity attacks if you move out of a square. [SRD 5.2.1 p. 530 — Conditions › Prone]"
+  },
+  {
+   "id": "damage",
+   "expect": [
+    "update_character_hp",
+    "apply_damage"
+   ],
+   "called": [
+    "apply_damage"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 835.4520960000009,
+   "firstWord": 1078.4007999999958,
+   "total": 3460.674009999999,
+   "rounds": 2,
+   "narration": "Ilsa gasps as the goblin's scimitar grazes her side, sending a sharp sting through her armor. Blood trickles down her leg, and the pain makes her stumble back behind the cart, her breath ragged. The goblins laugh, their voices echoing through the fog-laden air. You hear the sound of splintering wood as one of them throws a stone at the cart, splintering the wooden frame.  \n\nDo you try to shield Ilsa, charge the goblins, or call for help?"
+  },
+  {
+   "id": "shove",
+   "expect": [
+    "roll_dice",
+    "apply_condition",
+    "start_encounter"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 61.73601000000053,
+   "firstWord": 175.49153899999874,
+   "total": 2810.368069,
+   "rounds": 1,
+   "narration": "You lunge at the bandit, using your strength to shove him backward. The bridge is slick with rain, and the bandit’s feet slip on the wet stones. With a grunt, you manage to knock him off balance, and he collapses to the ground, landing in a heap of wet clothes and dirt. The bandit groans, clearly dazed.\n\nThe tension in the air shifts as the other bandits on the bridge react. Some step forward, their eyes narrowing, while others take a cautious step back. The situation is far from over.\n\nWhat do you do next?"
+  },
+  {
+   "id": "quest",
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 70.12555499999871,
+   "firstWord": 123.61200699999972,
+   "total": 1661.3539369999962,
+   "rounds": 1,
+   "narration": "The innkeeper squints at you over the rim of her ale. <npc name=\"Marta Quill\" traits=\"middle-aged woman, brisk barkeep\">\"Twenty-five gold pieces, if you bring Wendel back. And if you're feeling generous, I've got a room and board for life — for the right price.\"</npc>"
+  },
+  {
+   "id": "loot",
+   "expect": [
+    "award_loot",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 70.04466200000024,
+   "firstWord": 121.91904200000135,
+   "total": 2186.2333639999997,
+   "rounds": 1,
+   "narration": "You find a small cache of silver coins, a few loose gems, and a leather-bound journal belonging to one of the bandits. The journal appears to be a list of names and locations, possibly mapping out a route through the forest. \n\n<npc name=\"Brann\" traits=\"wise cleric\">\"This might be useful. Let's take it back to the inn and see what we can learn from it.\"</npc>\n\nWhat do you do next?"
+  },
+  {
+   "id": "shop",
+   "expect": [
+    "open_shop"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 69.8153519999978,
+   "firstWord": 129.52190600000176,
+   "total": 2734.9779380000036,
+   "rounds": 1,
+   "narration": "The innkeeper, Marta Quill, is a competent craftsman in her own right, but she doesn’t forge weapons. However, she can direct you to a blacksmith in the nearby village of Hearthmere, a short journey from Brindle Ford. \n\nThe rusty dagger you carry might fetch a few gold pieces, but it’s not a particularly valuable item. If you're in a hurry, you could try selling it to a traveling merchant passing through the village. \n\nWould you like to head to Hearthmere, or is there something else you'd prefer to do?"
+  },
+  {
+   "id": "npc",
+   "expect": [
+    "introduce_npc"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 71.1154200000019,
+   "firstWord": 138.88847199999873,
+   "total": 2648.0853579999966,
+   "rounds": 1,
+   "narration": "The hooded stranger turns her face toward you, her voice a low rumble like distant thunder. <npc name=\"Marta Quill\" traits=\"middle-aged human, warm and curious\">\"I am Marta Quill, the innkeeper of the Bent Nail. I’ve been keeping an eye on these affairs, and I’ve a tale to tell. But first, you must be hungry and weary from your journey. Come, sit by the fire and let’s speak of the missing candles and the shadows that dance in the chapel.\"</npc>"
+  },
+  {
+   "id": "deed",
+   "expect": [
+    "record_deed"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 66.26367900000332,
+   "firstWord": 103.15027399999963,
+   "total": 3383.8724690000017,
+   "rounds": 1,
+   "narration": "The villagers gather, murmuring in hushed tones as you present the candles to Reeve Odo. His expression shifts from irritation to disbelief as he takes the candles from your hands. The goblin thieves, now visibly nervous, shift uncomfortably under the weight of the villagers' stares.\n\n<npc name=\"Reeve Odo\" traits=\"middle-aged human, gruff and impatient\">\"You've done well, adventurers. These candles will be kept safe. But I must ask—where were you when the chapel-keeper vanished?\"</npc>\n\nThe tension in the air is palpable. The villagers exchange glances, and a few whisper about the old chapel-keeper's disappearance. What do you do?"
+  },
+  {
+   "id": "creative-spell",
+   "expect": [
+    "rule_spell_use"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 76.9210579999999,
+   "firstWord": 152.8777059999993,
+   "total": 2677.8743879999965,
+   "rounds": 1,
+   "narration": "The reeve's stew suddenly carries the acrid scent of ash, sharp and unpleasant. Reeve Odo furrows his brow, taking a sniff, then a disgusted look at his bowl. He slams his hand on the table, spilling a few drops of stew, and storms toward the door, muttering about \"foolish tricks.\" \n\n<npc name=\"Reeve Odo\" traits=\"middle-aged human, short-tempered\">\"I'll have no more of this! I'm leaving!\"</npc>\n\nWhat do you do now?"
+  }
+ ],
+ "rules": [],
+ "freeform": [],
+ "narration": [
+  {
+   "id": "arrival",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 66.22550900000351,
+   "firstWord": 101.681448000003,
+   "total": 2270.2455370000025,
+   "rounds": 1,
+   "narration": "The village lies below, a patchwork of thatched roofs and stone buildings, bathed in the soft glow of the setting sun. A faint mist clings to the ground, and the air is thick with the scent of damp earth and woodsmoke. In the distance, the old mill stands silent, its weathered walls casting long shadows across the field. The wind carries the sound of distant laughter — goblin laughter — echoing from the mill.\n\nWhat do you do?"
+  },
+  {
+   "id": "crit",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 72.98459699999512,
+   "firstWord": 127.58631699999387,
+   "total": 1710.994584999993,
+   "rounds": 1,
+   "narration": "The goblin boss crumples to the ground, his breath stolen by your final strike. The air is still, save for the sound of dripping water from the mossy rocks above. A low growl echoes from the shadows, and the remaining goblins scatter, their eyes darting toward the darkened cave mouth. \n\nWhat do you do?"
+  },
+  {
+   "id": "social",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 69.98400499999843,
+   "firstWord": 170.3681129999968,
+   "total": 2697.3797720000002,
+   "rounds": 1,
+   "narration": "Marta's eyes flicker with suspicion as she eyes the coin. \"<npc name=\"Marta\" traits=\"middle-aged human innkeeper, shrewd\">I can tell you this much — the miller's apprentice has been asking about oil and candles more than any other customer. I've even seen him go to the chapel at night, though I don't know what he's looking for.\"</npc> She leans in, lowering her voice. \"But be careful, Ilsa. The miller's not a man to cross — and neither is his apprentice.\""
+  },
+  {
+   "id": "dread",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 63.68089299999701,
+   "firstWord": 117.81065799999487,
+   "total": 2394.484955,
+   "rounds": 1,
+   "narration": "The water is cold and slick, and the faint glow of the torch barely penetrates the darkness. As you descend, the sound of dripping water echoes around you, and the air grows heavier with a damp, musty scent. Your boots make a soft *squelch* with each step, and the light flickers as it catches on the damp stone walls. A low, distant groan rumbles through the water, as if something beneath the surface stirs. \n\nWhat do you do?"
+  }
+ ],
+ "latency": null,
+ "voice": null
+}

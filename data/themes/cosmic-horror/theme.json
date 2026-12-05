@@ -1,0 +1,17 @@
+{
+  "theme_id": "cosmic-horror",
+  "display_name": "Cosmic Horror",
+  "prompt_skin": "Uneasy narrator; sensory dread, never purple prose overload.",
+  "css_tokens": {
+    "--tf-bg": "#120c14",
+    "--tf-ink": "#e8dce8",
+    "--tf-accent": "#8a3ffc",
+    "--tf-on-accent": "#ffffff",
+    "--tf-accent-text": "#b48cff",
+    "--tf-panel": "#1c1420",
+    "--tf-muted": "#9a84a8",
+    "--tf-bg-image": "url(/api/art/themes/cosmic-horror-bg.webp)",
+    "--tf-bg-overlay": "linear-gradient(180deg, rgba(18,12,20,0.75), rgba(18,12,20,0.92))",
+    "--tf-panel-texture": "none"
+  }
+}

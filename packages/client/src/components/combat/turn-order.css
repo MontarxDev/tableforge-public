@@ -1,0 +1,99 @@
+.tob { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem .75rem; background: color-mix(in srgb, var(--panel, #1b1712) 92%, transparent); border-bottom: 1px solid var(--line, #3a3127); position: sticky; top: 0; z-index: 30; }
+.tob-round { display: grid; place-items: center; min-width: 3rem; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; opacity: .85; }
+.tob-round strong { font-size: 1.4rem; line-height: 1; }
+.tob-list { display: flex; gap: .4rem; list-style: none; margin: 0; padding: .25rem 0; overflow-x: auto; scroll-snap-type: x proximity; flex: 1 1 auto; min-width: 0; }
+.tob-tok { --side: #8a8a8a; position: relative; display: grid; justify-items: center; gap: .15rem; width: 4.2rem; flex: 0 0 auto; padding: .25rem; border-radius: .6rem; border: 2px solid var(--side); background: color-mix(in srgb, var(--side) 14%, transparent); scroll-snap-align: center; cursor: default; transition: transform .18s ease, opacity .18s ease; }
+.tob-tok.side-pc { --side: #d9a441; } .tob-tok.side-ally { --side: #4caf6a; } .tob-tok.side-enemy { --side: #d0473d; } .tob-tok.side-neutral { --side: #8a8a8a; } .tob-tok.side-unknown { --side: #6b5f8a; }
+.tob-tok.is-current { transform: scale(1.18); z-index: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--side) 45%, transparent); animation: tob-pulse 1.6s ease-in-out infinite; }
+.tob-tok.is-done { opacity: .45; filter: grayscale(.6); }
+.tob-tok.is-down .tob-art { filter: grayscale(1); }
+.tob-tok.is-hot { outline: 2px dashed #fff; outline-offset: 2px; }
+.tob-tok.is-mine .tob-name { text-decoration: underline; }
+.tob-tok.block-start, .tob-tok.block-mid, .tob-tok.block-end { border-style: double; border-width: 4px; }
+.tob-art { position: relative; width: 2.8rem; height: 2.8rem; border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
+.tob-art img { width: 100%; height: 100%; object-fit: cover; }
+.tob-q { font-size: 1.6rem; font-weight: 700; }
+.tob-glyph { position: absolute; left: -2px; top: -2px; font-size: .7rem; background: var(--side); color: #111; border-radius: 50%; width: 1rem; height: 1rem; display: grid; place-items: center; }
+.tob-count { position: absolute; right: -2px; bottom: -2px; font-size: .7rem; background: #111; color: #fff; padding: 0 .25rem; border-radius: .4rem; }
+.tob-badge { position: absolute; right: -4px; top: -4px; font-size: .75rem; }
+.tob-name { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tob-hp { width: 100%; height: 4px; background: #0006; border-radius: 2px; overflow: hidden; }
+.tob-hp > span { display: block; height: 100%; background: var(--side); }
+.tob-conds { font-size: .6rem; opacity: .85; }
+.tob-nextchip { position: absolute; bottom: -.6rem; font-size: .55rem; background: var(--side); color: #111; padding: 0 .3rem; border-radius: .3rem; }
+.tob-divider { width: 2px; align-self: stretch; background: var(--line, #3a3127); margin: 0 .25rem; }
+.tob-now { margin: 0; font-size: .85rem; flex-basis: 100%; }
+.tob-dm { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; flex-basis: 100%; }
+.tob-dm button { min-height: 2.5rem; }
+.tob-toggle { font-size: .8rem; display: inline-flex; gap: .3rem; align-items: center; }
+/* Phones: one thumb-scrollable row, bigger touch targets, safe areas. */
+.tob-compact { padding: .35rem max(.5rem, env(safe-area-inset-left)) .35rem max(.5rem, env(safe-area-inset-right)); }
+.tob-compact .tob-tok { width: 3.6rem; }
+.tob-compact .tob-art { width: 2.4rem; height: 2.4rem; }
+.tob-compact .tob-now { font-size: .8rem; }
+@media (max-width: 600px) { .tob-dm button { flex: 1 1 30%; min-height: 2.75rem; } }
+@keyframes tob-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--side) 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .tob-tok { transition: none; } .tob-tok.is-current { animation: none; } }
+.surprise-screen { border: 1px solid var(--border, #444); border-radius: 10px; padding: 10px; margin: 8px 0; background: var(--panel, rgba(0,0,0,.35)); }
+.surprise-screen header { display: flex; justify-content: space-between; align-items: center; }
+.surprise-screen table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .9em; }
+.surprise-screen td, .surprise-screen th { padding: 3px 6px; text-align: left; }
+.surprise-screen input[type="number"] { width: 4em; }
+.surprise-screen tr.surprised td { color: #f3b04a; font-weight: 600; }
+.tob-surprised { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 700; padding: 1px 5px; border-radius: 8px; background: #f3b04a; color: #2a1a05; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+
+/* I2: readable HP numbers, not only a 4px bar. */
+.tob-hp-text {
+  font-size: 0.7rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--tf-c-bone, #efe6d2);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Stage: oval portrait ribbon across the top of the map. */
+@media (min-width: 1100px) {
+  .table-stage .table-chat-col > .tob {
+    position: fixed;
+    top: 3.35rem;
+    left: var(--tf-rail-w, 96px);
+    right: calc(var(--tf-log-w, 360px) + 1rem);
+    z-index: 5;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--tf-c-abyss, #07070c) 80%, transparent), transparent);
+    border: 0;
+    padding: 0.15rem 0.4rem 0.4rem;
+    flex-wrap: nowrap;
+  }
+  .table-stage .tob-tok {
+    width: auto;
+    min-width: 3.4rem;
+    background: transparent;
+    border-color: transparent;
+    border-radius: 0;
+  }
+  .table-stage .tob-tok.is-current {
+    transform: none;
+    box-shadow: none;
+    animation: none;
+  }
+  .table-stage .tob-art {
+    width: 3.15rem;
+    height: 3.65rem;
+    border-radius: 50% / 42%;
+    border: 2px solid color-mix(in srgb, var(--side) 80%, var(--tf-c-gold, #d4af5a));
+    box-shadow: 0 0 0 1px #000;
+  }
+  .table-stage .tob-tok.is-current .tob-art,
+  .table-stage .tob-tok.is-mine.is-current .tob-art {
+    box-shadow: 0 0 0 3px var(--tf-c-gold, #d4af5a), 0 0 16px color-mix(in srgb, var(--tf-c-gold, #d4af5a) 55%, transparent);
+  }
+  .table-stage .tob-hp { height: 5px; }
+  .table-stage .tob-now { font-size: 0.78rem; flex-basis: auto; margin-left: 0.4rem; }
+  .table-stage .tob-dm { flex-basis: auto; }
+  .table-stage:has(.tob) .row.table-main,
+  .table-stage:has(.tob) .table-main { top: 8.1rem; }
+}

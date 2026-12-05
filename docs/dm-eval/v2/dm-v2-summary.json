@@ -1,0 +1,72 @@
+{
+ "model": "tableforge-dm",
+ "mem": {
+  "loadS": 5.2,
+  "sizeMiB": null,
+  "vramMiB": null,
+  "gpuPct": null,
+  "context": null,
+  "gpuBefore": {
+   "used": 4,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 10810,
+   "total": 12227
+  },
+  "memAvailBefore": 27193,
+  "memAvailAfter": 26595,
+  "runnerRssMiB": 1867,
+  "gpuPeak": {
+   "used": 10824,
+   "total": 12227
+  }
+ },
+ "tools": {
+  "hit": 12,
+  "hitValid": 12,
+  "of": 15,
+  "calls": 13,
+  "valid": 13,
+  "validPct": 100,
+  "rawValid": 13,
+  "rawValidPct": 100,
+  "blockedCases": 0,
+  "rescued": 0,
+  "leaked": 0
+ },
+ "rules": {
+  "correct": 15,
+  "cited": 15,
+  "of": 15
+ },
+ "freeform": {
+  "valid": 10,
+  "firstTry": 10,
+  "rawSchemaOk": 7,
+  "of": 10,
+  "sensePct": 78
+ },
+ "turn": {
+  "medianS": 4.3,
+  "p90S": 7.3,
+  "firstTokenMedianS": 0.9,
+  "firstWordMedianS": 2,
+  "firstWordP90S": 4,
+  "rulesMedianS": 1.3,
+  "refereeMedianS": 6.9
+ },
+ "shenanigans": {
+  "pass": 19,
+  "of": 40,
+  "firstWordMedianS": 1.2
+ },
+ "latency16k": {
+  "promptTokens": 16382,
+  "ttftS": 16.5,
+  "totalS": 16.5,
+  "completionTokens": 2,
+  "tokPerS": 38.9
+ },
+ "voice": null
+}

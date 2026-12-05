@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Tableforge original 9-slice gilded frame. Slice at 40px. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1D79A"/><stop offset=".45" stop-color="#C9A25A"/><stop offset="1" stop-color="#7A5A28"/>
+    </linearGradient>
+    <g id="c">
+      <!-- outer rail -->
+      <path d="M2 40 V10 Q2 2 10 2 H40" fill="none" stroke="#5E4520" stroke-width="3"/>
+      <path d="M2 40 V10 Q2 2 10 2 H40" fill="none" stroke="url(#g)" stroke-width="1.6"/>
+      <!-- inner rail -->
+      <path d="M8 40 V16 L16 8 H40" fill="none" stroke="url(#g)" stroke-width="1"/>
+      <!-- corner jewel + curls -->
+      <path d="M13 13 l6 -6 l6 6 l-6 6 z" fill="url(#g)" stroke="#3A2A12" stroke-width=".8" transform="translate(-6 -6) rotate(0)"/>
+      <path d="M22 9 q8 -1 9 6 q-4 -3 -9 -1" fill="url(#g)"/>
+      <path d="M9 22 q-1 8 6 9 q-3 -4 -1 -9" fill="url(#g)"/>
+    </g>
+  </defs>
+  <use href="#c"/>
+  <use href="#c" transform="translate(120 0) scale(-1 1)"/>
+  <use href="#c" transform="translate(0 120) scale(1 -1)"/>
+  <use href="#c" transform="translate(120 120) scale(-1 -1)"/>
+  <!-- straight edges (stretched by border-image) -->
+  <g stroke-width="1.6">
+    <path d="M40 2 H80 M40 118 H80 M2 40 V80 M118 40 V80" stroke="#5E4520" stroke-width="3"/>
+    <path d="M40 2 H80 M40 118 H80 M2 40 V80 M118 40 V80" stroke="url(#g)"/>
+    <path d="M40 8 H80 M40 112 H80 M8 40 V80 M112 40 V80" stroke="url(#g)" stroke-width="1"/>
+  </g>
+</svg>

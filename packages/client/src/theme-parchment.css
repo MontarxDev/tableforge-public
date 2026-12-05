@@ -1,0 +1,144 @@
+/*
+ * Parchment & Candles — premium pass.
+ * A candlelit tavern room behind the app, walnut-leather panels with gilt hairlines, and the
+ * DM's words on real vellum (dark ink on the generated parchment texture). Scoped to the theme.
+ */
+html[data-theme="parchment-candles"] {
+  --tf-gold: #d4a64a;
+  --tf-gold-soft: color-mix(in srgb, #d4a64a 30%, transparent);
+  --tf-panel-border: color-mix(in srgb, #d4a64a 22%, rgba(244, 228, 193, 0.08));
+  --tf-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 228, 170, 0.06);
+  --tf-vellum-ink: #2b1d11;
+  --tf-vellum-muted: #75583a;
+  --tf-vellum-accent: #9a3d13;
+}
+
+/* Room: candle-glow backdrop instead of muddy tiled paper. */
+html[data-theme="parchment-candles"] body {
+  background-color: #120d09;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 12% 8%, rgba(255, 170, 80, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 96%, rgba(255, 150, 60, 0.12), transparent 60%),
+    linear-gradient(180deg, rgba(18, 13, 9, 0.66), rgba(18, 13, 9, 0.84) 55%, rgba(14, 10, 7, 0.93)),
+    url(/api/art/themes/parchment-candles-glow.webp);
+  background-size: auto, auto, auto, cover;
+  background-repeat: no-repeat;
+  background-position: center, center, center, center 35%;
+  background-attachment: fixed;
+}
+html[data-theme="parchment-candles"] body::before {
+  background:
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.5) 100%),
+    url(/api/art/textures/parchment.webp);
+  background-size: auto, 520px;
+  /* A whisper of paper grain over the room: multiply keeps it subtle on dark. */
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}
+
+/* Panels: walnut leather with gilt hairline. */
+html[data-theme="parchment-candles"] .panel {
+  background-color: #241a12;
+  background-image:
+    linear-gradient(170deg, rgba(58, 43, 30, 0.9) 0%, rgba(36, 27, 19, 0.92) 45%, rgba(26, 19, 13, 0.95) 100%),
+    url(/api/art/textures/leather-panel.webp);
+  background-size: auto, 360px;
+  background-blend-mode: normal, normal;
+  border: 1px solid var(--tf-panel-border);
+}
+html[data-theme="parchment-candles"] .panel::after {
+  box-shadow: inset 0 1px 0 rgba(255, 226, 168, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.25), inset 0 0 40px rgba(0, 0, 0, 0.25);
+}
+html[data-theme="parchment-candles"] .panel > h3:first-child,
+html[data-theme="parchment-candles"] .panel summary h3 {
+  color: color-mix(in srgb, var(--tf-gold) 70%, #f4e4c1);
+  letter-spacing: 0.04em;
+}
+html[data-theme="parchment-candles"] .panel > h3:first-child::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 0.45rem;
+  background: linear-gradient(90deg, var(--tf-gold-soft), transparent 80%);
+}
+html[data-theme="parchment-candles"] h1 {
+  color: #f6e7c6;
+  text-shadow: 0 2px 24px rgba(255, 170, 80, 0.18), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Controls */
+/* :where() keeps base-element specificity so component-specific button styles still win. */
+:where(html[data-theme="parchment-candles"]) .btn-primary, :where(html[data-theme="parchment-candles"]) button[type="submit"]:not(.secondary):not(.ghost) {
+  background: linear-gradient(180deg, #d4733a 0%, #b9531f 55%, #9c4317 100%);
+  border: 1px solid #6e2f10;
+  box-shadow: inset 0 1px 0 rgba(255, 214, 170, 0.35), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+:where(html[data-theme="parchment-candles"]) button.secondary {
+  background: linear-gradient(180deg, rgba(60, 45, 32, 0.95), rgba(38, 28, 20, 0.95));
+  border-color: color-mix(in srgb, var(--tf-gold) 26%, transparent);
+}
+:where(html[data-theme="parchment-candles"]) button.secondary:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tf-gold) 55%, transparent);
+  box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.15), 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+:where(html[data-theme="parchment-candles"]) :is(input:not([type="checkbox"]), textarea, select) {
+  background-color: rgba(16, 11, 7, 0.72);
+  border-color: color-mix(in srgb, var(--tf-gold) 18%, rgba(244, 228, 193, 0.06));
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+:where(html[data-theme="parchment-candles"]) :is(input, textarea, select):focus {
+  border-color: var(--tf-gold);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(212, 166, 74, 0.2);
+}
+
+/* The DM's words on vellum. Local tokens make links, rule terms and labels re-ink themselves. */
+html[data-theme="parchment-candles"] .bubble.assistant:not(.typing),
+html[data-theme="parchment-candles"] .tv-root .tv-narr-wrap.tv-narr-wrap {
+  --tf-ink: var(--tf-vellum-ink);
+  --tf-muted: var(--tf-vellum-muted);
+  --tf-accent: var(--tf-vellum-accent);
+  color: var(--tf-vellum-ink);
+  background-color: #e9d8b4;
+  background-image:
+    radial-gradient(ellipse 120% 90% at 50% 40%, rgba(255, 248, 230, 0.35), transparent 70%),
+    radial-gradient(ellipse at center, transparent 62%, rgba(120, 78, 36, 0.28) 100%),
+    url(/api/art/textures/parchment.webp);
+  background-size: auto, auto, 560px;
+  border: 1px solid rgba(110, 72, 34, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 244, 220, 0.35), inset 0 0 24px rgba(120, 78, 36, 0.18);
+  text-shadow: none;
+}
+html[data-theme="parchment-candles"] .bubble.assistant:not(.typing) strong {
+  color: var(--tf-vellum-accent);
+  letter-spacing: 0.14em;
+}
+html[data-theme="parchment-candles"] .tv-narr-wrap .tv-narration.idle { color: var(--tf-vellum-muted); }
+html[data-theme="parchment-candles"] .tv-stage:not(:has(.tv-narr-wrap)) { background: none; }
+html[data-theme="parchment-candles"] .tv-root:not(.has-scene) .tv-narr-wrap {
+  padding: clamp(1rem, 2.4vw, 2rem) clamp(1.1rem, 2.8vw, 2.3rem);
+  border-radius: 18px;
+}
+html[data-theme="parchment-candles"] .tv-root.has-scene .tv-narr-wrap { backdrop-filter: none; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 244, 220, 0.35), inset 0 0 30px rgba(120, 78, 36, 0.2); }
+
+/* Player bubbles: candle-warm leather */
+html[data-theme="parchment-candles"] .bubble.player {
+  background: linear-gradient(180deg, rgba(120, 58, 24, 0.55), rgba(84, 40, 17, 0.6));
+  border-color: rgba(212, 120, 60, 0.45);
+}
+html[data-theme="parchment-candles"] .bubble.table {
+  background: rgba(20, 14, 9, 0.55);
+  border-style: dashed;
+}
+
+/* Header / title row */
+html[data-theme="parchment-candles"] .app-header strong {
+  color: color-mix(in srgb, var(--tf-gold) 55%, #f4e4c1);
+  letter-spacing: 0.08em;
+}
+
+/* Theme picker cards on the create page */
+html[data-theme="parchment-candles"] .theme-card[aria-pressed="true"],
+html[data-theme="parchment-candles"] .theme-card.selected {
+  border-color: var(--tf-gold);
+  box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.35), 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 166, 74, 0.12);
+}

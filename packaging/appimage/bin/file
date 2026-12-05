@@ -1,0 +1,21 @@
+#!/bin/sh
+# Minimal stub so appimagetool can classify ELF binaries when `file` is absent.
+f="${1:-}"; [ -z "$f" ] && exit 0
+# skip option flags
+while [ "${1#-}" != "$1" ]; do shift; done
+f="${1:-}"
+[ -z "$f" ] && exit 0
+if [ -L "$f" ]; then echo "$f: symbolic link"; exit 0; fi
+if [ ! -e "$f" ]; then echo "$f: cannot open"; exit 1; fi
+if [ -d "$f" ]; then echo "$f: directory"; exit 0; fi
+# ELF?
+magic=$(od -An -N4 -tx1 "$f" 2>/dev/null | tr -d ' \n')
+if [ "$magic" = "7f454c46" ]; then
+  # check executable bit / .so
+  case "$f" in
+    *.so*) echo "$f: ELF 64-bit LSB shared object, x86-64" ;;
+    *) echo "$f: ELF 64-bit LSB executable, x86-64, dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2" ;;
+  esac
+  exit 0
+fi
+echo "$f: data"

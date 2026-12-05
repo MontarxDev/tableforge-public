@@ -1,0 +1,318 @@
+/* Sound panel, NPC voices, push-to-talk */
+.au-panel {
+  border: 1px solid var(--tf-panel-border, rgba(255, 255, 255, 0.12));
+  background: var(--tf-panel, rgba(0, 0, 0, 0.35));
+  border-radius: var(--tf-radius, 10px);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-family: var(--tf-font-ui, system-ui, sans-serif);
+  color: var(--tf-ink, #eee);
+}
+.au-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.au-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.au-now {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--tf-muted, #aaa);
+}
+.au-now b {
+  color: var(--tf-ink, #eee);
+}
+.au-panel button.au-mute,
+.au-panel button.au-x,
+.au-panel button.au-chip,
+.au-panel button.au-mood,
+.au-npcs button.au-chip,
+.au-panel button.au-link,
+.au-npcs button.au-link,
+button.au-gate,
+button.ptt-btn {
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  border: 1px solid var(--tf-panel-border, rgba(255, 255, 255, 0.2));
+  color: var(--tf-ink, #eee);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  cursor: pointer;
+  min-height: 0;
+}
+.au-panel button.au-mute.on {
+  border-color: var(--tf-danger, #c55);
+  color: var(--tf-danger, #e77);
+}
+.au-panel button.au-x {
+  border: none;
+  font-size: 1.2rem;
+  padding: 0 0.4rem;
+}
+.au-panel button.au-link,
+.au-npcs button.au-link {
+  border: none;
+  text-decoration: underline;
+  padding: 0 0.3rem;
+  color: var(--tf-accent, #d9a441);
+}
+button.au-gate {
+  background: #d4af5a;
+  color: #0B0907;
+  border: 1px solid #0B0907;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.55rem 1rem;
+  align-self: flex-start;
+}
+button.au-gate:hover:not(:disabled),
+.au-panel button:hover:not(:disabled),
+.au-npcs button:hover:not(:disabled),
+button.ptt-btn:hover:not(:disabled) {
+  box-shadow: 0 0 0 1px var(--tf-accent, #d9a441);
+  transform: none;
+}
+.au-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.au-panel button.au-mood.on {
+  background: var(--tf-accent, #d9a441);
+  border-color: var(--tf-accent, #d9a441);
+  color: var(--tf-bg, #111);
+  font-weight: 700;
+}
+.au-panel button.au-mood:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.au-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.25rem 0.9rem;
+}
+.au-slider {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--tf-muted, #aaa);
+}
+.au-slider {
+  margin: 0;
+  min-height: 2.1rem;
+}
+.au-slider input {
+  margin: 0;
+  width: 100%;
+  accent-color: var(--tf-accent, #d9a441);
+}
+.au-device {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  font-size: 0.85rem;
+}
+.au-device legend {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tf-muted, #aaa);
+  margin-bottom: 0.15rem;
+}
+.au-sfx {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.au-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--tf-muted, #aaa);
+}
+.au-note.ok::before,
+.voice-status.ok::before {
+  content: "● ";
+  color: #5fbf73;
+}
+.au-note.warn::before,
+.voice-status.warn::before {
+  content: "● ";
+  color: #e0a43a;
+}
+.au-note.off::before,
+.voice-status.off::before {
+  content: "● ";
+  color: #8a8a8a;
+}
+.au-speaking {
+  margin: 0;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.au-wave {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--tf-accent, #d9a441);
+  animation: au-pulse 1s ease-in-out infinite;
+}
+@keyframes au-pulse {
+  50% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-wave {
+    animation: none;
+  }
+}
+
+/* NPC voices */
+.au-npcs .au-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(8rem, 1.3fr) auto auto;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--tf-panel-border, rgba(255, 255, 255, 0.1));
+}
+.au-row-name {
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.au-row-name small {
+  font-weight: 400;
+  color: var(--tf-muted, #aaa);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.au-npcs select {
+  min-width: 0;
+}
+.au-badge {
+  font-size: 0.7rem;
+  color: var(--tf-muted, #aaa);
+  border: 1px solid var(--tf-panel-border, rgba(255, 255, 255, 0.15));
+  border-radius: 999px;
+  padding: 0 0.4rem;
+}
+.au-empty {
+  font-size: 0.8rem;
+}
+
+/* Voice panel detail */
+.voice-detail {
+  margin: 0.2rem 0 0.5rem;
+  padding-left: 1rem;
+  font-size: 0.78rem;
+  color: var(--tf-muted, #aaa);
+}
+.voice-recheck {
+  margin-top: 0.4rem;
+}
+
+/* Push to talk */
+.ptt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+button.ptt-btn.rec {
+  background: var(--tf-danger, #c33);
+  border-color: var(--tf-danger, #c33);
+  color: #fff;
+}
+button.ptt-btn[data-unavailable],
+button.ptt-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ptt-note {
+  font-size: 0.72rem;
+  color: var(--tf-muted, #aaa);
+}
+
+/* Table screen dock */
+.au-dock {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: min(560px, calc(100vw - 2rem));
+}
+.au-dock .au-panel {
+  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--tf-bg, #111) 88%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.au-dock-bar {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+button.au-dock-btn {
+  background: color-mix(in srgb, var(--tf-bg, #111) 80%, transparent);
+  color: var(--tf-ink, #eee);
+  border: 1px solid var(--tf-panel-border, rgba(255, 255, 255, 0.2));
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  box-shadow: none;
+  text-shadow: none;
+}
+.au-dock-bar .au-gate {
+  font-size: 0.9rem;
+}
+.tv-mood {
+  font-size: 0.8rem;
+  color: var(--tf-muted, #aaa);
+}
+
+/* Phone menu */
+.ps-menu .au-panel {
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+}
+.ps-menu .au-sliders {
+  grid-template-columns: 1fr;
+}
+.ps-menu:has(.au-panel) {
+  max-height: min(80vh, 640px);
+  overflow-y: auto;
+}
+.au-phone .au-head h3 {
+  display: none;
+}
+.ptt.compact {
+  flex-wrap: wrap;
+}
+
+/* Reserve a footer strip on the table screen so the dock (and exit button) never sit on the party cards. */
+body:has(.au-dock) .tv-root {
+  padding-bottom: 4.25rem;
+}

@@ -1,0 +1,24 @@
+# Tableforge as a systemd --user service (optional). Installed by
+#   scripts/omarchy-install-launcher.sh --systemd
+# but never enabled for you. To start Tableforge on login:
+#   systemctl --user enable --now tableforge.service
+# Undo:
+#   systemctl --user disable --now tableforge.service
+[Unit]
+Description=Tableforge local AI Dungeon Master (host + UI + voices)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=@ROOT@
+Environment=TF_LAUNCH_SOURCE=systemd
+ExecStart=@ROOT@/scripts/omarchy-start.sh
+ExecStop=@ROOT@/scripts/omarchy-stop.sh
+TimeoutStartSec=180
+# The start script backgrounds the servers; they live in this unit's cgroup and stop with it.
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

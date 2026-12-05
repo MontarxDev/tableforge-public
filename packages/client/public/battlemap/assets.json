@@ -1,0 +1,392 @@
+{
+ "generatedBy": "grok-imagine-image-2.0 + rembg isnet-general-use",
+ "textures": {
+  "floor-flagstone-a": "/battlemap/tex/floor-flagstone-a.webp",
+  "floor-flagstone-b": "/battlemap/tex/floor-flagstone-b.webp",
+  "floor-tiles": "/battlemap/tex/floor-tiles.webp",
+  "floor-wood-a": "/battlemap/tex/floor-wood-a.webp",
+  "floor-wood-b": "/battlemap/tex/floor-wood-b.webp",
+  "floor-cave-a": "/battlemap/tex/floor-cave-a.webp",
+  "floor-cave-b": "/battlemap/tex/floor-cave-b.webp",
+  "ground-grass-a": "/battlemap/tex/ground-grass-a.webp",
+  "ground-grass-b": "/battlemap/tex/ground-grass-b.webp",
+  "ground-forest": "/battlemap/tex/ground-forest.webp",
+  "ground-dirt": "/battlemap/tex/ground-dirt.webp",
+  "ground-mud": "/battlemap/tex/ground-mud.webp",
+  "ground-sand": "/battlemap/tex/ground-sand.webp",
+  "ground-snow": "/battlemap/tex/ground-snow.webp",
+  "ground-cobbles": "/battlemap/tex/ground-cobbles.webp",
+  "water-shallow": "/battlemap/tex/water-shallow.webp",
+  "water-deep": "/battlemap/tex/water-deep.webp",
+  "rock-mass": "/battlemap/tex/rock-mass.webp",
+  "wall-stone": "/battlemap/tex/wall-stone.webp"
+ },
+ "props": {
+  "table-round": {
+   "url": "/battlemap/props/table-round.webp",
+   "w": 512,
+   "h": 505,
+   "cells": 2
+  },
+  "table-long": {
+   "url": "/battlemap/props/table-long.webp",
+   "w": 768,
+   "h": 402,
+   "cells": 3
+  },
+  "table-small": {
+   "url": "/battlemap/props/table-small.webp",
+   "w": 320,
+   "h": 318,
+   "cells": 1
+  },
+  "chair": {
+   "url": "/battlemap/props/chair.webp",
+   "w": 199,
+   "h": 320,
+   "cells": 0.7
+  },
+  "stool": {
+   "url": "/battlemap/props/stool.webp",
+   "w": 293,
+   "h": 320,
+   "cells": 0.55
+  },
+  "bench": {
+   "url": "/battlemap/props/bench.webp",
+   "w": 512,
+   "h": 146,
+   "cells": 2
+  },
+  "barrel": {
+   "url": "/battlemap/props/barrel.webp",
+   "w": 320,
+   "h": 319,
+   "cells": 0.9
+  },
+  "barrels-cluster": {
+   "url": "/battlemap/props/barrels-cluster.webp",
+   "w": 511,
+   "h": 512,
+   "cells": 1.8
+  },
+  "crate": {
+   "url": "/battlemap/props/crate.webp",
+   "w": 306,
+   "h": 320,
+   "cells": 0.9
+  },
+  "crates-stack": {
+   "url": "/battlemap/props/crates-stack.webp",
+   "w": 489,
+   "h": 512,
+   "cells": 1.8
+  },
+  "sacks": {
+   "url": "/battlemap/props/sacks.webp",
+   "w": 320,
+   "h": 309,
+   "cells": 1.2
+  },
+  "hearth": {
+   "url": "/battlemap/props/hearth.webp",
+   "w": 512,
+   "h": 357,
+   "cells": 2.4,
+   "light": 30,
+   "tint": "255,150,60"
+  },
+  "rug-rect": {
+   "url": "/battlemap/props/rug-rect.webp",
+   "w": 768,
+   "h": 479,
+   "cells": 3
+  },
+  "rug-round": {
+   "url": "/battlemap/props/rug-round.webp",
+   "w": 512,
+   "h": 507,
+   "cells": 2
+  },
+  "carpet-runner": {
+   "url": "/battlemap/props/carpet-runner.webp",
+   "w": 768,
+   "h": 204,
+   "cells": 5
+  },
+  "shelf-bottles": {
+   "url": "/battlemap/props/shelf-bottles.webp",
+   "w": 512,
+   "h": 191,
+   "cells": 2
+  },
+  "cauldron": {
+   "url": "/battlemap/props/cauldron.webp",
+   "w": 293,
+   "h": 320,
+   "cells": 1.1,
+   "light": 15,
+   "tint": "255,140,60"
+  },
+  "bed": {
+   "url": "/battlemap/props/bed.webp",
+   "w": 196,
+   "h": 320,
+   "cells": 1.2
+  },
+  "chest": {
+   "url": "/battlemap/props/chest.webp",
+   "w": 320,
+   "h": 215,
+   "cells": 0.9
+  },
+  "desk": {
+   "url": "/battlemap/props/desk.webp",
+   "w": 512,
+   "h": 488,
+   "cells": 1.6,
+   "light": 12,
+   "tint": "255,190,110"
+  },
+  "bookshelf": {
+   "url": "/battlemap/props/bookshelf.webp",
+   "w": 512,
+   "h": 175,
+   "cells": 2.2
+  },
+  "candelabra": {
+   "url": "/battlemap/props/candelabra.webp",
+   "w": 320,
+   "h": 316,
+   "cells": 0.7,
+   "light": 15,
+   "tint": "255,200,120"
+  },
+  "brazier": {
+   "url": "/battlemap/props/brazier.webp",
+   "w": 318,
+   "h": 320,
+   "cells": 1,
+   "light": 30,
+   "tint": "255,140,50"
+  },
+  "altar": {
+   "url": "/battlemap/props/altar.webp",
+   "w": 411,
+   "h": 512,
+   "cells": 2,
+   "light": 10,
+   "tint": "255,200,130"
+  },
+  "statue": {
+   "url": "/battlemap/props/statue.webp",
+   "w": 218,
+   "h": 320,
+   "cells": 1.4
+  },
+  "sarcophagus": {
+   "url": "/battlemap/props/sarcophagus.webp",
+   "w": 195,
+   "h": 2.4,
+   "cells": 1.2
+  },
+  "throne": {
+   "url": "/battlemap/props/throne.webp",
+   "w": 299,
+   "h": 512,
+   "cells": 1.6
+  },
+  "pillar": {
+   "url": "/battlemap/props/pillar.webp",
+   "w": 319,
+   "h": 320,
+   "cells": 1
+  },
+  "rubble-pile": {
+   "url": "/battlemap/props/rubble-pile.webp",
+   "w": 494,
+   "h": 512,
+   "cells": 1.6
+  },
+  "bones": {
+   "url": "/battlemap/props/bones.webp",
+   "w": 320,
+   "h": 295,
+   "cells": 1.2
+  },
+  "weapon-rack": {
+   "url": "/battlemap/props/weapon-rack.webp",
+   "w": 512,
+   "h": 391,
+   "cells": 1.8
+  },
+  "blood-stain": {
+   "url": "/battlemap/props/blood-stain.webp",
+   "w": 320,
+   "h": 320,
+   "cells": 1.2
+  },
+  "cobweb": {
+   "url": "/battlemap/props/cobweb.webp",
+   "w": 310,
+   "h": 320,
+   "cells": 1.2
+  },
+  "prison-bars": {
+   "url": "/battlemap/props/prison-bars.webp",
+   "w": 512,
+   "h": 154,
+   "cells": 2
+  },
+  "tree-oak": {
+   "url": "/battlemap/props/tree-oak.webp",
+   "w": 507,
+   "h": 512,
+   "cells": 2.6
+  },
+  "tree-pine": {
+   "url": "/battlemap/props/tree-pine.webp",
+   "w": 512,
+   "h": 502,
+   "cells": 2.2
+  },
+  "tree-birch": {
+   "url": "/battlemap/props/tree-birch.webp",
+   "w": 512,
+   "h": 508,
+   "cells": 2.2
+  },
+  "tree-dead": {
+   "url": "/battlemap/props/tree-dead.webp",
+   "w": 488,
+   "h": 512,
+   "cells": 2.2
+  },
+  "bush-a": {
+   "url": "/battlemap/props/bush-a.webp",
+   "w": 313,
+   "h": 320,
+   "cells": 1.1
+  },
+  "bush-b": {
+   "url": "/battlemap/props/bush-b.webp",
+   "w": 320,
+   "h": 318,
+   "cells": 1.2
+  },
+  "boulder-a": {
+   "url": "/battlemap/props/boulder-a.webp",
+   "w": 311,
+   "h": 320,
+   "cells": 1.3
+  },
+  "boulder-b": {
+   "url": "/battlemap/props/boulder-b.webp",
+   "w": 318,
+   "h": 320,
+   "cells": 1.4
+  },
+  "rocks-small": {
+   "url": "/battlemap/props/rocks-small.webp",
+   "w": 320,
+   "h": 307,
+   "cells": 0.9
+  },
+  "log-fallen": {
+   "url": "/battlemap/props/log-fallen.webp",
+   "w": 512,
+   "h": 139,
+   "cells": 2.6
+  },
+  "stump": {
+   "url": "/battlemap/props/stump.webp",
+   "w": 313,
+   "h": 320,
+   "cells": 0.9
+  },
+  "campfire": {
+   "url": "/battlemap/props/campfire.webp",
+   "w": 316,
+   "h": 320,
+   "cells": 1.2,
+   "light": 35,
+   "tint": "255,140,50"
+  },
+  "tent": {
+   "url": "/battlemap/props/tent.webp",
+   "w": 495,
+   "h": 512,
+   "cells": 2.2
+  },
+  "wagon": {
+   "url": "/battlemap/props/wagon.webp",
+   "w": 768,
+   "h": 338,
+   "cells": 3
+  },
+  "well": {
+   "url": "/battlemap/props/well.webp",
+   "w": 499,
+   "h": 512,
+   "cells": 1.6
+  },
+  "market-stall": {
+   "url": "/battlemap/props/market-stall.webp",
+   "w": 469,
+   "h": 512,
+   "cells": 2.4
+  },
+  "fence": {
+   "url": "/battlemap/props/fence.webp",
+   "w": 512,
+   "h": 115,
+   "cells": 2
+  },
+  "hay-bale": {
+   "url": "/battlemap/props/hay-bale.webp",
+   "w": 320,
+   "h": 264,
+   "cells": 1
+  },
+  "flowers": {
+   "url": "/battlemap/props/flowers.webp",
+   "w": 310,
+   "h": 320,
+   "cells": 1
+  },
+  "grass-tufts": {
+   "url": "/battlemap/props/grass-tufts.webp",
+   "w": 276,
+   "h": 320,
+   "cells": 0.9
+  },
+  "reeds": {
+   "url": "/battlemap/props/reeds.webp",
+   "w": 289,
+   "h": 320,
+   "cells": 1
+  },
+  "mushrooms-glow": {
+   "url": "/battlemap/props/mushrooms-glow.webp",
+   "w": 293,
+   "h": 320,
+   "cells": 1,
+   "light": 15,
+   "tint": "90,200,255"
+  },
+  "crystals": {
+   "url": "/battlemap/props/crystals.webp",
+   "w": 290,
+   "h": 320,
+   "cells": 1,
+   "light": 15,
+   "tint": "190,120,255"
+  },
+  "door-wood": {
+   "url": "/battlemap/props/door-wood.webp",
+   "w": 320,
+   "h": 150,
+   "cells": 1
+  }
+ }
+}

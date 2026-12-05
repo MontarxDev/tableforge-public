@@ -1,0 +1,3 @@
+tableforge-dm is a fine-tune of gemma4:12b. Use of the base weights is subject to the Gemma terms that apply to that model.
+
+Training data is SRD 5.2.1 under CC-BY-4.0, plus synthetic narration from the local teacher model. No non-SRD rulebook text was used. See ATTRIBUTION.md and DATA_CARD.md in this directory.

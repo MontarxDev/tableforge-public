@@ -1,0 +1,237 @@
+/* Referee ruling card: the DM's call before the dice. Theme-driven (works on every table theme). */
+.ruling-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 2px;
+}
+.ruling-card {
+  --rc-ok: var(--tf-success, #5fae6e);
+  --rc-bad: var(--tf-danger, #c4553e);
+  --rc-hair: color-mix(in srgb, var(--tf-ink) 14%, transparent);
+  position: relative;
+  border-radius: 14px;
+  padding: 12px 14px 10px;
+  color: var(--tf-ink);
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tf-accent) 12%, transparent), transparent 60%),
+    color-mix(in srgb, var(--tf-panel) 94%, black);
+  border: 1px solid color-mix(in srgb, var(--tf-accent) 38%, var(--tf-panel-border));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 color-mix(in srgb, white 7%, transparent);
+  animation: rc-in 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes rc-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruling-card { animation: none; }
+}
+.ruling-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(var(--tf-accent), color-mix(in srgb, var(--tf-accent) 30%, transparent));
+}
+.ruling-card.mode-advantage::before { background: linear-gradient(var(--rc-ok), transparent); }
+.ruling-card.mode-disadvantage::before { background: linear-gradient(var(--rc-bad), transparent); }
+
+.rc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rc-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 0.7rem/1 var(--tf-font-ui, system-ui);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--tf-accent) 75%, var(--tf-ink));
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.rc-seal {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none;
+  border-radius: 50%; font-size: 0.72rem; letter-spacing: 0;
+  background: color-mix(in srgb, var(--tf-accent) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tf-accent) 50%, transparent);
+}
+.rc-time {
+  flex: none; font-size: 0.72rem; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid var(--rc-hair); color: var(--tf-muted);
+}
+.rc-title {
+  margin: 8px 0 2px;
+  font: 600 1.08rem/1.25 var(--tf-font-literary, Georgia, serif);
+  color: var(--tf-ink);
+}
+.rc-quote { margin: 0 0 4px; font-size: 0.8rem; color: var(--tf-muted); font-style: italic; overflow-wrap: anywhere; }
+.rc-reason { margin: 2px 0 8px; font-size: 0.86rem; line-height: 1.35; color: color-mix(in srgb, var(--tf-ink) 82%, transparent); }
+
+.rc-stats {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(64px, 0.7fr) minmax(88px, 1fr);
+  gap: 1px; margin: 6px 0 8px;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--rc-hair);
+  background: var(--rc-hair);
+}
+.rc-stat {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  padding: 7px 9px; min-width: 0;
+  background: color-mix(in srgb, var(--tf-panel) 88%, black);
+}
+.rc-k { font: 600 0.64rem/1.1 var(--tf-font-ui, system-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--tf-muted); }
+.rc-v { font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
+.rc-big { font: 700 1.35rem/1 var(--tf-font-literary, Georgia, serif); color: var(--tf-ink); font-variant-numeric: tabular-nums; }
+.rc-sub { font-size: 0.7rem; color: var(--tf-muted); }
+.rc-dc { align-items: center; text-align: center; }
+.rc-odds {
+  position: relative; display: block; height: 14px; margin-top: 3px; border-radius: 999px; overflow: hidden;
+  background: color-mix(in srgb, var(--tf-ink) 10%, transparent);
+}
+.rc-odds i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, color-mix(in srgb, var(--tf-accent) 55%, transparent), var(--tf-accent)); border-radius: 999px; }
+.rc-odds b { position: relative; display: block; text-align: center; font-size: 0.66rem; line-height: 14px; color: var(--tf-ink); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+
+.rc-mode { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.35; }
+.rc-mode-tag { font-weight: 700; }
+.rc-mode.advantage .rc-mode-tag { color: var(--rc-ok); }
+.rc-mode.disadvantage .rc-mode-tag { color: var(--rc-bad); }
+
+.rc-stakes { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+.rc-stakes li {
+  display: grid; grid-template-columns: 78px 1fr; gap: 8px; align-items: baseline;
+  font-size: 0.85rem; line-height: 1.35;
+}
+.rc-stakes li .rc-k { padding-top: 2px; }
+.rc-stakes li.ok .rc-k { color: var(--rc-ok); }
+.rc-stakes li.bad .rc-k { color: color-mix(in srgb, var(--rc-bad) 80%, var(--tf-ink)); }
+.rc-stakes li.worse .rc-k { color: var(--rc-bad); }
+
+.rc-actions { display: flex; gap: 8px; align-items: stretch; }
+.rc-roll {
+  flex: 1; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 700 1rem/1 var(--tf-font-ui, system-ui); letter-spacing: 0.02em;
+  border-radius: 12px; border: 1px solid color-mix(in srgb, var(--tf-accent) 70%, black);
+  color: color-mix(in srgb, black 82%, var(--tf-accent));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tf-accent) 92%, white), var(--tf-accent) 55%, color-mix(in srgb, var(--tf-accent) 80%, black));
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--tf-accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer; touch-action: manipulation;
+}
+.rc-roll:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 2px 8px color-mix(in srgb, var(--tf-accent) 25%, transparent); }
+.rc-roll:disabled { opacity: 0.7; cursor: progress; }
+.rc-die { display: inline-grid; }
+.rc-cancel { flex: none; min-height: 48px; padding: 0 12px; font-size: 0.82rem; }
+
+.rc-dm {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--rc-hair);
+  font-size: 0.8rem;
+}
+.rc-dm-tag {
+  font: 700 0.62rem/1 var(--tf-font-ui, system-ui); letter-spacing: 0.12em;
+  padding: 4px 6px; border-radius: 6px; color: var(--tf-accent);
+  border: 1px solid color-mix(in srgb, var(--tf-accent) 45%, transparent);
+}
+.rc-stepper, .rc-seg { display: inline-flex; align-items: center; border: 1px solid var(--rc-hair); border-radius: 9px; overflow: hidden; }
+.rc-stepper b { padding: 0 8px; font-variant-numeric: tabular-nums; }
+.rc-stepper button, .rc-seg button {
+  min-width: 32px; min-height: 30px; padding: 0 8px; border: 0; border-radius: 0;
+  background: transparent; color: var(--tf-ink); font-size: 0.8rem; box-shadow: none;
+}
+.rc-seg button + button { border-left: 1px solid var(--rc-hair); }
+.rc-seg button.on { background: color-mix(in srgb, var(--tf-accent) 26%, transparent); font-weight: 700; }
+.rc-why { margin-left: auto; font-size: 0.78rem; min-height: 30px; }
+.rc-dm-details { margin-top: 8px; font-size: 0.8rem; }
+.rc-dm-details p { margin: 0 0 4px; }
+.rc-dm-details dl { margin: 0; display: grid; gap: 3px; }
+.rc-dm-details dl div { display: grid; grid-template-columns: 72px 1fr; gap: 6px; }
+.rc-dm-details dt { text-transform: capitalize; color: var(--tf-muted); }
+.rc-dm-details dd { margin: 0; overflow-wrap: anywhere; }
+.rc-cites { display: flex; flex-wrap: wrap; gap: 4px; margin: 9px 0 0; }
+.rc-cites span {
+  font-size: 0.66rem; padding: 2px 7px; border-radius: 999px; color: var(--tf-muted);
+  border: 1px solid var(--rc-hair); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.rc-err { margin: 0 0 6px; font-size: 0.8rem; }
+/* Action economy: nothing left this turn → it waits for the DM */
+.rc-economy {
+  display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline;
+  margin: 0 0 8px; padding: 6px 9px; border-radius: 8px; font-size: 0.82rem; line-height: 1.35;
+  background: color-mix(in srgb, #d9a441 12%, transparent); border: 1px solid color-mix(in srgb, #d9a441 45%, transparent);
+}
+.rc-economy-tag { font-weight: 700; color: #d9a441; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.06em; }
+.rc-roll.allow { background: linear-gradient(180deg, #c98a2e, #a86c1c); }
+.rc-roll:disabled:not(.allow) { cursor: not-allowed; }
+
+/* Someone else's pending ruling: one line. */
+.ruling-card.compact { display: flex; align-items: center; gap: 9px; padding: 8px 12px; font-size: 0.84rem; line-height: 1.35; }
+.ruling-card.compact .rc-compact-check { color: var(--tf-muted); }
+.ruling-card.compact .rc-wait { color: var(--tf-muted); font-style: italic; }
+
+/* Result (after the 3D dice land). */
+.ruling-card.result.ok::before { background: var(--rc-ok); }
+.ruling-card.result.bad::before { background: color-mix(in srgb, var(--rc-bad) 75%, var(--tf-ink)); }
+.ruling-card.result.worse::before { background: var(--rc-bad); }
+.rc-x { min-width: 30px; min-height: 30px; padding: 0; font-size: 1.1rem; line-height: 1; }
+.rc-verdict { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 4px; flex-wrap: wrap; }
+.rc-total { font: 700 2.1rem/1 var(--tf-font-literary, Georgia, serif); font-variant-numeric: tabular-nums; }
+.rc-vs { color: var(--tf-muted); font-size: 0.9rem; }
+.rc-out { font: 700 0.95rem/1.1 var(--tf-font-ui, system-ui); letter-spacing: 0.04em; text-transform: uppercase; }
+.ruling-card.result.ok .rc-out { color: var(--rc-ok); }
+.ruling-card.result.bad .rc-out { color: color-mix(in srgb, var(--rc-bad) 80%, var(--tf-ink)); }
+.ruling-card.result.worse .rc-out { color: var(--rc-bad); }
+.rc-result-text { margin: 0; font-size: 0.88rem; line-height: 1.4; }
+
+/* Phone: the card sits above the composer; on other tabs it floats over the content. */
+.ruling-dock.v-phone .ruling-card { padding: 11px 12px 10px; }
+.ruling-dock.v-phone .rc-stats { grid-template-columns: minmax(0, 1.3fr) 62px minmax(84px, 1fr); }
+.ruling-dock.v-phone .rc-stakes li { grid-template-columns: 70px 1fr; font-size: 0.83rem; }
+.ps-ruling-float {
+  position: fixed; left: 8px; right: 8px; z-index: 40;
+  bottom: calc(var(--ps-nav-h, 62px) + 8px);
+  max-height: 62vh; overflow: auto; overscroll-behavior: contain;
+}
+.ps-ruling-float .ruling-dock { margin: 0; }
+.ps-ruling-float:has(.ruling-chip):not(:has(.ruling-card)) { left: auto; max-width: calc(100% - 16px); }
+/* Folded card: a chip that never covers the map or the DM's controls. */
+.rc-head-end { display: inline-flex; align-items: center; gap: 6px; }
+.rc-fold { padding: 2px 4px !important; min-width: 0 !important; line-height: 0; color: var(--tf-muted); border-radius: 6px; }
+.ruling-card.compact .rc-fold { margin-left: auto; align-self: center; }
+.ruling-chip {
+  display: flex; align-items: center; gap: 8px; width: 100%; max-width: 100%;
+  padding: 7px 10px !important; border-radius: 999px; text-align: left; font-size: 0.82rem; line-height: 1.2;
+  background: color-mix(in srgb, var(--tf-panel) 94%, black); border: 1px solid color-mix(in srgb, var(--tf-accent) 45%, transparent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); color: var(--tf-ink);
+}
+.ruling-chip.mine { border-color: var(--tf-accent); }
+.ruling-chip .rch-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ruling-chip .rch-open { flex: none; font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tf-accent); }
+.ruling-dock .ruling-chip + .ruling-chip, .ruling-dock .ruling-chip + .ruling-card, .ruling-dock .ruling-card + .ruling-chip { margin-top: 6px; }
+
+/* Phase 3.1: the sheet-backed math under "You roll d20+3" */
+.rc-math { display: block; font-size: 0.78rem; opacity: 0.85; margin-top: 2px; letter-spacing: 0.01em; }
+/* Phase 3.1 / 3.2 — DM: ask for a roll, spotlight meter */
+.dm-ask-roll { display: grid; gap: 0.5rem; }
+.dm-ask-roll h3, .spotlight-meter h3 { margin: 0; }
+.dar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.dar-grid label { display: grid; gap: 2px; font-size: 0.8rem; }
+.dar-msg { margin: 0; font-size: 0.82rem; }
+.spotlight-meter ul { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 6px; }
+.spotlight-meter li { display: grid; grid-template-columns: 6.5em 1fr; grid-template-rows: auto auto; column-gap: 8px; font-size: 0.85rem; }
+.spotlight-meter .sm-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spotlight-meter .sm-bar { align-self: center; height: 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.spotlight-meter .sm-bar i { display: block; height: 100%; background: var(--tf-accent, #e8c87a); }
+.spotlight-meter .sm-stat { grid-column: 2; font-size: 0.74rem; opacity: 0.75; }
+.spotlight-meter li.quiet .sm-name { color: #ffb36b; }
+.spotlight-meter li.quiet .sm-name::after { content: " · quiet"; font-weight: 400; font-size: 0.75em; }
+.sm-nudge { margin: 0.4rem 0 0; font-size: 0.8rem; }
+
+.rc-beginner {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tf-accent, #c96a2b) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tf-accent, #c96a2b) 28%, transparent);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  display: grid;
+  gap: 4px;
+}
+.rc-beginner p { margin: 0; }
+.rc-beginner b { font-weight: 650; }

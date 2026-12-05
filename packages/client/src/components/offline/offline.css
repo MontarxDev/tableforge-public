@@ -1,0 +1,93 @@
+.oc { display: grid; gap: .75rem; padding-bottom: 4rem; }
+.oc-head { justify-content: space-between; align-items: center; }
+.oc-list { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.oc-card { width: 100%; display: grid; gap: .15rem; text-align: left; }
+.oc-pick { border: 1px solid rgba(255,255,255,.12); border-radius: 8px; margin: .5rem 0; }
+.oc-pick .ok { color: #7fbf7f; } .oc-pick .need { color: #e0a050; }
+.oc-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.oc .chip { padding: .3rem .6rem; border-radius: 999px; font-size: .85rem; background: transparent; border: 1px solid rgba(255,255,255,.25); color: inherit; }
+.oc .chip.on { background: var(--accent, #b8863b); color: #1a1410; border-color: transparent; }
+.oc .chip:disabled { opacity: .35; }
+.oc-abgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.oc-abgrid label { display: grid; gap: .2rem; }
+.oc-abgrid input, .oc-abgrid select { width: 100%; }
+.oc-radio { display: inline-flex; gap: .35rem; align-items: center; margin-right: .75rem; }
+.oc-stats { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.oc-abilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.oc-ab { display: grid; text-align: center; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: .35rem; }
+.oc-ab b { font-size: 1.5rem; }
+.oc-skills { list-style: none; padding: 0; display: grid; gap: .2rem; }
+.oc-skills li { display: flex; justify-content: space-between; gap: .5rem; }
+.oc-slots { display: grid; gap: .4rem; }
+.oc-slots > div { display: flex; gap: .35rem; align-items: center; }
+.oc-slots small { width: 5.5rem; }
+.oc .slot { width: 1.6rem; height: 1.6rem; border-radius: 50%; padding: 0; border: 2px solid var(--accent, #b8863b); background: var(--accent, #b8863b); }
+.oc .slot.used { background: transparent; }
+.oc-errors { color: #e07a6a; padding-left: 1.2rem; }
+.oc-text { white-space: pre-wrap; font-size: .9rem; }
+.oc-equip { display: flex; gap: .5rem; flex-wrap: wrap; margin: .35rem 0; align-items: center; }
+.oc-custom { display: grid; gap: .4rem; }
+.oc-audit .ok { color: #7fbf7f; }
+.oc-hp { gap: .4rem; }
+@media (min-width: 700px) { .oc-abilities { grid-template-columns: repeat(6, 1fr); } }
+.oc-hero { display: flex; gap: .9rem; align-items: center; }
+.oc-hero h2 { margin: 0; }
+.oc-hero p { margin: .1rem 0; }
+.oc-portrait { width: 76px; height: 76px; border-radius: 50%; padding: 0; overflow: hidden; flex: none; border: 2px solid var(--accent, #b8863b); background: rgba(0,0,0,.3); display: grid; place-items: center; font-size: 2rem; }
+.oc-portrait img, .oc-mini img { width: 100%; height: 100%; object-fit: cover; }
+.oc-mini { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: rgba(0,0,0,.3); grid-row: span 3; }
+.oc-card { grid-template-columns: 44px 1fr; column-gap: .7rem; align-items: center; }
+.oc-vitals { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.oc-hpbox { grid-column: 1 / -1; display: grid; gap: .2rem; padding: .6rem .8rem; border-radius: 10px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.12); }
+.oc-hpbox b { font-size: 2rem; line-height: 1; } .oc-hpbox b span { font-size: 1rem; opacity: .7; }
+.oc-hpbox.down { border-color: #c0503f; }
+.oc-hpctl { display: flex; gap: .35rem; }
+.oc-hpctl input { width: 4.5rem; text-align: center; font-size: 1.1rem; }
+.oc-stat { display: grid; text-align: center; padding: .45rem .2rem; border-radius: 10px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.12); color: inherit; }
+.oc-stat b { font-size: 1.35rem; }
+.oc-tap { cursor: pointer; background: transparent; color: inherit; border: none; padding: 0; text-align: inherit; }
+.oc-tap:active { transform: scale(.97); }
+.oc-ab .oc-tap { display: grid; text-align: center; width: 100%; }
+.oc-ab .oc-save { font-size: .8rem; opacity: .85; margin-top: .2rem; }
+.oc-row { display: flex; justify-content: space-between; width: 100%; padding: .25rem 0; }
+.oc-mode { display: flex; gap: .35rem; justify-content: center; position: sticky; top: 0; z-index: 3; padding: .35rem 0; background: var(--bg, #1a1410); }
+.oc-tabs { display: flex; gap: .25rem; overflow-x: auto; position: sticky; top: 2.6rem; z-index: 3; background: var(--bg, #1a1410); padding-bottom: .3rem; }
+.oc-tabs button { flex: none; background: transparent; border: none; border-bottom: 2px solid transparent; color: inherit; padding: .45rem .7rem; border-radius: 0; }
+.oc-tabs button.on { border-bottom-color: var(--accent, #b8863b); font-weight: 600; }
+.oc-attack { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .4rem 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.oc-attack > span:first-child { flex: 1 1 100%; }
+.oc .pip { width: 1.4rem; height: 1.4rem; border-radius: 50%; padding: 0; margin: 0 .12rem; border: 2px solid var(--accent, #b8863b); background: transparent; }
+.oc .pip.on { background: var(--accent, #b8863b); } .oc .pip.bad { background: #c0503f; border-color: #c0503f; }
+.oc-res { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .3rem 0; flex-wrap: wrap; }
+.oc-count { display: inline-flex; gap: .4rem; align-items: center; }
+.oc-death { border-color: #c0503f; }
+.oc-ex { display: grid; gap: .2rem; margin-top: .6rem; }
+.oc-coins { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; } .oc-coins input { width: 100%; }
+.oc-bar { height: .5rem; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.oc-bar span { display: block; height: 100%; background: var(--accent, #b8863b); } .oc-bar span.bad { background: #c0503f; }
+.oc-inv { list-style: none; padding: 0; } .oc-inv summary { display: flex; justify-content: space-between; padding: .35rem 0; }
+.oc-inv input[type=number] { width: 4.2rem; }
+.oc-notes label, .oc-comp input { display: grid; gap: .2rem; margin-bottom: .5rem; width: 100%; }
+.oc-spell summary { padding: .3rem 0; } .oc-spell summary .chip { margin-left: .5rem; }
+.oc-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 50; display: grid; justify-items: center; min-width: 12rem; padding: .7rem 1.1rem; border-radius: 14px; background: rgba(20,14,10,.95); border: 1px solid var(--accent, #b8863b); box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.oc-toast b { font-size: 2.2rem; } .oc-toast b.crit { color: #f0c050; } .oc-toast b.fumble { color: #e07a6a; }
+.oc-filebtn { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: .5rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); }
+.oc-sync { font-size: .8rem; }
+.oc details > summary { cursor: pointer; }
+.oc .oc-stat.oc-tap { padding: .45rem .2rem; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; text-align: center; }
+.oc-inv-art { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; margin-right: 8px; flex: none; vertical-align: middle; background: rgba(0,0,0,.15); }
+.oc-inv summary { display: flex; align-items: center; gap: 4px; }
+.oc-inv summary > span { flex: 1; }
+.oc-owed { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-left: 4px solid #c9a227; }
+
+/* In the game the host theme may be light parchment: give the phone sheet its own opaque dark surface
+   so every text colour meets WCAG AA (body #f3e9d8 on #1c1612 ≈ 14:1; muted #cdbd9f ≈ 9:1; disabled #b3a389 ≈ 7:1). */
+.oc-ingame { background: #1c1612; color: #f3e9d8; border-radius: 14px; padding: .5rem; }
+.oc-ingame .panel, .oc-ingame section { background: #241c16; color: #f3e9d8; }
+.oc-ingame h1, .oc-ingame h2, .oc-ingame h3, .oc-ingame b, .oc-ingame strong, .oc-ingame label, .oc-ingame summary { color: #f3e9d8; }
+.oc-ingame .muted, .oc-ingame small, .oc-ingame .rc-sub { color: #cdbd9f; opacity: 1; }
+.oc-ingame button, .oc-ingame select, .oc-ingame input { color: #f3e9d8; }
+.oc-ingame button:disabled { color: #b3a389; opacity: 1; }
+.oc-ingame .chip.on, .oc-ingame .oc-mode button.on { color: #1a1410; }
+.oc-ingame .oc-tabs button.on { color: #f3e9d8; }
+.oc-ingame .oc-mode, .oc-ingame .oc-tabs { background: #1c1612; }

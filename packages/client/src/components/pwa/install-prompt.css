@@ -1,0 +1,67 @@
+/* Parchment install chip — safe-area aware, dismissible */
+.pwa-install {
+  position: fixed;
+  z-index: 80;
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--tf-radius, 12px);
+  border: 1px solid color-mix(in srgb, var(--tf-ink, #f4e4c1) 14%, transparent);
+  background:
+    linear-gradient(165deg, color-mix(in srgb, var(--tf-panel, #2a2118) 96%, white) 0%, var(--tf-panel, #2a2118) 55%, color-mix(in srgb, var(--tf-panel, #2a2118) 88%, black) 100%);
+  box-shadow: var(--tf-shadow, 0 12px 40px rgba(0, 0, 0, 0.45));
+  color: var(--tf-ink, #f4e4c1);
+  max-width: 420px;
+  margin-inline: auto;
+}
+.pwa-install-copy {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.pwa-install-copy strong {
+  font: 600 0.95rem/1.2 var(--tf-font-ui, system-ui, sans-serif);
+  letter-spacing: 0.01em;
+}
+.pwa-install-copy span {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--tf-muted, #bfa37e);
+}
+.pwa-install-copy b { color: var(--tf-ink, #f4e4c1); font-weight: 600; }
+.pwa-install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.pwa-install-actions button {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.88rem;
+}
+
+/* If the chip is ever shown on a phone table, sit above the composer + bottom nav. */
+@media (max-width: 519px) {
+  .pwa-install {
+    bottom: calc(var(--ps-nav-h, 62px) + 4.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 520px) {
+  .pwa-install {
+    left: auto;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: min(400px, calc(100vw - 2rem));
+  }
+  html[data-view="player"] .pwa-install {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}

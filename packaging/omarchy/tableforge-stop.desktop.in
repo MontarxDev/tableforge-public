@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Stop Tableforge
+Comment=Stop the Tableforge host, UI and voice server (Ollama keeps running)
+Exec="@ROOT@/scripts/omarchy-launch.sh" --stop
+Icon=tableforge
+Terminal=false
+Categories=Game;RolePlaying;
+NoDisplay=false

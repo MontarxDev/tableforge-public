@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tableforge</string>
+    <string name="title_activity_main">Tableforge</string>
+    <string name="package_name">com.montarx.tableforge</string>
+    <string name="custom_url_scheme">com.montarx.tableforge</string>
+</resources>

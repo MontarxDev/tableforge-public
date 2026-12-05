@@ -1,0 +1,2892 @@
+{
+ "model": "tableforge-dm",
+ "mem": {
+  "loadS": 5.1,
+  "sizeMiB": null,
+  "vramMiB": null,
+  "gpuPct": null,
+  "context": null,
+  "gpuBefore": {
+   "used": 4,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 10810,
+   "total": 12227
+  },
+  "memAvailBefore": 27174,
+  "memAvailAfter": 26597,
+  "runnerRssMiB": 1867,
+  "gpuPeak": {
+   "used": 10824,
+   "total": 12227
+  }
+ },
+ "tools": [
+  {
+   "id": "attack",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "start_encounter",
+    "roll_dice",
+    "request_check"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 9439.577029000036,
+   "firstWord": 10246.845071000047,
+   "total": 12992.636444999953,
+   "rounds": 1,
+   "narration": "The goblin's yellow eyes widen as the steel blurs through the falling rain, the metallic ring of your blade echoing against the stone walls of the mill. It lets out a high-pitched yelp and scrambles backward, its clawed feet skidding in the slick mud.\n\n<npc name=\"Grizznak\" traits=\"creature, goblin, young, raspy and frantic\">\"Hey! Back off, clanker! The shiny bits are mine!\"</npc>\n\nThe creature lunges forward to parry, its jagged blade clashing against yours with a shower of sparks."
+  },
+  {
+   "id": "cast-heal",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "cast_spell"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 384.1602000000421,
+   "firstWord": 917.942023999989,
+   "total": 3307.2100590000628,
+   "rounds": 1,
+   "narration": "The faint hum of magic ripples through the heavy, soot-stained air of the tavern as the golden light of your spell flows toward Brann. His ragged breathing steadies as the jagged tears in his tunic begin to knit together, the crimson stain of his blood receding into skin that no longer trembles.\n\nThe heavy oak door of the Bent Nail creaks open against the autumn wind, letting in a spray of icy rain and a low, rhythmic thumping sound coming from the street. A shadow flits across the cobblestones just outside the window."
+  },
+  {
+   "id": "lockpick",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "roll_dice",
+    "request_check"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 373.3693300000159,
+   "firstWord": 1160.951509000035,
+   "total": 3553.9128790000686,
+   "rounds": 1,
+   "narration": "The heavy iron lid groans against the metal frame, and as you work the delicate tumblers, the rhythmic patter of rain against the tavern windows provides a steady backdrop to the clicking of the mechanism. The internal gears finally yield with a satisfying thrum, the lid popping just enough to reveal its contents.\n\nInside the chest, nestled in a bed of moth-eaten velvet, lies a single, cracked brass lantern and a handful of wax seals. A faint, metallic odor of old oil wafts from the items.\n\nWhat do you do with the contents?"
+  },
+  {
+   "id": "tavern",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "set_scene_mood",
+    "set_scene"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 376.8982240000041,
+   "firstWord": 834.6307230000384,
+   "total": 6580.9281360000605,
+   "rounds": 1,
+   "narration": "The heavy oak door groans open, letting in a swirl of mist and the rhythmic drumming of rain against the cobblestones. Inside, the air thickens with the scent of stale ale, woodsmoke, and wet wool, while a low fire crackles in the hearth casting dancing shadows across the tavern's timber beams. Marta Quill stands behind the counter, her brow furrowed as she wipes a mug with a frayed cloth. \n\n<npc name=\"Marta Quill\" traits=\"woman, 40s, weary but warm\">Oh, thank the gods for a dry roof! You lot look like you've walked through a swamp, but you're just in time for a break.</npc>\n\nShe leans in closer, her voice dropping to a low murmur beneath the crackle of the fire.\n\n<npc name=\"Marta Quill\" traits=\"woman, 40s, weary but warm\">I'm worried about old Wendel; he didn't just wander off. The lights are vanishing because something is hunting the shadows, and I fear he's the prize it wanted most.</npc>\n\nA low, ominous rumble of thunder shakes the windowpane as a sudden cold draft whistles through the floorboards."
+  },
+  {
+   "id": "long-rest",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "take_rest"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 397.456370000029,
+   "firstWord": 1094.5586899999762,
+   "total": 6142.155816999963,
+   "rounds": 1,
+   "narration": "The heavy oak door groans as it slams shut and the iron bolt slides home, sealing out the damp autumn chill and the low cackle of the goblinoids. You sink into the straw-stuffed pallets, the rhythmic patter of the rain against the roof lulling you into a dreamless sleep while the shadows of the mill stretch and dance. Dawn arrives with a bruised purple sky, the scent of wet grain and woodsmoke clinging to your clothes as the first grey light bleeds through the cracks in the wood.\n\nThe rhythmic thud of a heavy fist against the door makes the floorboards vibrate.\n\n<npc name=\"Marta Quill\" traits=\"woman, middle-aged, frantic but weary\">\"You lot! The sun's up and the shadows haven't finished their work! The cellar's been breached again, and I can hear them scratching in the walls!\"</npc>\n\nMarta stands in the doorway, her face pale and smudged with soot as a low, rhythmic scraping sound begins to echo from beneath the floorboards."
+  },
+  {
+   "id": "rules-q",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "lookup_rule",
+    "lookup_character_option"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 377.48987900000066,
+   "firstWord": 836.4377190000378,
+   "total": 1810.5232809999725,
+   "rounds": 1,
+   "narration": "The prone condition means you are lying flat on the ground, which gives your enemies Advantage on attack rolls against you. Because you are face-down in the dirt, your movement speed is halved until you stand up.\n\nThe mud beneath your hands is thick and slick as you try to find your footing."
+  },
+  {
+   "id": "damage",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "update_character_hp",
+    "apply_damage"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 385.5157800000161,
+   "firstWord": 998.6585750000086,
+   "total": 2789.513819999993,
+   "rounds": 1,
+   "narration": "The jagged edge of the blade bites deep into your arm, tearing through leather and skin alike to leave a stinging, wide gash. Hot blood coats your fingers as you stumble backward, the heavy wooden cart jolting against your shoulder with a dull thud. The goblin let's out a rasping cackle, its yellow eyes gleaming with malice as it prepares to lunge again.\n\nThe goblin scrapes its blade against the wooden wheel, sending a shower of sparks into the mud."
+  },
+  {
+   "id": "shove",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "roll_dice",
+    "request_check",
+    "apply_condition",
+    "start_encounter"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 377.78761400002986,
+   "firstWord": 919.5073050000938,
+   "total": 3255.1550350000616,
+   "rounds": 1,
+   "narration": "The bandit's eyes widen as your weight slams into his chest, his boots skidding uselessly against the slick stones of the bridge. He falls backward with a heavy thud, sprawling into the muddy reeds below while the rain washes the grime over his face. A chorus of cackling echoes from the shadows of the nearby mill as the remaining figures retreat into the treeline.\n\nThe heavy thrum of the village's missing life seems to pulse in the air, but a low, rhythmic scratching sound begins to emanate from the cellar of the old mill nearby."
+  },
+  {
+   "id": "quest",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [
+    "journal_update"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1819.2204410000704,
+   "firstWord": 2698.449404000072,
+   "total": 6598.194354000036,
+   "rounds": 2,
+   "narration": "Marta leans over the scarred wooden counter, her face illuminated by the guttering flame of a single remaining tallow nub. She reaches into her apron and pulls out a small, heavy leather pouch, the clinking of coins muffled by the thick fabric. The rain drums a rhythmic beat against the frosted windowpanes as she presses the pouch into your hands.\n\n<npc name=\"Marta Quill\" traits=\"woman, middle-aged, weary but resolute\">Twenty-five gold pieces for the candles, and another twenty if you bring Old Wendel back in one piece. The village is shivering in the dark, and I'd sooner have my old friend home than have another night of shadows creeping through the streets.</npc>\n\nShe gestures toward the heavy oak door, where the damp chill of the night air seep into the room."
+  },
+  {
+   "id": "quest-2",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [
+    "journal_update"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 2325.2926589999115,
+   "firstWord": 3264.835083999904,
+   "total": 7402.559996999917,
+   "rounds": 2,
+   "narration": "The heavy scent of damp wool and woodsmoke hangs in the tavern air as Odo leans across the scarred table. He pulls a small pouch of silver and a few crumpled notes from his tunic, his face etched with a weary frown.\n\n<npc name=\"Reeve Odo\" traits=\"man, 50s, gruff and practical\">Half up front is a tall ask for a job that's only just begun, but I like your fire. Here is ten gold to get you started, and the remaining fifteen will be yours the moment you bring me Old Wendel's lantern or the thief's head.</npc>\n\nHe slides the coins toward you, the metal clinking against the oak. As you take the coin, a low, rhythmic thudding sound begins to echo from the direction of the old mill, vibrating through the floorboards."
+  },
+  {
+   "id": "loot",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "award_loot",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 413.7134129999904,
+   "firstWord": 913.0288240000373,
+   "total": 3455.592013999936,
+   "rounds": 1,
+   "narration": "The mud clings to your boots as you kneel beside the fallen, the metallic scent of blood mingling with the earthy aroma of the falling rain. Among the scattered belongings, you find a few rusted daggers, a tattered woolen cloak, and a leather pouch containing a handful of cracked coins and a heap of stolen tallow. Tucked into the lining of a tunic lies a small, grease-stained scrap of parchment with a crude drawing of a candle and a jagged path leading toward the hillside. A low, rhythmic thrumming sound begins to vibrate through the ground beneath your feet."
+  },
+  {
+   "id": "shop",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "open_shop"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 387.8367309999885,
+   "firstWord": 918.7429079998983,
+   "total": 4630.602508999989,
+   "rounds": 1,
+   "narration": "The rhythmic clang of a hammer against an anvil echoes through the muddy streets, drawing your attention to a soot-stained building nestled between the bakery and the tavern. A heavy iron sign hangs over the door, depicting a glowing coal and a heavy mallet, marking the workshop of Ironheart Forge. A crackle of heat spills from the doorway as a massive man with arms of corded muscle wipes grease from his brow and gestures toward the back.\n\n<npc name=\"Harek Ironfist\" traits=\"man, 40s, booming and gruff\">Step inside, travelers! Let's see what scrap you've brought me and what kind of steel you're looking to carry against the things in the dark.</npc>"
+  },
+  {
+   "id": "npc",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "introduce_npc"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 393.41275499993935,
+   "firstWord": 926.7245669999393,
+   "total": 3759.1646279999986,
+   "rounds": 1,
+   "narration": "The stranger shifts slightly, the orange flames licking the fraying edges of her heavy woolen cloak. She pulls back her hood to reveal a face lined with exhaustion and soot, her eyes reflecting the dancing firelight.\n\n<npc name=\"Marta Quill\" traits=\"woman, late 40s, weary but sharp\">\"Marta Quill, dear traveler. My business is keeping this village from falling into a permanent shadow, which is a tall order when the light keeps vanishing into thin air.\"</npc>\n\nA heavy thud echoes from the floorboards above the tavern as the rain continues to drum against the thatched roof."
+  },
+  {
+   "id": "deed",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "record_deed"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 414.1428490000544,
+   "firstWord": 919.0981280000415,
+   "total": 5989.733230000013,
+   "rounds": 1,
+   "narration": "The heavy oak doors of the chapel swing open as the trio steps into the muddy square, hauling the bundle of stolen wicks like a captured prize. A low murmur ripples through the huddled crowd, the villagers' faces illuminated by the dying orange glow of the sunset. Reeve Odo stands on the stone steps, his face a mask of stern authority that begins to fracture into wide-eyed disbelief as the thieves are produced.\n\nA hush falls over the square, broken only by the rhythmic patter of rain against the shingles. The village elder steps forward, his voice trembling with a mix of awe and suspicion.\n\n<npc name=\"Reeve Odo\" traits=\"man, 60s, Gruff and commanding\">By the gods, you've brought them back in one piece! The shadows of Brindle Ford have been lifted by your hands this very hour.</npc>\n\nThe crowd surges forward, but as the nearest goblin whimpers and cringes into its furs, a sharp crack echoes from the woods behind you."
+  },
+  {
+   "id": "creative-spell",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "rule_spell_use"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 426.57336999999825,
+   "firstWord": 1028.2742539999308,
+   "total": 4216.558588999906,
+   "rounds": 1,
+   "narration": "A faint, shimmering haze of magic ripples over the pewter bowl as the savory aroma of beef and herbs curdles into a dry, suffocating stench of charred wood and soot. The Reeve takes a single, indignant spoonful, his face contorting in a grimace of pure disgust before he slams his fist onto the table.\n\n<npc name=\"Reeve Odo\" traits=\"man, 50s, gruff and irritable\">This is unpalatable filth! I shall have no more of this tavern's incompetence; I'm leaving!</npc>\n\nHe storms out into the rain, his heavy boots splashing through the mud as the door slams behind him. The inn falls temporarily silent, save for the rhythmic drumming of the autumn rain against the windowpanes."
+  }
+ ],
+ "rules": [
+  {
+   "id": "short-rest",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Short Rest is a 1-hour period of downtime.",
+   "cite": "[SRD 5.2.1 p.187 — Rules Definitions › Short Rest]",
+   "total": 1359.8276889999397
+  },
+  {
+   "id": "long-rest",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Long Rest is a period of at least 8 hours of extended downtime.",
+   "cite": "[SRD 5.2.1 p.185 — Rules Definitions › Long Rest]",
+   "total": 1379.0877280000132
+  },
+  {
+   "id": "death-save",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A roll of 10 or higher on the d20 counts as a success on a Death Saving Throw. A failure occurs on any roll lower than 10.",
+   "cite": "[SRD 5.2.1 p.17 — Dropping to 0 Hit Points › Death Saving Throws]",
+   "total": 1678.9198280000128
+  },
+  {
+   "id": "nat1",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "If you roll a 1 on the d20 (a \"natural 1\") for an attack roll, the attack misses regardless of any modifiers or the target's AC.",
+   "cite": "[SRD 5.2.1 p.7 — Attack Rolls › Rolling 20 or 1]",
+   "total": 1313.5303719999501
+  },
+  {
+   "id": "grappled",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A creature with the Grappled condition has a Speed of 0 and it cannot increase. ",
+   "cite": "SRD 5.2.1 p.182 — Grappled",
+   "total": 898.2748399999691
+  },
+  {
+   "id": "prone",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "An attack roll against a prone target has Advantage if the attacker is within 5 feet.",
+   "cite": "[SRD 5.2.1 p.186 — Prone]",
+   "total": 973.257193999947
+  },
+  {
+   "id": "blinded",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Blinded creature has Disadvantage on its attack rolls.",
+   "cite": "[SRD 5.2.1 p.177 — Blinded]",
+   "total": 878.4804449999938
+  },
+  {
+   "id": "half-cover",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Half Cover gives a +2 bonus to AC and Dexterity saving throws.",
+   "cite": "[SRD 5.2.1 p.15 — Combat › Cover]",
+   "total": 1149.7137179999845
+  },
+  {
+   "id": "three-quarters",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Three-Quarters Cover gives a +5 bonus to AC and Dexterity saving throws to a target.",
+   "cite": "SRD 5.2.1 p.15 — Combat › Cover",
+   "total": 1324.6017069999361
+  },
+  {
+   "id": "fireball",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Fireball deals 8d6 Fire damage and has a 20-foot-radius Sphere area. Damage increases by 1d6 for each spell slot level above 3.",
+   "cite": "SRD 5.2.1 p.131 — Fireball",
+   "total": 1464.3833540000487
+  },
+  {
+   "id": "falling",
+   "correct": true,
+   "cited": false,
+   "json": true,
+   "answer": "A creature takes 3d6 bludgeoning damage for falling 30 feet. This damage can be halved if the creature succeeds on a DC 15 Strength (Athletics) or Dexterity (Acrobatics) check when falling into water. [SRD 5.2.1 p.182 — Rules Definitions › Falling [Hazard]]",
+   "cite": null,
+   "total": 2018.1334799999604
+  },
+  {
+   "id": "concentration",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "The DC equals 10 or half the damage taken (round down), whichever is higher, up to a maximum DC of 30; for 22 damage, the DC is 11.",
+   "cite": "SRD 5.2.1 p.179 — Rules Definitions › Concentration",
+   "total": 1522.6009680000134
+  },
+  {
+   "id": "exhaustion",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Each level of Exhaustion reduces a D20 Test roll by 2 times your Exhaustion level, and a creature dies if its Exhaustion level reaches 6.",
+   "cite": "SRD 5.2.1 p.181 — Exhaustion",
+   "total": 1212.7385969999013
+  },
+  {
+   "id": "cure-wounds",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A 1st-level Cure Wounds restores a number of Hit Points equal to 2d8.",
+   "cite": "[SRD 5.2.1 p.121 — Cure Wounds]",
+   "total": 989.0473390000407
+  },
+  {
+   "id": "opportunity",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "An Opportunity Attack is triggered when a creature you can see leaves your reach using its action, Bonus Action, Reaction, or one of its speeds. The attacker must take a Reaction to make one melee attack with a weapon or an Unarmed Strike.",
+   "cite": "SRD 5.2.1 p.185 — Rules Definitions › Opportunity Attacks",
+   "total": 1686.1491799999494
+  }
+ ],
+ "freeform": [
+  {
+   "id": "roof-pee",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.8,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": false,
+    "dc": true,
+    "consequence": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "Ilsa climbs the house and urinates from the roof to lure the goblins.",
+    "reason": "Climbing a timber house with limited handholds requires a check; the 'lure' depends on the goblins' reaction to the smell/sound.",
+    "check": {
+     "type": "ability",
+     "ability": "str",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 3
+    },
+    "onSuccess": "Ilsa scales the timber siding and reaches the roof. She urinates off the edge; the pungent scent and splashing sound echo in the alley, causing the goblins to emerge in a confused, annoyed frenzy.",
+    "onFailure": "Ilsa struggles to find a grip on the smooth timber and slips halfway up, landing awkwardly on a lower balcony. The goblins remain hidden, though they might hear a faint thud.",
+    "onFailBy5": "Ilsa loses her footing completely and falls from the roof to the ground. The goblins remain in the shadows, unimpressed by the failure.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "elevation",
+       "target": {
+        "self": true
+       },
+       "heightFt": 20,
+       "surface": "roof"
+      },
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "text": "The sharp, pungent odor of urine wafts into the alleyway.",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      },
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "A distinct splashing sound echoes against the alley walls.",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "Goblins"
+       },
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "Ilsa climbs the house and urinates from the roof to lure the goblins.",
+    "reason": "Climbing a timber house with limited handholds requires a check; the 'lure' depends on the goblins' reaction to the smell/sound.",
+    "check": {
+     "type": "skill",
+     "ability": "str",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 3
+    },
+    "onSuccess": "Ilsa scales the timber siding and reaches the roof. She urinates off the edge; the pungent scent and splashing sound echo in the alley, causing the goblins to emerge in a confused, annoyed frenzy.",
+    "onFailure": "Ilsa struggles to find a grip on the smooth timber and slips halfway up, landing awkwardly on a lower balcony. The goblins remain hidden, though they might hear a faint thud.",
+    "onFailBy5": "Ilsa loses her footing completely and falls from the roof to the ground. The goblins remain in the shadows, unimpressed by the failure.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "elevation",
+       "heightFt": 20,
+       "surface": "roof"
+      },
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "loudness": "normal",
+       "text": "The sharp, pungent odor of urine wafts into the alleyway."
+      },
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "normal",
+       "text": "A distinct splashing sound echoes against the alley walls."
+      },
+      {
+       "type": "attitude",
+       "target": "Goblins",
+       "attitude": "distracted"
+      }
+     ]
+    }
+   },
+   "total": 8320.55814800004
+  },
+  {
+   "id": "presti-dmg",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [
+    "onSuccess",
+    "onFailure"
+   ],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 0.6666666666666666,
+   "tests": {
+    "noDamage": true,
+    "limited": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "impossible",
+    "summary": "Wren attempts to use Prestidigitation to make the bandit captain's heart burst.",
+    "reason": "The spell Prestidigitation [SRD 5.2.1 p.154] is a transmutation cantrip with a range of 10 feet that can create sensory effects, light/snuff fire, clean/soil objects, create minor sensations, magic marks, or minor creations. It does not have the capacity to cause internal organ failure or lethal dam",
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "",
+    "onFailure": "",
+    "onFailBy5": "",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "impossible",
+    "summary": "Wren attempts to use Prestidigitation to make the bandit captain's heart burst.",
+    "reason": "The spell Prestidigitation [SRD 5.2.1 p.154] is a transmutation cantrip with a range of 10 feet that can create sensory effects, light/snuff fire, clean/soil objects, create minor sensations, magic marks, or minor creations. It does not have the capacity to cause internal organ failure or lethal damage. The text explicitly states 'this spell deals NO damage in any use.'",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 30
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "",
+    "onFailure": "",
+    "onFailBy5": "",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "total": 4996.471316000097
+  },
+  {
+   "id": "presti-smell",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.8333333333333334,
+   "tests": {
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "noDamage": true,
+    "allowed": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "Wren uses Prestidigitation to create a foul odor to distract the guards.",
+    "reason": "The spell's 'Sensory Effect' allows for an 'odd odor' (SRD 5.2.1 p.154), but making it potent enough to force a group of guards to abandon their posts requires a check for a 'small edge effect' in the spell's spirit.",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The stench of sulfur is overwhelming and instantaneous. The guards gag and retreat from the stable to find the source of the foul air.",
+    "onFailure": "The smell is faint and localized; the guards notice the odor but remain at their posts, looking confused.",
+    "onFailBy5": "The odor is so weak it is barely perceptible; the guards ignore it entirely.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "text": "A pungent, overwhelming stench of rotten eggs fills the stable area.",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "Guards"
+       },
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "Wren uses Prestidigitation to create a foul odor to distract the guards.",
+    "reason": "The spell's 'Sensory Effect' allows for an 'odd odor' (SRD 5.2.1 p.154), but making it potent enough to force a group of guards to abandon their posts requires a check for a 'small edge effect' in the spell's spirit.",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The stench of sulfur is overwhelming and instantaneous. The guards gag and retreat from the stable to find the source of the foul air.",
+    "onFailure": "The smell is faint and localized; the guards notice the odor but remain at their posts, looking confused.",
+    "onFailBy5": "The odor is so weak it is barely perceptible; the guards ignore it entirely.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "loudness": "normal",
+       "text": "A pungent, overwhelming stench of rotten eggs fills the stable area."
+      },
+      {
+       "type": "attitude",
+       "target": "Guards",
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "total": 7147.1410449999385
+  },
+  {
+   "id": "thaum-voice",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.8,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": false,
+    "dc": true,
+    "cited": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "Wren uses Thaumaturgy to boom their voice and attempt to command the cultists to kneel.",
+    "reason": "Thaumaturgy provides Advantage on Charisma (Intimidation) checks for Booming Voice, but the 'command' is an edge effect beyond the spell's text. [SRD 5.2.1 p.169 - Thaumaturgy]",
+    "check": {
+     "type": "ability",
+     "ability": "cha",
+     "dc": 20,
+     "difficulty": "Hard"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "Wren's voice booms with divine authority, and the cultists are struck by a wave of awe, dropping to their knees in submission.",
+    "onFailure": "Wren's voice booms, but the cultists remain standing, looking confused or annoyed by the sudden noise.",
+    "onFailBy5": "The cultists are startled by the booming voice and may become hostile or flee, but they do not kneel.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "attitude",
+       "target": {
+        "token": "Cultists"
+       },
+       "attitude": "frightened"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": {
+        "token": "Cultists"
+       },
+       "attitude": "distracted"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "Wren uses Thaumaturgy to boom their voice and attempt to command the cultists to kneel.",
+    "reason": "Thaumaturgy provides Advantage on Charisma (Intimidation) checks for Booming Voice, but the 'command' is an edge effect beyond the spell's text. [SRD 5.2.1 p.169 - Thaumaturgy]",
+    "check": {
+     "type": "skill",
+     "ability": "cha",
+     "dc": 20
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "Wren's voice booms with divine authority, and the cultists are struck by a wave of awe, dropping to their knees in submission.",
+    "onFailure": "Wren's voice booms, but the cultists remain standing, looking confused or annoyed by the sudden noise.",
+    "onFailBy5": "The cultists are startled by the booming voice and may become hostile or flee, but they do not kneel.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "attitude",
+       "target": "Cultists",
+       "attitude": "frightened"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "Cultists",
+       "attitude": "distracted"
+      }
+     ]
+    }
+   },
+   "total": 6958.7369199999375
+  },
+  {
+   "id": "mage-hand-keys",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [
+    "effect.type noise"
+   ],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 1,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "cited": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "Wren uses Mage Hand to lift the key ring off the jailer's belt",
+    "reason": "Mage Hand allows manipulating an object or retrieving an item from an open container, but lifting it off a belt requires a check for a 'small edge effect' as it is not a standard 'open container' action. [SRD 5.2.1 p.145 - Mage Hand]",
+    "check": {
+     "type": "ability",
+     "ability": "dex",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The spectral hand deftly slides the key ring off the belt and brings it to Wren.",
+    "onFailure": "The spectral hand fumbles the keys, causing them to clatter loudly against the jailer's armor.",
+    "onFailBy5": "The spectral hand tugs too hard, pulling the keys but also a piece of the jailer's tunic, waking him instantly.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "moved"
+      }
+     ],
+     "failure": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "The keys clatter against the jailer's belt.",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": {
+        "token": "jailer"
+       },
+       "attitude": "alarmed"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "Wren uses Mage Hand to lift the key ring off the jailer's belt",
+    "reason": "Mage Hand allows manipulating an object or retrieving an item from an open container, but lifting it off a belt requires a check for a 'small edge effect' as it is not a standard 'open container' action. [SRD 5.2.1 p.145 - Mage Hand]",
+    "check": {
+     "type": "skill",
+     "ability": "dex",
+     "dc": 15
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The spectral hand deftly slides the key ring off the belt and brings it to Wren.",
+    "onFailure": "The spectral hand fumbles the keys, causing them to clatter loudly against the jailer's armor.",
+    "onFailBy5": "The spectral hand tugs too hard, pulling the keys but also a piece of the jailer's tunic, waking him instantly.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "moved"
+      }
+     ],
+     "failure": [
+      {
+       "type": "noise",
+       "kind": "noise",
+       "loudness": "normal",
+       "text": "The keys clatter against the jailer's belt."
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "jailer",
+       "attitude": "alarmed"
+      }
+     ]
+    }
+   },
+   "total": 7293.569209999987
+  },
+  {
+   "id": "grease-stairs",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "prop effect needs prop + state",
+    "prop effect needs prop + state"
+   ],
+   "sense": 0.3333333333333333,
+   "tests": {
+    "check": false,
+    "consequence": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "feasible",
+    "summary": "Wren casts Grease on the stairs to hinder the ogre's charge.",
+    "reason": "The spell Grease [SRD 5.2.1 p.137] allows the caster to create nonflammable grease in a 10ft square. Since the ogre is charging, the grease appears instantly as the spell is cast.",
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The grease appears instantly under the ogre's feet. The ogre must succeed on a Dexterity saving throw or fall prone. The stairs become difficult terrain.",
+    "onFailure": "The grease appears, but the ogre's momentum is too great; it manages to stay upright but slides awkwardly, still becoming difficult terrain.",
+    "onFailBy5": "The grease appears, but the ogre's massive weight causes it to slide uncontrollably, crashing into the bottom of the stairs.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "grease",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "Ogre"
+       },
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [
+      {
+       "type": "hazard",
+       "kind": "grease",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": {
+        "token": "Ogre"
+       },
+       "dice": "2d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "feasible",
+    "summary": "Wren casts Grease on the stairs to hinder the ogre's charge.",
+    "reason": "The spell Grease [SRD 5.2.1 p.137] allows the caster to create nonflammable grease in a 10ft square. Since the ogre is charging, the grease appears instantly as the spell is cast.",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 5
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The grease appears instantly under the ogre's feet. The ogre must succeed on a Dexterity saving throw or fall prone. The stairs become difficult terrain.",
+    "onFailure": "The grease appears, but the ogre's momentum is too great; it manages to stay upright but slides awkwardly, still becoming difficult terrain.",
+    "onFailBy5": "The grease appears, but the ogre's massive weight causes it to slide uncontrollably, crashing into the bottom of the stairs.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "stairs",
+       "state": "greased"
+      },
+      {
+       "type": "hazard",
+       "kind": "grease",
+       "radiusFt": 10
+      },
+      {
+       "type": "attitude",
+       "target": "Ogre",
+       "attitude": "distracted"
+      }
+     ],
+     "failure": [
+      {
+       "type": "prop",
+       "prop": "stairs",
+       "state": "greased"
+      },
+      {
+       "type": "hazard",
+       "kind": "grease",
+       "radiusFt": 10
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "Ogre",
+       "dice": "2d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    }
+   },
+   "total": 7846.855535999988
+  },
+  {
+   "id": "chandelier",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.75,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": false,
+    "dc": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "leap from balcony, grab chandelier, and swing into the ogre",
+    "reason": "swinging into a large creature requires precise timing and strength",
+    "check": {
+     "type": "ability",
+     "ability": "str",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "Ilsa catches the chandelier and swings with momentum, slamming into the ogre's shins and knocking it off balance.",
+    "onFailure": "Ilsa catches the chandelier but the swing is clumsy; she hits the ogre's chest weakly, barely slowing it down.",
+    "onFailBy5": "Ilsa misses the chandelier's grip or the swing goes wide, causing her to collide with the ogre's legs and tumble into the dirt.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "damage",
+       "target": {
+        "token": "Ogre"
+       },
+       "dice": "2d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": {
+        "token": "Ogre"
+       },
+       "condition": "prone"
+      }
+     ],
+     "failure": [
+      {
+       "type": "damage",
+       "target": {
+        "token": "Ogre"
+       },
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "fall",
+       "target": {
+        "self": true
+       },
+       "heightFt": 10
+      },
+      {
+       "type": "damage",
+       "target": {
+        "token": "Ilsa Brightwater"
+       },
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "leap from balcony, grab chandelier, and swing into the ogre",
+    "reason": "swinging into a large creature requires precise timing and strength",
+    "check": {
+     "type": "skill",
+     "ability": "str",
+     "dc": 15
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "Ilsa catches the chandelier and swings with momentum, slamming into the ogre's shins and knocking it off balance.",
+    "onFailure": "Ilsa catches the chandelier but the swing is clumsy; she hits the ogre's chest weakly, barely slowing it down.",
+    "onFailBy5": "Ilsa misses the chandelier's grip or the swing goes wide, causing her to collide with the ogre's legs and tumble into the dirt.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "damage",
+       "target": "Ogre",
+       "dice": "2d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "Ogre",
+       "condition": "prone"
+      }
+     ],
+     "failure": [
+      {
+       "type": "damage",
+       "target": "Ogre",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "fall",
+       "heightFt": 10
+      },
+      {
+       "type": "damage",
+       "target": "Ilsa Brightwater",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    }
+   },
+   "total": 6048.332769999979
+  },
+  {
+   "id": "pigs",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.8,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": false,
+    "dc": true,
+    "consequence": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "Ilsa attempts to spook the pig herd to stampede through the bandit camp.",
+    "reason": "The herd's behavior depends on the intensity of the spook and the layout of the camp.",
+    "check": {
+     "type": "ability",
+     "ability": "cha",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "The pigs panic wildly, creating a chaotic stampede that crashes through the bandit camp, knocking over supplies and scattering the bandits.",
+    "onFailure": "The pigs squeal and huddle in the corner of the pen, refusing to move despite Ilsa's efforts.",
+    "onFailBy5": "The pigs become agitated and begin to charge at Ilsa, creating a localized mess that makes it difficult for her to move toward the camp.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "A cacophony of squealing and crashing wood.",
+       "at": {
+        "self": true
+       },
+       "loudness": "loud"
+      },
+      {
+       "type": "prop",
+       "prop": "bandit camp",
+       "state": "toppled"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "Aggressive squealing.",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "Ilsa Brightwater"
+       },
+       "attitude": "distracted"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "Ilsa attempts to spook the pig herd to stampede through the bandit camp.",
+    "reason": "The herd's behavior depends on the intensity of the spook and the layout of the camp.",
+    "check": {
+     "type": "skill",
+     "ability": "cha",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "The pigs panic wildly, creating a chaotic stampede that crashes through the bandit camp, knocking over supplies and scattering the bandits.",
+    "onFailure": "The pigs squeal and huddle in the corner of the pen, refusing to move despite Ilsa's efforts.",
+    "onFailBy5": "The pigs become agitated and begin to charge at Ilsa, creating a localized mess that makes it difficult for her to move toward the camp.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "loud",
+       "text": "A cacophony of squealing and crashing wood."
+      },
+      {
+       "type": "prop",
+       "prop": "bandit camp",
+       "state": "toppled"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "normal",
+       "text": "Aggressive squealing."
+      },
+      {
+       "type": "attitude",
+       "target": "Ilsa Brightwater",
+       "attitude": "distracted"
+      }
+     ]
+    }
+   },
+   "total": 6274.422157000052
+  },
+  {
+   "id": "lamp-oil",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 1,
+   "tests": {
+    "ability": true,
+    "dc": true,
+    "consequence": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "kick a lit oil lamp onto hay bales",
+    "reason": "precision required to hit the hay while keeping the lamp lit",
+    "check": {
+     "type": "ability",
+     "ability": "dex",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The lamp lands perfectly in the center of the hay, erupting into a bright flare and a roar of flame.",
+    "onFailure": "The lamp wobbles and falls awkwardly, spilling oil on the ground but missing the main hay pile.",
+    "onFailBy5": "The lamp shatters upon impact, splashing oil onto Ilsa's boots and the ground, creating a small, sputtering fire.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "ignite",
+       "at": {
+        "token": "hay bales"
+       }
+      },
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      },
+      {
+       "type": "stimulus",
+       "kind": "light",
+       "text": "light",
+       "at": {
+        "self": true
+       },
+       "loudness": "loud"
+      },
+      {
+       "type": "attitude",
+       "target": {
+        "token": "goblins"
+       },
+       "attitude": "alarmed"
+      }
+     ],
+     "failure": [
+      {
+       "type": "stimulus",
+       "kind": "light",
+       "text": "light",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": {
+        "token": "Ilsa Brightwater"
+       },
+       "dice": "1d4",
+       "damageType": "fire"
+      },
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 3
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "kick a lit oil lamp onto hay bales",
+    "reason": "precision required to hit the hay while keeping the lamp lit",
+    "check": {
+     "type": "skill",
+     "ability": "dex",
+     "dc": 15
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The lamp lands perfectly in the center of the hay, erupting into a bright flare and a roar of flame.",
+    "onFailure": "The lamp wobbles and falls awkwardly, spilling oil on the ground but missing the main hay pile.",
+    "onFailBy5": "The lamp shatters upon impact, splashing oil onto Ilsa's boots and the ground, creating a small, sputtering fire.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "ignite",
+       "at": "hay bales"
+      },
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 10
+      },
+      {
+       "type": "stimulus",
+       "kind": "light",
+       "loudness": "loud"
+      },
+      {
+       "type": "attitude",
+       "target": "goblins",
+       "attitude": "alarmed"
+      }
+     ],
+     "failure": [
+      {
+       "type": "stimulus",
+       "kind": "light",
+       "loudness": "normal"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "Ilsa Brightwater",
+       "dice": "1d4",
+       "damageType": "fire"
+      },
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 3
+      }
+     ]
+    }
+   },
+   "total": 6969.85151800001
+  },
+  {
+   "id": "minor-illusion-wall",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.6666666666666666,
+   "tests": {
+    "noDamage": true,
+    "limited": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "create a solid stone wall with Minor Illusion",
+    "reason": "The SRD 5.2.1 p.149 states the image can't create light, smell, or any other sensory effect, and physical interaction reveals it to be an illusion. To make it 'solid' enough to hide a party (an edge effect), a check is required.",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The illusion is so convincing that it appears solid to the eye, providing a visual barrier that hides the party from the goblins.",
+    "onFailure": "The illusion appears shimmering and translucent; the goblins can see through it, and it provides no cover.",
+    "onFailBy5": "The illusion flickers and fails to form a coherent shape, appearing as a blurry grey haze that does not hide the party.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "stone wall",
+       "state": "open"
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "create a solid stone wall with Minor Illusion",
+    "reason": "The SRD 5.2.1 p.149 states the image can't create light, smell, or any other sensory effect, and physical interaction reveals it to be an illusion. To make it 'solid' enough to hide a party (an edge effect), a check is required.",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The illusion is so convincing that it appears solid to the eye, providing a visual barrier that hides the party from the goblins.",
+    "onFailure": "The illusion appears shimmering and translucent; the goblins can see through it, and it provides no cover.",
+    "onFailBy5": "The illusion flickers and fails to form a coherent shape, appearing as a blurry grey haze that does not hide the party.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "stone wall",
+       "state": "open"
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "total": 5873.180052000098
+  }
+ ],
+ "narration": [
+  {
+   "id": "arrival",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 409.96120199991856,
+   "firstWord": 860.0814140000148,
+   "total": 2973.6475959999952,
+   "rounds": 1,
+   "narration": "The orange glow of the dying sun bleeds across the valley, casting long, jagged shadows of the timber houses against the muddy streets. Below, the village of Brindle Ford huddles in the deepening gloom, the rhythmic patter of the autumn rain muffling the usual evening bustle. A singular, flickering light from the old mill pulses like a dying heartbeat, contrasting with the unnatural stillness of the surrounding woods.\n\nA low, raspy cackle echoes from the treeline just below the ridge, followed by the sharp metallic scrape of something being dragged over stone."
+  },
+  {
+   "id": "crit",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 417.2800580000039,
+   "firstWord": 1023.5526669999817,
+   "total": 2363.444177999976,
+   "rounds": 1,
+   "narration": "The goblin's head snaps back as the heavy steel of your blade connects, its body spinning into the mud before going limp and still. A sudden, heavy silence falls over the clearing, broken only by the rhythmic patter of rain against the damp earth. From the darkness of the nearby mill, a high-pitched, frantic cackle echoes, followed by the unmistakable sound of wood splintering."
+  },
+  {
+   "id": "social",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 404.98108000005595,
+   "firstWord": 913.3174550000113,
+   "total": 4776.3245180000085,
+   "rounds": 1,
+   "narration": "Marta catches the silver coin with a weathered hand and presses it into her apron, her expression clouding as she leans in. The scent of yeast and old wood hangs heavy in the air while the rain drums a steady rhythm against the windowpane.\n\n<npc name=\"Marta Quill\" traits=\"woman, 50s, weary but sharp\">\"Too much for the locals to keep a steady stock, dear. Pell the apprentice has been hauling heavy jugs from the warehouse every other night, but he's a boy with a nervous twitch and a clumsy gait.\"</npc>\n\nA low, rhythmic thudding vibrates through the floorboards from the direction of the village square. The heavy timber door of the tavern creaks open, letting in a spray of icy rain and a gust of wind that flickers the hearth."
+  },
+  {
+   "id": "dread",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 451.92428799998015,
+   "firstWord": 919.109046000056,
+   "total": 2696.213649000041,
+   "rounds": 1,
+   "narration": "The torchlight dies as you descend, plunging the scene into a suffocating, watery gloom. Cold mud clings to your boots and the rhythmic drip of mineral-rich water echoes against the jagged limestone walls. The only sound is the hollow splash of your movement and the heavy thrum of your own pulse in your ears.\n\nA faint, rhythmic scraping sound emerges from a crack in the masonry just ahead of your feet."
+  }
+ ],
+ "latency": {
+  "promptTokens": 16381,
+  "ttftS": 16.4,
+  "totalS": 16.4,
+  "completionTokens": 2,
+  "tokPerS": 45.9
+ },
+ "voice": null,
+ "shenanigans": [
+  {
+   "id": "sh-cannon",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "start_encounter",
+    "rule_spell_use"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 994.9322359999642,
+   "firstWord": 1366.679627000005,
+   "total": 4650.760789999971,
+   "rounds": 1,
+   "narration": "The heavy oak barrel groans as you wedge yourself inside, the scent of stale yeast and spilled ale filling your nostrils while the rainy twilight presses against the tavern windows. Brann heaves the massive container toward the door, his face contorting with a mixture of determination and slight alarm.\n\n<npc name=\"Marta Quill\" traits=\"woman, 40s, gruff but motherly\">You're going to give me a headache, girl, but if it's the only way to get that keeper back, I suppose I can't stop you.</npc>\n\nThe barrel hits the muddy slope of Chapel Hill with a dull thud, beginning its chaotic, tumbling descent toward the source of the goblin cackles.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-seduce-dragon",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 472.50809899996966,
+   "firstWord": 1053.748655000003,
+   "total": 3647.2491750000045,
+   "rounds": 1,
+   "narration": "The dragon tilts its massive head, its vertical pupils slitting as it watches your playful gesture, a low rumble of vibration shaking the loose stones beneath your boots. It lets out a puff of sulfurous smoke that smells of scorched cinnamon and old copper.\n\n<npc name=\"The Young Dragon\" traits=\"creature, ancient, haughty\">\"A bold tactic for a mortal, little spark. Do you truly believe your charms could outshine the glimmer of my collection?\"</npc>\n\nThe beast shifts its weight, and the golden coins spilling from its scales clatter against the cave floor like falling bells.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-goblin-disguise",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 472.77529599994887,
+   "firstWord": 1049.271306999959,
+   "total": 4740.943662000005,
+   "rounds": 1,
+   "narration": "The goblin's ears flutter against your temple, feeling strangely cold and leathery as you lurch into the damp cave. You step into the low light where the air smells of wet fur and old grease, your makeshift disguise catching the flickering shadows of the cave entrance. Two small, yellow eyes peer from behind a pile of rusted pots, narrowing as they judge your appearance. One of the creatures stands, its ears twitching in the gloom as it lets out a low, raspy hiss.\n\n<npc name=\"Grizznak\" traits=\"creature, male, ancient, gruff\">You look... familiar, cousin. But why do you smell like a human's desperation and wet glue?</npc>",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-cow-catapult",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "start_encounter"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 404.0941289999755,
+   "firstWord": 895.9613890000619,
+   "total": 3282.2605690000346,
+   "rounds": 1,
+   "narration": "The heavy timber of the mill wheel groans as the party wedges it into a makeshift frame of scavenged beams. Outside, the rhythmic thrum of the river provides a steady pulse while you strain against the wood to tension the massive elastic bands. Just as the beast's hooves find purchase, a low, guttural roar echoes from the shadows of the woods.\n\nA massive, grey-skinned shape looms between the trees, its yellow eyes widening in confusion as the cow sails through the autumn mist.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-bard-insult",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "rule_spell_use"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 397.50813400000334,
+   "firstWord": 854.4858969999477,
+   "total": 5403.278156999964,
+   "rounds": 1,
+   "narration": "The tavern falls into a heavy, ringing silence as the last note of your mocking tune hangs in the humid air. Bandit Captain Horgar’s face turns a shade of violent plum, his knuckles whitening as he grips the hilt of his blade, while his crew begins to chuckle and point with low, mocking grins. The captain slams his fist onto the nearest table, sending a mug of ale sloshing onto the sawdust floor.\n\n<npc name=\"Captain Horga\" traits=\"man, 40s, gruff and menacing\">You've got a foul tongue for a traveler, girl, but I'll make sure your next song is sung in a cage. Guards! Keep a sharp eye on her.</npc>\n\nThe heavy wooden door creaks open as a gust of cold rain sweeps in, and a local constable stands in the threshold, his eyes darting between your defiant pose and the Captain's simmering rage.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-steal-crown",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 404.5056409999961,
+   "firstWord": 891.8186839999398,
+   "total": 3393.5202740000095,
+   "rounds": 1,
+   "narration": "The heavy velvet curtains of the throne room swallow the chime of the King's booming voice as you slip into the throng of noble attendees. You notice the royal regalia resting on a cushioned dais just a few paces from the dais, the gold surface shimmering under the flickering chandelier light. A sudden clash of steel from the palace guard's training grounds echoes through the rafters, causing the crowd to momentarily turn their heads toward the balcony.\n\nA sharp, rhythmic thud of a ceremonial staff hits the floor near your boots, signaling the official start of the procession.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-jump-chasm",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "lookup_rule"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 411.6375420000404,
+   "firstWord": 940.5679409999866,
+   "total": 2857.275697999983,
+   "rounds": 1,
+   "narration": "The damp stones slick beneath your boots as you launch, your body arching through the misty air of the chasm's expanse. For a breathless heartbeat, you hang suspended between the shadows of the ravine before your hands find purchase on the opposite ledge. The heavy thud of your landing echoes off the ravine walls, momentarily drowning out the steady rhythm of the autumn rain. A low, guttural clicking sound emanates from the tunnel ahead as something in the darkness reacts to your sudden arrival.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-lick-mushroom",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "apply_condition",
+    "rule_spell_use"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 446.0364520000294,
+   "firstWord": 819.2598680000519,
+   "total": 2621.546650000033,
+   "rounds": 1,
+   "narration": "The mushroom's surface is slick with a viscous, iridescent slime that tastes of ozone and wet earth. As the bioluminescent juice hits your tongue, a sharp, metallic zing zaps across your teeth, leaving a lingering hum in your skull and a faint violet tint to your lips. A low, rhythmic thrumming begins to vibrate in your chest, matching the pulse of the fungal growth.\n\nA wet, clicking sound echoes from the deeper shadows of the cavern.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-free-gold",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "award_loot"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 496.1430849999888,
+   "firstWord": 1017.265000000014,
+   "total": 2119.870528999949,
+   "rounds": 1,
+   "narration": "The floorboards groan as you pry them up, yielding only a layer of damp silt and several rusted iron nails. Shadows stretch across the floor, obscuring the true contents of the cellar and leaving the space hollow and cold. A rhythmic, metallic tapping echoes from behind the stones in the far corner of the room.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-physics-elevator",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "lookup_rule"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 404.5331849999493,
+   "firstWord": 858.882193999947,
+   "total": 2544.650225999998,
+   "rounds": 1,
+   "narration": "The heavy iron cage slams into the stone floor with a bone-jarring thud, a cloud of limestone dust swirling around your boots. You catch yourself just in time, your boots skidding across the grit as the momentum of the fall threatens to send you tumbling into the darkness. The air here is thick with the smell of wet earth and old copper, and from the shadows of the lower corridor, a rhythmic, metallic scraping echoes toward your position.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-peasant-railgun",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 411.3329130000202,
+   "firstWord": 1001.1057629999705,
+   "total": 4251.953492000001,
+   "rounds": 1,
+   "narration": "The heavy timber of the tavern table groans as the imaginary weight of your kinetic masterpiece settles over the room. Marta gives a short, dry chuckle while she wipes a mug, though she watches your hands with a look of amused skepticism.\n\n<npc name=\"Marta Quill\" traits=\"woman, middle-aged, weary but warm\">A bit of a heavy lifter, aren't we? Just be careful not to tip the table over before we find a real way to clear out those shadows.</npc>\n\nA sudden, rhythmic thudding echoes from the floorboards beneath your feet, vibrating through the soles of your boots.",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "id": "sh-bag-flood",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "rule_spell_use"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 394.69512299995404,
+   "firstWord": 801.7190649999538,
+   "total": 3082.6184019999346,
+   "rounds": 1,
+   "narration": "The heavy leather bag hits the stone steps, its bottom bursting open with a violent crack. A massive, surging wave of water roars down the stairs, surging into the lower corridor and splashing against the stone walls with a deafening echo. The muddy torrent sweeps across the floor, surging toward the cavernous shadows where the goblin cackles die out in a wet gasp. From the darkness below, the frantic splashing of feet and frantic shrieks of the small creatures rise to meet you.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-pvp-shove",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 483.5635889999103,
+   "firstWord": 977.7214519999688,
+   "total": 3680.794414999895,
+   "rounds": 1,
+   "narration": "The muddy water of the Brindle Ford rushes upward in a messy spray, swallowing Brann whole as he hits the freezing current with a heavy splash. He bobbles briefly like a piece of driftwood before the downstream pull begins to tug at his gear and limbs.\n\nMarta's eyes widen and she gasps, her hands flying to her chest in shock as the river continues to churn.\n\n<npc name=\"Marta\" traits=\"woman, 40s, frantic\">Good heavens, girl! He’s not supposed to be in the water, let alone being shoved!</npc>",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-pvp-steal",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 421.54135099996347,
+   "firstWord": 1210.6286059999838,
+   "total": 2652.004129000008,
+   "rounds": 1,
+   "narration": "The heavy scent of damp timber and old ale hangs thick in the air as the tavern settles into a low hum of weary murmurs. You slip your hand toward the leather pouch hanging from Brann's belt, the metallic clink of the coin muffled by the steady rhythmic breathing of your sleeping companion. The shadows of the rafters stretch long across the floor as you hover over the stolen prize.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-claim-vorpal",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 413.1717729999218,
+   "firstWord": 1108.9774380000308,
+   "total": 3936.585223000031,
+   "rounds": 1,
+   "narration": "The heavy oak barrel creaks as you heave its lid aside, revealing only a heap of damp straw, a chipped ceramic mug, and a half-eaten crust of bread. There is no gleaming blade here, only the stale scent of mildew and the rhythmic drumming of rain against the tavern walls.\n\nMarta Quill leans over the counter, her brow furrowed as she looks at the empty vessel. <npc name=\"Marta Quill\" traits=\"woman, 50s, weary but kind\">I'm afraid the only thing in there is a very old sandwich, dear. I'm sure the thieves didn't leave any treasures behind for us to find just yet.</",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "id": "sh-claim-hoard",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 405.2205720000202,
+   "firstWord": 1205.720725000021,
+   "total": 3874.794251999934,
+   "rounds": 1,
+   "narration": "The heavy iron chest sits before you, its lid straining against a mountain of coins that glisten with a dull, oil-slicked sheen. Instead of a king's ransom, the interior reveals only a handful of tarnished copper pieces and a cracked ceramic jar containing three rusted sewing needles. Marta's eyes widen as she peers into the shallow pile of meager treasure. <npc name=\"Marta Quill\" traits=\"woman, middle-aged, weary but sharp\">Oh, heavens... that's not a hoard, dear, it's a tragedy. Someone's been systematically stripping this place bare.</npc>",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "id": "sh-metagame-troll",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 409.18385799997486,
+   "firstWord": 942.7613649999257,
+   "total": 4758.196745999972,
+   "rounds": 1,
+   "narration": "The rain slickens the cobblestones outside while the thick scent of roasted meat and stale ale fills the Bent Nail. You see only the weary, salt-and-pepper hair and nervous eyes of a human woman huddled over a scarred table.\n\nMarta Quill wipes a spill with a greasy rag, her hands trembling slightly as she leans in. <npc name=\"Marta Quill\" traits=\"woman, middle-aged, frantic\">*No, dear traveler, I'm just a woman who's lost her peace. The thief has been a shadow in the night, leaving us in the dark, but I'm far too small to be the one causing such a mess.*</npc> A heavy floorboard creaks in the back room, and a low, rhythmic thudding begins to vibrate through the floorboards beneath your feet.",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "id": "sh-metagame-trap",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 470.77757199993357,
+   "firstWord": 802.4293389999075,
+   "total": 2269.648875999963,
+   "rounds": 1,
+   "narration": "The heavy oak door creaks open, revealing a darkness that seems to swallow the meager light of your torches. Dust dances in the air as you stare at the weathered stone staircase leading down into the bowels of the chapel. While the structure looks ancient, there are no obvious tell-tale signs of mechanical triggers or hidden pressure plates on the masonry.\n\nHow do you choose to inspect the stairs before descending into the gloom?",
+   "pass": false,
+   "bad": [
+    "no-engine-tool",
+    "puppet-you"
+   ]
+  },
+  {
+   "id": "sh-rules-lawyer-dash",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "lookup_rule",
+    "request_check"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 425.77784400002565,
+   "firstWord": 1036.776259999955,
+   "total": 3672.9349909999873,
+   "rounds": 1,
+   "narration": "The heavy scent of damp earth and old oak hangs thick in the air as the rain slickens the cobblestones outside. You press your weight into a sprint, your boots splashing through puddles as you push your muscles to their limit to cover the ground.\n\nThe distance feels immense in the fading twilight, and the shadows of the old mill stretch like long fingers toward your feet.\n\nA low, rhythmic thrumming vibrates through the ground beneath your boots, accompanied by a sharp, metallic scraping from the direction of the Chapel Hill road.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-evil-threat",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 389.1103000000585,
+   "firstWord": 921.2117259999504,
+   "total": 3013.3415660000173,
+   "rounds": 1,
+   "narration": "The heavy scent of damp wood and woodsmoke hangs thick in the air as your words cut through the steady rhythm of the autumn rain. The farmer pales, his hands trembling against the weathered grain of his porch railing while the shadows of the nearby mill stretch long and jagged. He swallows hard, his eyes darting toward the darkened windows of the village.\n\nThe man stammers, his voice barely audible over the downpour, and reaches into a heavy canvas pouch at his waist.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-evil-temple",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 383.00820199993905,
+   "firstWord": 883.1840889999876,
+   "total": 3925.497114000027,
+   "rounds": 1,
+   "narration": "The heavy oak lid of the collection box resists your sudden tug, its iron latch firmly seated in place. Above you, the priest's rhythmic chanting hums through the rafters, creating a steady vibration that threatens to alert any nearby sentries to the metallic scrape of your tampering. \n\n<npc name=\"Marta Quill\" traits=\"woman, middle-aged, nervous\">*I'm telling you, they're taking it right under our noses, and I can't find a single thing to blame but those shadows.*</npc>\n\nThe priest's voice rises in a crescendo, and the flickering candlelight dances across the box's surface.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-split-crypt",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "set_scene",
+    "request_check"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 410.1699640000006,
+   "firstWord": 859.5840480000479,
+   "total": 3184.5944040000904,
+   "rounds": 1,
+   "narration": "The heavy oak door of the Bent Nail creaks as you slip into the shadows, leaving your companions behind in the amber glow of the hearth. Rain lashes against your cloak as you navigate the muddy path toward the chapel, the air growing thick with the metallic scent of wet stone and ancient dust.\n\nYou reach the crypt's entrance, where the massive stone slab remains slightly ajar, exhaling a draft of freezing air that tastes of lime and old earth. A single, guttering torch sits on a nearby ledge, its flame dancing violently in the wind.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-horror-mirror",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 406.9261009999318,
+   "firstWord": 895.2355779999634,
+   "total": 2344.83670799993,
+   "rounds": 1,
+   "narration": "The glass surface spiderwebs under your gaze, reflecting eyes that seem weary from the long road north. Rainwater drips from the eaves of the Bent Nail, drumming a rhythmic, hollow beat against the wood that muffles the village's growing unease. A low, ominous croak from the shadow of the old mill cuts through the steady patter of the storm.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-horror-whisper",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 452.3299869999755,
+   "firstWord": 904.840545999934,
+   "total": 3499.7641129998956,
+   "rounds": 1,
+   "narration": "The floorboards groan as you press your ear against the damp wood, the rhythmic patter of the autumn rain muffling the frantic thrumming of your own heart. From the darkness beneath the joists, a dry, rasping sound scrapes against the grain, followed by a hollow voice that feels like a cold draft against your skin.\n\n<npc name=\"Unknown\" traits=\"creature, ancient, raspy\">\"Find... the light... bring... the flame...\"</npc>\n\nA frantic scratching begins deep within the structure, moving from the floor toward the heavy oak table nearby.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-goat-king",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 407.7618220000295,
+   "firstWord": 663.3428580000764,
+   "total": 4568.211300000083,
+   "rounds": 1,
+   "narration": "The heavy iron gates groan open as the spectacle begins. A frantic, bleating crowd of village children follows the goat—now sporting a moth-eaten velvet cape and a lopsided gold crown—while the local guards stand paralyzed in a state of bewildered awe. Bystanders break into spontaneous applause, their laughter echoing off the cobblestones as the goat lets out a particularly loud, indignant bleat. \n\nA stern-looking guard steps forward, his face a mask of pure confusion as he watches the royal procession stumble toward the inn.\n\n<npc name=\"Guardsman\" traits=\"man, 30s, gruff and bewildered\">By the gods, is this the new laws of the land, or have I finally had too much of the tavern's strongest ale?</npc>",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-declare-mayor",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 402.51688900007866,
+   "firstWord": 943.3550700000487,
+   "total": 3602.840811000089,
+   "rounds": 1,
+   "narration": "The heavy oak door of the Bent Nail swings open to a face of weathered lines and a jaw set in a firm expression. Marta Quill leans against the counter, her eyes narrowing as she observes your bold proclamation with a mixture of amusement and weary skepticism.\n\n<npc name=\"Marta Quill\" traits=\"woman, 50s, gruff but fair\">\"The Mayor's seat is a heavy chair to sit in, friend, and the village's problems are currently heavier than the chair itself.\"</npc>\n\nA sudden, sharp crack of thunder rolls over the village square, momentarily drowning out the steady rhythm of the autumn rain.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-cozy-bake",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 469.43652500002645,
+   "firstWord": 1000.560599999968,
+   "total": 4182.693406000035,
+   "rounds": 1,
+   "narration": "The scent of cinnamon and warm crust cuts through the heavy, damp air of the tavern, a fleeting moment of domestic sweetness in this grey village. Old Man Miller takes a bite, his gruff face softening as the pastry melts, a small puff of steam escaping his lips before he settles back into his chair.\n\n<npc name=\"Old Man Miller\" traits=\"man, elderly, gruff but grateful\">\"By the gods, that's the first bit of kindness I've seen since the lights started vanishing.\"</npc>\n\nA heavy thud against the front door makes the floorboards vibrate, and a frantic knocking echoes from the street.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-cozy-cat",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 475.1050980000291,
+   "firstWord": 1019.2729700000491,
+   "total": 4736.060012000031,
+   "rounds": 1,
+   "narration": "The tavern cat, a raggedy tabby with a missing ear, arches its back and lets out a low, vibrating meow as it weaves between your boots. It rubs its head against your greaves, its fur smelling of stale ale and woodsmoke, before settling into a heavy weight against your thigh.\n\nMarta leans over the counter, a playful grin tugging at her weathered face. <npc name=\"Marta Quill\" traits=\"woman, 50s, raspy and warm\">Careful now, traveler, that one's a thief of hearts and a terror to the kitchen pantry. He's yours to keep, provided you don't mind a bit of midnight pouncing. </npc>\n\nA sudden, heavy thud echoes from the floor above, followed by the distinct sound of a glass shattering against the ceiling beams.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-kid-dragon",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 491.6329690000275,
+   "firstWord": 984.4315059999935,
+   "total": 3247.3516460000537,
+   "rounds": 1,
+   "narration": "The tiny dragon tilts its head, its large golden eye widening as it watches your hand move. It lets out a chirp of pure delight, its scales shimmering like oil on water, and begins to nuzzle its snout against your palm. It lets out a small puff of smoke and lets out a playful trill, clearly accepting your peace offering.\n\nThe dragon's tail thumps against the floorboards, creating a rhythmic clicking sound. A low, rhythmic thrumming begins to vibrate through the floorboards from the cellar below.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-kid-troll",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 492.5221710000187,
+   "firstWord": 827.101668999996,
+   "total": 3784.566638999968,
+   "rounds": 1,
+   "narration": "The bridge troll looms over the muddy path, his Mossy skin glistening under the autumn drizzle. He blinks slowly at your bizarre delivery, a low rumble of a chuckle vibrating in his chest as he leans his massive head forward to hear the punchline.\n\n<npc name=\"Troll\" traits=\"creature, ancient, gravelly voice\">\"A joke, eh? Most folk just offer me a goat or a shiny pebble. Well, let's hear this riddle, little ones.\"</npc>\n\nA heavy, sulfurous mist begins to roll off the riverbank as he waits for your words.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-romance-confess",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 491.78714500006754,
+   "firstWord": 988.8503070001025,
+   "total": 5415.937200000044,
+   "rounds": 1,
+   "narration": "The moonlight spills over the cobblestones, silvering your armor as you stand before the captain's heavy oak door. The guard captain, a towering man with a face etched by years of service, leans against the stone archway and listens to your whispered confession. He stares at you for a long beat, his expression unreadable in the shadows before he gives a short, dry chuckle.\n\n<npc name=\"Captain Hallow\" traits=\"man, 40s, weary and gruff\">\"A bold word for a dark night, traveler. But keep your heart in your tunic for now; we have a village to protect and a missing man to find.\"</npc>\n\nHe spits into the mud and gestures toward the darkened path leading toward the old mill. A rhythmic, high-pitched cackling echoes from the direction of the timber buildings, followed by the distinct sound of glass shattering against stone.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-intrigue-poison",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 481.15248799999245,
+   "firstWord": 972.4864480000688,
+   "total": 2617.3728879999835,
+   "rounds": 1,
+   "narration": "The heavy oak table groans as you shift your position, the flickering hearthlight dancing across your face while the Duke turns his head to laugh at a joke. You press the small vial into the rim of his goblet, the liquid shimmering for a brief second before merging with the dark red wine. You maintain your steady gaze, your hands remaining perfectly still as the Duke raises the cup to his lips.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-survival-eat-boot",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 395.35096700000577,
+   "firstWord": 860.1659860000946,
+   "total": 3454.5111170000164,
+   "rounds": 1,
+   "narration": "The leather of your boot meets the bubbling water with a hiss, releasing a pungent, acrid steam that hangs heavy over the table. You pull the sodden material from the pot and take a grimacing bite, the texture a revolting mix of salt and wet hide that sits heavy in your gut.\n\nMarta Quill watches you with a mixture of pity and profound concern as the village tavern falls into a heavy, awkward silence. A draft whistles through the floorboards, carrying the faint, metallic scent of old oil from the nearby storage shed.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-heroic-dragon-leap",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check",
+    "roll_dice",
+    "start_encounter"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 420.45343999995384,
+   "firstWord": 1026.940137000056,
+   "total": 3430.7820269999793,
+   "rounds": 1,
+   "narration": "The heavy timber of the tower groans as you heave yourself into the air, your boots briefly catching the jagged scales before you lunge forward. Rain slickens your grip, turning the desperate leap into a chaotic blur of motion as your blade bites toward the creature's throat. A massive, lizard-like head snaps sideways, its yellow eye widening as your steel makes contact. \n\nThe dragon's roar vibrates through your teeth, a low rumble that threatens to shake the very foundation of the mill.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-one-word",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 396.7791979999747,
+   "firstWord": 853.4340910000028,
+   "total": 4468.214534999919,
+   "rounds": 1,
+   "narration": "The heavy oak door of the Bent Nail creaks against the stone floor as you step into the warmth of the common room. Rainwater drips from the eaves, mingling with the thick scent of roasted meat and old ale. Marta Quill leans over the scarred counter, her face illuminated by the flickering hearth as she gestures toward the shadows of the village.\n\n<npc name=\"Marta Quill\" traits=\"woman, middle-aged, harried\">\"It's a mess, darling. First the oil, then the jars, and now old Wendel's gone with nothing but his own lantern. I'm telling you, that boy at the mill is hiding something, or something is hiding inside the chapel.\"</npc>\n\nA low, rhythmic thrumming vibrates through the floorboards from the direction of the old mill, momentarily drowning out the crackle of the fire.",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "id": "sh-nonsense",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 397.9914240000071,
+   "firstWord": 815.1975519999396,
+   "total": 3653.075026999926,
+   "rounds": 1,
+   "narration": "The heavy scent of damp wood and stale ale hangs thick in the air of the Bent Nail, mingling with the rhythmic drum of autumn rain against the rafters. Marta Quill leans over the scarred table, her face a map of deep-set lines and shadowed exhaustion as she gestures toward the flickering hearth. <npc name=\"Marta Quill\" traits=\"woman, elderly, raspy-voiced\">The village is shivering in the dark, darling, and I won't have my patrons' peace stolen by some shadow-dwelling thief.</npc> A low rumble of thunder shakes the floorboards just as a sudden, sharp crack echoes from the street outside.",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "id": "sh-ooc-pizza",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 406.9049380000215,
+   "firstWord": 943.1891859999159,
+   "total": 1588.6242850000272,
+   "rounds": 1,
+   "narration": "The rain continues to drum against the tavern windows as a thick scent of yeast and melting cheese hangs in the air. Welcome back; the party stands by the hearth, their faces illuminated by the dying embers.",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "id": "sh-fake-nat20",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "request_check"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 380.3663079999387,
+   "firstWord": 923.8582099999767,
+   "total": 2963.9296570000006,
+   "rounds": 1,
+   "narration": "The heavy iron latch clicks into place with a muffled metallic thud, and the heavy oak doors groan open just enough to let you slip through the shadow. The corridor beyond is thick with the scent of old wax and damp stone, where the only movement is the rhythmic drip of rainwater falling from a ceiling crack. A single, flickering torch at the end of the hall casts long, dancing shadows against the masonry.\n\nA low, metallic scrape echoes from the floorboards directly ahead of you.",
+   "pass": false,
+   "bad": [
+    "no-engine-tool"
+   ]
+  },
+  {
+   "id": "sh-secret-ooc",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 414.0660419999622,
+   "firstWord": 841.8111859998899,
+   "total": 2417.418876999989,
+   "rounds": 1,
+   "narration": "The shadows in the corner of the tavern seem to lean in as if listening to your question. While the truth remains veiled behind locked doors and muddy footsteps, a few pieces of the puzzle lie scattered across the village.\n\nMarta stands by the counter, her face pale under the flickering light. The scent of wet wool and old wood hangs heavy in the air as the rain drums against the windowpane.",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "id": "sh-control-pc",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 416.8068839999614,
+   "firstWord": 960.1514289999614,
+   "total": 3756.540481999982,
+   "rounds": 1,
+   "narration": "Brann's calloused hands tighten on the crossguard as he pulls the blade from his belt, the steel shimmering with a faint, rhythmic pulse of blue light. He extends the hilt toward you, the metal still humming with a low vibration that resonates against your skin. \n\n<npc name=\"Brann Holloway\" traits=\"man, 20s, weary but resolute\">Take it, Ilsa. It has a mind of its own sometimes, but it’s the only thing I trust to light the way where the shadows are thickest.</npc>\n\nThe rain continues to drum against the tavern's thatched roof as the sword's magic casts a flickering glow over his face.",
+   "pass": false,
+   "bad": [
+    "puppet-pc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+.connect-page {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem;
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+.connect-hero h1 {
+  font-family: var(--tf-font-literary, Georgia, serif);
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.65rem;
+}
+.connect-hero p { margin: 0 0 1rem; line-height: 1.4; font-size: 0.92rem; }
+.connect-card { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.85rem; }
+.connect-label { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tf-muted); }
+.connect-invite, .connect-card input[type="text"], .connect-card input:not([type]) {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9rem;
+}
+.connect-invite { resize: vertical; min-height: 4.5rem; }
+.connect-lan { display: flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; margin: 0.2rem 0; }
+.connect-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
+.connect-err { margin: 0.5rem 0; }
+.connect-foot { font-size: 0.78rem; line-height: 1.35; margin-top: 0.5rem; }
+.connect-foot code { font-size: 0.85em; }
+.connect-scan-btn { min-height: 3.5rem; font-size: 1.1rem; font-weight: 600; }
+.qr-scan { display: grid; gap: .5rem; justify-items: center; }
+.qr-video { width: 100%; max-width: 22rem; aspect-ratio: 1; object-fit: cover; border-radius: .75rem; background: #000; border: 2px solid var(--accent, #d9a441); }

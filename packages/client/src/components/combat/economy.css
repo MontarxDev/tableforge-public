@@ -1,0 +1,38 @@
+/* Action economy pips on the combat tracker */
+.eco-pips { display: inline-flex; align-items: center; gap: 3px; flex-wrap: nowrap; }
+.eco-pip {
+  display: inline-grid; place-items: center;
+  width: 1.35rem; height: 1.35rem; padding: 0 !important; min-width: 0 !important;
+  border-radius: 999px; font-size: 0.66rem; font-weight: 700; line-height: 1; letter-spacing: 0;
+  border: 1.5px solid var(--eco, var(--tf-accent)); color: var(--eco, var(--tf-accent)); background: transparent;
+  transition: background 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+.eco-pip.s-action { --eco: #d9a441; }
+.eco-pip.s-bonus { --eco: #5aa7d6; }
+.eco-pip.s-reaction { --eco: #b07ad9; }
+.eco-pip.on { background: var(--eco); color: #15110b; }
+.eco-pip.off { opacity: 0.45; text-decoration: line-through; }
+.eco-pip.idle { opacity: 0.35; background: transparent; color: var(--eco); text-decoration: none; }
+button.eco-pip { cursor: pointer; }
+button.eco-pip:hover:not(:disabled) { box-shadow: 0 0 0 2px color-mix(in srgb, var(--eco) 35%, transparent); }
+.eco-grant { padding: 0 0.35rem !important; min-width: 0 !important; height: 1.35rem; font-size: 0.8rem !important; line-height: 1; }
+.eco-move { font-size: 0.74rem; font-weight: 600; color: var(--tf-muted); margin-left: 4px; white-space: nowrap; }
+.eco-move.spent { color: #c8412f; }
+.eco-move-wrap { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; }
+.eco-move-wrap .eco-move { margin-left: 0; padding: 0 2px; }
+.eco-move-wrap.manual { border: 1px solid color-mix(in srgb, var(--tf-muted) 45%, transparent); border-radius: 999px; padding: 1px 3px 1px 7px; }
+.eco-move-label { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tf-muted); margin-right: 2px; }
+.eco-step { padding: 0 0.35rem !important; min-width: 0 !important; height: 1.35rem; font-size: 0.7rem !important; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.eco-dash { letter-spacing: 0.02em; }
+
+.sim-combat-panel { margin-top: 0.75rem; }
+.sim-combat-panel h3 { margin-top: 0; }
+.sim-timer { font-size: 1.1rem; margin: 0.4rem 0; }
+.sim-intent-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+.sim-intent-list li { margin: 0.35rem 0; }
+.sim-plan-form .tf-input, .sim-plan-form .tf-select { margin: 0.25rem 0; }
+.sim-beats { padding-left: 1.2rem; }
+.sim-beats li.on { color: #e8c87a; font-weight: 600; }
+.sim-combo { color: #7ec8ff; }
+.sim-mode-row .tf-btn.on { outline: 2px solid #e8c87a; }
+.sim-intent-overlay { z-index: 5; }

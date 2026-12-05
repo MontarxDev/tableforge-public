@@ -1,0 +1,178 @@
+/* Economy: purse, item cards, shops, treasure. Parchment-premium: gilt rules, painted art, quiet ink. */
+:root { --eco-gilt: #b8862f; --eco-gilt-hi: #f1d38b; --eco-ink: #2a1a0c; }
+
+/* Purse */
+.eco-purse { display: flex; flex-direction: column; gap: 0.35rem; }
+.eco-coins { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.eco-coin {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.55rem 0.2rem 0.2rem; border-radius: 999px;
+  border: 1px solid var(--tf-panel-border); background: color-mix(in srgb, var(--tf-panel) 85%, #fff4dc);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.eco-coin img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.eco-coin b { font-family: var(--tf-font-literary); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.eco-coin small { color: var(--tf-ink); text-transform: uppercase; font-size: 0.66rem; letter-spacing: 0.08em; }
+.eco-purse.compact .eco-coin { padding: 0.1rem 0.45rem 0.1rem 0.12rem; }
+.eco-purse.compact .eco-coin img { width: 22px; height: 22px; }
+.eco-purse-total { display: flex; align-items: baseline; gap: 0.4rem; font-size: 0.9rem; }
+.eco-purse-total strong { font-family: var(--tf-font-literary); font-size: 1.1rem; }
+.eco-tidy { margin-left: auto; padding: 0.15rem 0.6rem; font-size: 0.8rem; min-height: 30px; }
+.eco-adjust { margin: 0.25rem 0 0.4rem; }
+.eco-adjust-toggle { padding: 0.15rem 0.6rem; font-size: 0.8rem; min-height: 30px; }
+.eco-adjust-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; align-items: center; }
+.eco-adjust-row input { width: 5.5rem; }
+.eco-adjust-row .tf-select { width: auto; }
+
+/* Pack */
+.eco-bag-h { margin: 0.9rem 0 0.4rem; font-family: var(--tf-font-literary); font-size: 1.15rem; font-weight: 600; display: flex; gap: 0.5rem; align-items: baseline; }
+.eco-bag-h .muted { font-size: 0.8rem; font-family: inherit; font-weight: 400; }
+.eco-items { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 0.4rem; }
+@media (min-width: 1100px) {
+  .eco-items, .oc-sheet.oc-gilded .oc-inv { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .eco-item { min-height: 64px; }
+}
+.eco-item { border: 1px solid var(--tf-panel-border); border-radius: 2px; background: color-mix(in srgb, var(--tf-c-abyss, #07070c) 88%, #1a140c); overflow: hidden; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.eco-item.open { grid-column: span 2; box-shadow: 0 6px 18px rgba(60, 35, 10, 0.25); }
+.eco-item-face { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; width: 100%; padding: 0.4rem 0.35rem 0.45rem; text-align: center; }
+.eco-item-face:focus-visible { outline: 2px solid var(--tf-accent); outline-offset: -2px; }
+.eco-item-art { position: relative; width: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(120, 85, 40, 0.25); }
+.eco-item-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.eco-qty { position: absolute; right: 4px; bottom: 4px; padding: 0 0.35rem; border-radius: 999px; background: rgba(30, 18, 6, 0.82); color: #f8e6c2; font-size: 0.78rem; }
+.eco-item-name { font-weight: 600; font-size: 0.82rem; line-height: 1.15; }
+.eco-item small { font-size: 0.68rem; text-transform: capitalize; }
+.eco-item-more { display: flex; flex-direction: column; gap: 0.3rem; padding: 0 0.5rem 0.5rem; align-items: flex-start; }
+.eco-item-more button { padding: 0.2rem 0.6rem; font-size: 0.8rem; min-height: 32px; }
+.r-uncommon { --eco-r: #3f9d4c; }
+.r-rare { --eco-r: #2f6fc8; }
+.r-very-rare { --eco-r: #8a43c9; }
+.r-legendary { --eco-r: #d0802a; }
+.eco-item[class*=" r-"], .eco-card[class*=" r-"] {
+  border-color: var(--eco-r);
+  box-shadow: inset 0 0 0 2px var(--eco-r), 0 0 0 1px #000;
+}
+.r-uncommon { --eco-r: #3f9d4c; }
+.r-rare { --eco-r: #3b82c8; }
+.r-very-rare { --eco-r: #8a43c9; }
+.r-legendary { --eco-r: #d4af5a; }
+.eco-item[class*=" r-"] small, .eco-rarity { color: var(--eco-r, var(--tf-muted)); font-weight: 600; }
+
+/* Banners (every tab) */
+.eco-banners { display: flex; flex-direction: column; gap: 0.4rem; }
+.eco-banner {
+  display: flex; align-items: center; gap: 0.65rem; width: 100%; padding: 0.45rem 0.8rem 0.45rem 0.45rem; text-align: left; border-radius: var(--tf-radius);
+  color: var(--eco-ink); border: 1px solid #e3c27c; background: linear-gradient(110deg, #f4e2b4, #e9c983 60%, #f6e6bd); box-shadow: 0 6px 20px rgba(150, 100, 30, 0.25);
+}
+.eco-banner img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+.eco-banner span:nth-child(2) { flex: 1; min-width: 0; }
+.eco-banner strong { display: block; font-family: var(--tf-font-literary); font-size: 1.08rem; }
+.eco-banner small { color: #5c3d16; }
+.eco-banner > span:last-child { font-size: 1.5rem; color: #7a5420; }
+.eco-banner.loot { background: linear-gradient(110deg, #f3d48d, #e2a94b 45%, #f6dc9c 70%, #d99a3c); background-size: 220% 100%; animation: lu-shimmer 3.4s ease-in-out infinite; }
+.eco-banner.shop { background: linear-gradient(110deg, #efe2c4, #e2cfa2); border-color: #cfb07a; box-shadow: 0 4px 14px rgba(110, 80, 30, 0.18); }
+@media (prefers-reduced-motion: reduce) { .eco-banner.loot { animation: none; } }
+
+/* Shop sheet */
+.eco-shop-head { display: flex; gap: 0.85rem; align-items: center; padding-right: 2.6rem; }
+.eco-shop-art { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--eco-gilt); }
+.eco-shop-head h3, .eco-h3 { margin: 0.1rem 0 0; font-family: var(--tf-font-literary); font-weight: 600; font-size: 1.65rem; line-height: 1.05; }
+.eco-keeper { margin: 0.15rem 0 0; font-style: italic; font-size: 0.88rem; }
+.eco-desc { margin: 0.5rem 0; font-size: 0.9rem; }
+.eco-shop-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; padding: 0.45rem 0; border-top: 1px solid var(--tf-panel-border); border-bottom: 1px solid var(--tf-panel-border); }
+.eco-haggle { min-height: 36px; padding: 0.3rem 0.8rem; }
+.eco-haggle-chip { font-size: 0.82rem; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--tf-panel-border); }
+.eco-haggle-chip.ok { color: #2f6b2a; border-color: #8cc07f; background: #eef8e8; }
+.eco-haggle-chip.no { color: var(--tf-muted); }
+.eco-tabs { display: flex; gap: 0.35rem; align-items: center; margin-bottom: 0.45rem; }
+.eco-tabs button { background: transparent; color: var(--tf-muted); box-shadow: none; border: 1px solid var(--tf-panel-border); border-radius: 999px; padding: 0.3rem 0.9rem; min-height: 36px; }
+.eco-tabs button[aria-selected="true"] { background: var(--tf-accent); color: var(--tf-on-accent, #fff8f0); border-color: var(--tf-accent); }
+.eco-tablist { display: flex; gap: 0.35rem; align-items: center; }
+/* Counts stay full-strength: at 75% opacity they fell below 4.5:1 on the accent pill (axe, 2026-11-14). */
+.eco-tabs small { margin-left: 0.2rem; font-weight: 400; }
+.eco-search { flex: 1; min-width: 6rem; min-height: 36px; }
+.eco-cats { display: flex; gap: 0.3rem; overflow-x: auto; padding-bottom: 0.35rem; margin-bottom: 0.3rem; scrollbar-width: none; }
+.eco-cats button { flex: none; background: transparent; color: var(--tf-text, inherit); box-shadow: none; border: 1px solid var(--tf-panel-border); border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.82rem; min-height: 32px; }
+.eco-cats button[aria-pressed="true"] { border-color: var(--eco-gilt); background: color-mix(in srgb, var(--eco-gilt-hi) 35%, transparent); }
+.eco-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.55rem; }
+.eco-card { display: flex; flex-direction: column; border: 1px solid var(--tf-panel-border); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--tf-panel) 90%, #fff); }
+.eco-card-face { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; padding: 0.4rem 0.45rem 0.3rem; }
+.eco-card-face img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(120, 85, 40, 0.25); }
+.eco-card-name { font-weight: 600; font-size: 0.88rem; line-height: 1.15; margin-top: 0.15rem; }
+.eco-rarity { font-size: 0.7rem; text-transform: capitalize; }
+.eco-note { margin: 0 0.5rem 0.3rem; font-size: 0.78rem; color: var(--tf-muted); }
+.eco-card-foot { margin-top: auto; display: flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.45rem 0.45rem; }
+.eco-price { font-family: var(--tf-font-literary); font-weight: 600; font-size: 1rem; white-space: nowrap; }
+.eco-price s { color: var(--tf-muted); font-size: 0.78rem; font-weight: 400; }
+.eco-stock { font-size: 0.7rem; }
+.eco-buy { margin-left: auto; min-height: 34px; padding: 0.2rem 0.75rem; }
+.eco-sell { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.eco-sell li { display: grid; grid-template-columns: 52px 1fr auto; gap: 0.6rem; align-items: center; padding: 0.35rem; border: 1px solid var(--tf-panel-border); border-radius: 10px; }
+.eco-sell img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
+.eco-sell small { display: block; font-size: 0.78rem; }
+.eco-empty { padding: 1rem; text-align: center; }
+.eco-toast { position: sticky; bottom: 0; margin: 0.6rem 0 0; padding: 0.55rem 0.8rem; border-radius: 10px; background: #2c1d0e; color: #f6e5c2; font-size: 0.88rem; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); animation: eco-rise 0.25s ease-out; }
+.eco-toast.err { background: #5a1712; }
+@keyframes eco-rise { from { transform: translateY(8px); opacity: 0; } }
+
+/* Shop buttons + loot card */
+.eco-hub { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.5rem 0; }
+.eco-shoplist { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.eco-shop-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.8rem 0.3rem 0.3rem; text-align: left; background: color-mix(in srgb, var(--tf-panel) 80%, #f3dfae); color: var(--eco-ink); border: 1px solid #cfb07a; }
+.eco-shop-btn img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+.eco-shop-btn small { display: block; font-size: 0.72rem; }
+.eco-loot {
+  position: relative; padding: 0.75rem; border-radius: 14px; border: 1px solid #d9b56a;
+  background: radial-gradient(ellipse 90% 60% at 20% 0%, rgba(255, 226, 150, 0.45), transparent 70%), color-mix(in srgb, var(--tf-panel) 92%, #fff3d6);
+  box-shadow: 0 10px 28px rgba(120, 80, 20, 0.22), inset 0 0 0 1px rgba(255, 240, 200, 0.6); animation: eco-reveal 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.eco-loot.done { opacity: 0.75; animation: none; }
+@keyframes eco-reveal { from { transform: scale(0.94) translateY(6px); opacity: 0; } }
+.eco-loot header { display: flex; gap: 0.65rem; align-items: center; }
+.eco-loot header img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+.eco-loot h4 { margin: 0.05rem 0; font-family: var(--tf-font-literary); font-size: 1.3rem; font-weight: 600; text-transform: capitalize; }
+.eco-loot header small { font-size: 0.74rem; }
+.eco-loot-coins { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }
+.eco-loot-items { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.eco-loot-items li { display: grid; grid-template-columns: 48px 1fr auto; gap: 0.55rem; align-items: center; padding: 0.3rem; border-radius: 10px; border: 1px solid var(--tf-panel-border); background: color-mix(in srgb, var(--tf-panel) 85%, #fff); }
+.eco-loot-items li[class*="r-"] { border-color: color-mix(in srgb, var(--eco-r) 50%, var(--tf-panel-border)); box-shadow: 0 0 14px color-mix(in srgb, var(--eco-r) 22%, transparent); }
+.eco-loot-items li.taken { opacity: 0.6; }
+.eco-loot-items img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+.eco-li-main strong { display: block; font-size: 0.9rem; line-height: 1.15; }
+.eco-li-main small { font-size: 0.74rem; text-transform: none; }
+.eco-loot-items button { min-height: 34px; padding: 0.2rem 0.7rem; }
+.eco-assign { width: auto; min-height: 34px; font-size: 0.8rem; grid-column: 3; }
+.eco-loot-items li:has(.eco-assign) button { grid-row: 1; }
+.eco-loot-actions { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+.eco-divide { flex: 1; min-height: 42px; font-family: var(--tf-font-literary); font-size: 1.05rem; background: linear-gradient(180deg, #c99a3e, #9a6c1f); color: #fff8e6; border-color: #8a5e18; }
+.eco-loot-done { margin: 0.5rem 0 0; font-size: 0.82rem; }
+.eco-loot-sheet .eco-loot { margin-top: 0.6rem; }
+
+/* DM economy panel */
+.dm-eco { display: flex; flex-direction: column; gap: 0.6rem; }
+.dm-eco-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.dm-eco-row > * { flex: 1 1 8rem; }
+.dm-eco-row button { flex: 0 0 auto; }
+.dm-eco-preview { border: 1px dashed var(--eco-gilt); border-radius: 12px; padding: 0.6rem; }
+.dm-eco-preview ul { list-style: none; padding: 0; margin: 0.4rem 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.dm-eco-preview li { display: grid; grid-template-columns: 36px 1fr auto; gap: 0.45rem; align-items: center; font-size: 0.86rem; }
+.dm-eco-preview li img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
+.dm-eco-shop { display: flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.4rem; border: 1px solid var(--tf-panel-border); border-radius: 10px; }
+.dm-eco-shop img { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; }
+.dm-eco-shop span { flex: 1; min-width: 0; }
+.dm-eco-shop small { display: block; font-size: 0.74rem; }
+.dm-eco-coins { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.dm-eco-coins label { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.78rem; }
+.dm-eco-coins input { width: 4.4rem; }
+.eco-banner.loot.calm { animation: none; background: linear-gradient(110deg, #efe2c4, #e6d2a0); }
+.dm-eco-row > * { min-width: 0; flex-basis: 7rem; }
+.dm-eco-shop { flex-wrap: wrap; }
+.dm-eco-shop span { flex: 1 1 60%; }
+.dm-eco-shop .tf-select { flex: 1 1 auto; }
+.dm-eco summary { cursor: pointer; margin-bottom: 0.35rem; }
+.dm-eco summary .muted { font-size: 0.75rem; }
+.eco-rep { margin: 0.2rem 0 0.5rem; font-size: 0.82rem; padding: 0.3rem 0.55rem; border-radius: 8px; background: color-mix(in srgb, var(--tf-accent) 12%, transparent); }
+.eco-rep.refuse { background: color-mix(in srgb, var(--tf-danger, #c0392b) 20%, transparent); font-weight: 600; }
+
+/* Phase 4: shop chips are dismissible (still listed in the Bag) */
+.eco-banner-wrap { position: relative; }
+.eco-banner-wrap .eco-banner { width: 100%; padding-right: 2.6rem; }
+.eco-dismiss { position: absolute; top: 50%; right: .35rem; transform: translateY(-50%); width: 2rem; height: 2rem; min-height: 0; padding: 0; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.15); color: var(--tf-ink); font-size: .85rem; }

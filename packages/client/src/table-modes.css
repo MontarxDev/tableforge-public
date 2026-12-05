@@ -1,0 +1,30 @@
+/* Table page additions: title row, chat tools, join page, and the phone dice-strip fix. */
+.table-title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.75rem 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.table-title-row h1 { margin-bottom: 0.15rem; }
+.chat-tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem; }
+.chat-tools .stuck { flex: 1; min-width: 220px; }
+
+/*
+ * Bug fix: on phones the sticky dice strip floated over the top of the chat log
+ * (and its wide result box overflowed the row). Keep it in normal flow on narrow screens.
+ */
+@media (max-width: 760px) {
+  .table-layout .dice-strip { position: static; top: auto; z-index: auto; gap: 0.4rem; }
+  .table-layout .dice-strip .dice-overlay { flex: 1 1 100%; min-width: 0; }
+  .table-title-row .view-switch { width: 100%; justify-content: stretch; }
+  .table-title-row .view-switch button { flex: 1; }
+}
+
+/* Join (QR landing) page */
+.join-page { max-width: 460px; margin: 0 auto; padding: calc(1.25rem + env(safe-area-inset-top)) 1rem 2rem; display: grid; gap: 1rem; }
+.join-hero { text-align: center; padding: 1.5rem 1rem 0.5rem; }
+.join-hero h1 { margin: 0.3rem 0 0.4rem; font: 600 2.3rem/1.05 var(--tf-font-literary); text-shadow: 0 2px 30px var(--tf-glow); }
+.join-code-sm { font-family: var(--tf-font-mono); font-size: 0.85rem; letter-spacing: 0.2em; color: var(--tf-muted); }
+.join-wait { text-align: center; font: italic 1.2rem var(--tf-font-literary); color: var(--tf-muted); }
+.auth-shell.compact { padding: 0; }
+.auth-shell.compact .auth-card { margin: 0; }
+
+/* Your tables list on the create page */
+.my-tables { display: grid; gap: 0.45rem; margin-bottom: 1rem; }
+.my-tables button { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+.my-tables small { color: var(--tf-muted); font-weight: 400; }

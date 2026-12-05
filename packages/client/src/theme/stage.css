@@ -1,0 +1,743 @@
+/* Gilded Tome stage layout: the map is the table. HUD sits on top.
+   Pane widths: 320 from 900, 380 from 1280, 420 from 1680, 640 from 2560.
+   --tf-dock-h is the action bar, kept below the map so it does not cover tokens. */
+:root {
+  --tf-text: 1;
+  --tf-log-w: 320px;
+  --tf-rail-w: 88px;
+  --tf-dock-h: 12.5rem;
+}
+@media (min-width: 1280px) {
+  :root { --tf-log-w: 380px; }
+}
+@media (min-width: 1680px) {
+  :root { --tf-log-w: 420px; --tf-rail-w: 96px; }
+}
+@media (min-width: 2560px) {
+  :root { --tf-log-w: 640px; --tf-rail-w: 168px; }
+}
+
+.layout.table-stage {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--tf-c-abyss, #07070c);
+}
+
+.tf-status-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--tf-danger, #c0392b) 55%, var(--tf-c-gold, #d4af5a));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tf-danger, #c0392b) 16%, var(--tf-c-abyss, #07070c));
+  color: var(--tf-c-bone, #efe6d2);
+  font-family: var(--tf-font-ui);
+  font-size: var(--tf-fs-xs, 0.75rem);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.tf-status-seal p { margin: 0; }
+.tf-status-seal button {
+  min-height: 28px;
+  padding: 0.1rem 0.55rem;
+  font-size: var(--tf-fs-xs, 0.75rem);
+}
+
+/* Player (phone) view: keep the same compact seal so it no longer covers the header. */
+.ps-error.tf-status-seal,
+.tf-status-seal.ps-error {
+  margin: 0.35rem 0.6rem 0;
+  max-width: calc(100% - 1.2rem);
+  white-space: normal;
+}
+
+html[data-layout="stage"] {
+  background: var(--tf-c-abyss, #07070c);
+}
+html[data-layout="stage"],
+html[data-layout="stage"] body {
+  height: 100dvh;
+  overflow: hidden;
+}
+html[data-layout="stage"] .app-header { display: none; }
+
+
+/* Desktop / tablet stage: map is full-bleed; HUD is overlaid. */
+@media (min-width: 900px) {
+  .layout.table-stage {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .table-stage .stage-top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.45rem 1rem 0.35rem calc(var(--tf-rail-w, 96px) + 0.6rem);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--tf-c-abyss, #07070c) 88%, transparent), transparent);
+    pointer-events: none;
+  }
+  .table-stage .stage-top > * { pointer-events: auto; }
+  .table-stage .table-title-row {
+    align-items: center;
+    margin: 0;
+    gap: 0.75rem;
+  }
+  .table-stage .table-title-row h1 {
+    margin: 0;
+    font-size: var(--tf-fs-xl, 1.35rem);
+  }
+  .table-stage .table-title-row p { margin: 0; }
+
+  .table-stage .stage-rail,
+  .ps-root.ps-stage .ps-stage-rail {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--tf-rail-w, 96px);
+    z-index: 3;
+    padding: 5.2rem 0.4rem 5.5rem;
+    pointer-events: none;
+    background: linear-gradient(to right, color-mix(in srgb, var(--tf-c-abyss, #07070c) 80%, transparent), transparent);
+  }
+  .table-stage .stage-rail > *,
+  .ps-root.ps-stage .ps-stage-rail > * { pointer-events: auto; }
+
+  .table-stage .stage-init,
+  .ps-root.ps-stage .ps-combat-hud.on-map {
+    position: fixed;
+    top: 0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    pointer-events: auto;
+    max-width: min(720px, calc(100vw - var(--tf-rail-w, 96px) - var(--tf-log-w, 360px) - 2rem));
+  }
+
+  .table-stage .stage-hotbar.dice-strip,
+  .table-stage .dice-strip.stage-hotbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    height: auto;
+    z-index: 4;
+    margin: 0;
+    padding: 0.45rem 1rem 0.7rem calc(var(--tf-rail-w, 96px) + 0.6rem);
+    background: linear-gradient(to top, color-mix(in srgb, var(--tf-c-abyss, #07070c) 92%, transparent) 70%, transparent);
+  }
+
+  /*
+   * The stage map must be a direct child of the table shell. Do not nest it inside
+   * .table-main / .table-chat-col: backdrop-filter (and transform/filter) on those
+   * columns creates a containing block, so position:fixed would size to the 360px
+   * drawer and leave the center of the viewport blank.
+   */
+  .table-stage .stage-map,
+  .table-stage .bm-panel-shell.stage-map,
+  .ps-root.ps-stage .ps-map {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: var(--tf-c-abyss, #07070c);
+  }
+  .table-stage .stage-map .bm-collapse-row { display: none; }
+  .table-stage .stage-map .bm-panel,
+  .table-stage .stage-map .bm,
+  .table-stage .stage-map .bm-full,
+  .table-stage .stage-map .bm-stage,
+  .ps-root.ps-stage .ps-map .bm,
+  .ps-root.ps-stage .ps-map .bm-full,
+  .ps-root.ps-stage .ps-map .bm-stage {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .table-stage .stage-map .bm-panel {
+    display: block;
+    overflow: hidden;
+  }
+  .table-stage .stage-map .bm-panel-head,
+  .table-stage .stage-map .bm-tucked,
+  .table-stage .stage-map .bm-hint {
+    position: absolute;
+    top: 0.45rem;
+    right: calc(var(--tf-log-w, 360px) + 0.8rem);
+    z-index: 5;
+    margin: 0;
+    background: color-mix(in srgb, var(--tf-c-abyss, #07070c) 78%, transparent);
+  }
+  .table-stage .stage-map .bm-tucked,
+  .table-stage .stage-map .bm-hint { display: none; }
+  .table-stage .stage-map .bm-toolbar,
+  .ps-root.ps-stage .bm-toolbar {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.5rem;
+    z-index: 5;
+    flex-wrap: wrap;
+    max-height: calc(100% - 0.8rem);
+    overflow: auto;
+  }
+  .table-stage .stage-map .bm,
+  .ps-root.ps-stage .ps-map .bm {
+    display: block;
+  }
+
+  .table-stage .table-main.fit .table-chat-col > .scene-backdrop.full,
+  .table-stage .table-chat-col .scene-backdrop.full {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    flex: none;
+  }
+
+  /* Right drawer: combat + tools. Collapsible; never a containing block for the map. */
+  .table-stage .row.table-main,
+  .table-stage .table-main,
+  .table-stage .stage-drawer,
+  .ps-root.ps-stage .ps-stage-log {
+    position: fixed;
+    top: 4.6rem;
+    right: 0.7rem;
+    bottom: var(--tf-dock-h, 12.5rem);
+    width: var(--tf-log-w, 360px);
+    max-width: calc(100vw - var(--tf-rail-w, 96px) - 1.2rem);
+    z-index: 3;
+    margin: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    height: auto !important;
+    max-height: none;
+    align-items: stretch;
+    padding: 0;
+  }
+  .table-stage .table-main.fit { height: auto !important; }
+  .table-stage .table-main.fit > .table-chat-col,
+  .table-stage .table-main.fit > .col.stack-gap {
+    overflow: visible;
+    min-height: 0;
+  }
+  .table-stage .table-chat-col,
+  .table-stage .table-main > .col {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 auto;
+    background: color-mix(in srgb, var(--tf-c-abyss, #07070c) 82%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 28%, transparent);
+    border-radius: var(--tf-r-3, 4px);
+    padding: 0.55rem 0.65rem;
+  }
+  /* Player log is a fixed-width drawer. Never use width: 100% here: that
+   * overrides the 360px rule and at 1920px covers the whole map. */
+  .ps-root.ps-stage .ps-stage-log {
+    display: flex;
+    flex-direction: column;
+    top: 0;
+    gap: 0.6rem;
+    background: color-mix(in srgb, var(--tf-c-abyss, #07070c) 82%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 28%, transparent);
+    border-radius: var(--tf-r-3, 4px);
+    padding: 0.55rem 0.65rem;
+  }
+  .table-stage .table-chat-col.has-map .chat-panel,
+  .table-stage .table-main.fit .table-chat-col > .chat-panel {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+
+  .table-stage .stage-drawer-toggle {
+    position: fixed;
+    top: 5.2rem;
+    right: 0.7rem;
+    z-index: 8;
+    min-height: 44px;
+    padding: 0.35rem 0.7rem;
+    font-family: var(--tf-font-display, Cinzel, serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--tf-c-gold, #d4af5a);
+    background: linear-gradient(180deg, #241B13, #120E0A);
+    border: 1px solid var(--tf-c-gilt-deep, #7A5A28);
+    border-radius: 2px;
+  }
+  .table-stage .stage-drawer.is-collapsed,
+  .table-stage .table-main.stage-drawer.is-collapsed {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    pointer-events: none;
+  }
+  .table-stage .stage-drawer.is-collapsed ~ .stage-drawer-toggle,
+  .table-stage:has(.stage-drawer.is-collapsed) .stage-drawer-toggle {
+    right: 0.7rem;
+  }
+  .table-stage:has(.stage-drawer:not(.is-collapsed)) .stage-drawer-toggle {
+    right: calc(var(--tf-log-w, 360px) + 1rem);
+  }
+
+  /* Player desktop battle: drop the phone column, hide the bottom nav (icons move to the top bar). */
+  .ps-root.ps-stage {
+    max-width: none;
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: var(--tf-c-abyss, #07070c);
+  }
+  .ps-root.ps-stage .ps-head {
+    position: fixed;
+    top: 0;
+    left: var(--tf-rail-w, 96px);
+    right: calc(var(--tf-log-w, 360px) + 0.7rem);
+    z-index: 8;
+    width: auto;
+    max-width: none;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 0.6rem;
+    overflow: visible;
+    background: #16110c;
+    border-bottom: 1px solid var(--tf-c-gilt-deep, #7A5A28);
+    grid-template-columns: unset;
+  }
+  .ps-root.ps-stage .ps-head .ps-who { min-width: 0; flex: 1 1 auto; }
+  .ps-root.ps-stage .ps-head .ps-portrait { width: 40px; height: 40px; }
+  .ps-root.ps-stage .ps-head .ps-name,
+  .ps-root.ps-stage .ps-head .ps-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-root.ps-stage .ps-head .ps-stats,
+  .ps-root.ps-stage .ps-head .ps-xcard,
+  .ps-root.ps-stage .ps-head .ps-menu-btn,
+  .ps-root.ps-stage .ps-head .ps-conds { position: relative; flex: none; align-self: center; }
+  .ps-root.ps-stage .ps-head .ps-hp-main { min-height: 0; min-width: 4.6rem; padding: 0.1rem 0.45rem; }
+  .ps-root.ps-stage .ps-head .ps-ac { width: 40px; padding: 0; }
+  .ps-root.ps-stage .ps-head .ps-ac b,
+  .ps-root.ps-stage .ps-head .ps-hp-num b { font-size: 1.05rem; }
+  .ps-root.ps-stage .ps-stage-log .ps-combat-hud {
+    position: static;
+    transform: none;
+    left: auto;
+    top: auto;
+    max-width: none;
+    max-height: 38%;
+    margin: 0 0 0.4rem;
+    overflow: auto;
+  }
+  .ps-root.ps-stage .ps-body {
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+  }
+  .ps-root.ps-stage .ps-body .lu-banner,
+  .ps-root.ps-stage .ps-body > .lu-banner {
+    position: fixed;
+    left: calc(var(--tf-rail-w, 96px) + 0.5rem);
+    top: 5.6rem;
+    z-index: 6;
+    width: min(22rem, 40vw);
+    max-width: 22rem;
+  }
+  .ps-root.ps-stage .ps-nav {
+    position: fixed;
+    top: 0.45rem;
+    right: calc(var(--tf-log-w, 360px) + 0.8rem);
+    left: auto;
+    bottom: auto;
+    z-index: 6;
+    width: auto;
+    height: auto;
+    padding: 0;
+    gap: 8px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .ps-root.ps-stage .ps-nav button {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    max-width: 48px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    color: var(--tf-c-gold, #d4af5a);
+    background: linear-gradient(180deg, #241B13, #120E0A);
+    border: 1px solid var(--tf-c-gilt-deep, #7A5A28);
+    border-radius: 2px;
+  }
+  .ps-root.ps-stage .ps-nav button span { display: none; }
+  .ps-root.ps-stage .ps-more-btn span { display: none; }
+
+  html[data-layout="stage"] {
+    --tf-seal-w: 0px;
+  }
+  .ps-root.ps-stage {
+    --tf-seal-w: 104px;
+  }
+
+  /* Single-row tactical-mode hotbar: portrait left, slots, End Turn seal right, pips above.
+   * --tf-seal-w reserves room so the seal does not overlap the right log. */
+  .table-stage .bm-dock,
+  .ps-root.ps-stage .bm-dock {
+    position: fixed;
+    left: calc(var(--tf-rail-w, 96px) + (100vw - var(--tf-rail-w, 96px) - var(--tf-log-w, 360px) - var(--tf-seal-w, 0px)) / 2);
+    transform: translateX(-50%);
+    bottom: 0.7rem;
+    z-index: 7;
+    width: min(1100px, calc(100vw - var(--tf-rail-w, 96px) - var(--tf-log-w, 360px) - 48px - var(--tf-seal-w, 0px)));
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "port pips"
+      "port slots";
+    align-items: end;
+    gap: 0.35rem 0.7rem;
+    padding: 0.5rem 1.1rem 0.6rem 0.4rem;
+    background: var(--tf-surface-leather, linear-gradient(180deg, #3A2A1D, #221A13));
+    border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 45%, transparent);
+    border-radius: 2px;
+    box-shadow: 0 8px 28px #000a;
+    backdrop-filter: none;
+  }
+  .table-stage .bm-dock-port,
+  .ps-root.ps-stage .bm-dock-port {
+    grid-area: port;
+    position: relative;
+    width: var(--tf-portrait-active, 112px);
+    height: var(--tf-portrait-active, 112px);
+    margin: 0 0.2rem -0.4rem;
+    flex: none;
+  }
+  .table-stage .bm-dock-port img,
+  .ps-root.ps-stage .bm-dock-port img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--tf-c-gold, #d4af5a);
+    box-shadow: 0 0 0 3px #1A120A;
+    background: #1a120a;
+  }
+  .table-stage .bm-dock-port-ac,
+  .ps-root.ps-stage .bm-dock-port-ac {
+    position: absolute;
+    right: -4px;
+    bottom: 8px;
+    min-width: 32px;
+    padding: 0.15rem 0.25rem;
+    text-align: center;
+    font: 800 14px/1 var(--tf-font-ui, sans-serif);
+    color: #1a1208;
+    background: linear-gradient(180deg, #F1D795, #B08A45);
+    clip-path: polygon(50% 0, 100% 14%, 92% 70%, 50% 100%, 8% 70%, 0 14%);
+  }
+  .table-stage .bm-res-bar,
+  .ps-root.ps-stage .bm-res-bar { grid-area: pips; flex-wrap: nowrap; overflow-x: auto; }
+  .table-stage .bm-dock-slots,
+  .ps-root.ps-stage .bm-dock-slots {
+    grid-area: slots;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .table-stage .bm-dock-slots .bm-dock-row,
+  .table-stage .bm-dock-slots .bm-dock-acts,
+  .ps-root.ps-stage .bm-dock-slots .bm-dock-row,
+  .ps-root.ps-stage .bm-dock-slots .bm-dock-acts {
+    display: flex;
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+  .table-stage .bm-dock-note,
+  .ps-root.ps-stage .bm-dock-note {
+    grid-column: 2;
+  }
+  .table-stage:has(.bm-dock) .dice-strip.stage-hotbar {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Gilded Tome turn plaque (not a yellow pill) and End Turn seal at the dock's right. */
+  .table-stage .bm-turn,
+  .table-stage .bm-turn.mine,
+  .ps-root.ps-stage .bm-turn,
+  .ps-root.ps-stage .bm-turn.mine {
+    position: fixed;
+    left: calc(var(--tf-rail-w, 96px) + (100vw - var(--tf-rail-w, 96px) - var(--tf-log-w, 360px) - var(--tf-seal-w, 0px)) / 2);
+    right: auto;
+    top: auto;
+    bottom: calc(0.7rem + 10rem);
+    /* No transform: it would make position:fixed on the End Turn child
+     * size against this plaque instead of the viewport. */
+    transform: none;
+    margin-left: -6.5rem;
+    z-index: 7;
+    color: var(--tf-c-gold, #d4af5a);
+    background: linear-gradient(180deg, #1a1610, #0c0a08);
+    border: 1px solid var(--tf-c-gilt-deep, #7A5A28);
+    border-radius: 2px;
+    box-shadow: 0 6px 18px #0008;
+    font-family: var(--tf-font-ui);
+    font-weight: 600;
+    padding: 0.35rem 0.8rem;
+  }
+  .table-stage .bm-turn.with-dock .bm-endturn,
+  .ps-root.ps-stage .bm-turn.with-dock .bm-endturn,
+  .table-stage .bm-endturn,
+  .ps-root.ps-stage .bm-endturn {
+    position: fixed;
+    left: calc(var(--tf-rail-w, 96px) + (100vw - var(--tf-rail-w, 96px) - var(--tf-log-w, 360px) - var(--tf-seal-w, 104px)) / 2 + min(1100px, calc(100vw - var(--tf-rail-w, 96px) - var(--tf-log-w, 360px) - 48px - var(--tf-seal-w, 104px))) / 2 + 8px);
+    right: auto;
+    top: auto;
+    bottom: 1.05rem;
+    transform: none;
+    z-index: 8;
+    width: 96px;
+    height: 96px;
+    min-width: 96px;
+    min-height: 96px;
+    padding: 0.3rem;
+    border-radius: 50%;
+    border: 0;
+    color: #1a1208;
+    font-family: var(--tf-font-display, Cinzel, serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    text-align: center;
+    background: radial-gradient(circle at 45% 35%, #FBE7B0, #C9A25A 55%, #7A5A28);
+    box-shadow: 0 0 0 3px #2A1E0E, 0 0 0 4px var(--tf-c-gold, #d4af5a), 0 0 0 7px #1A120A, 0 0 0 8px var(--tf-c-gilt-deep, #7A5A28);
+  }
+  .table-stage .stage-drawer.is-collapsed ~ * .bm-endturn,
+  .table-stage:has(.stage-drawer.is-collapsed) .bm-endturn {
+    left: calc(var(--tf-rail-w, 96px) + (100vw - var(--tf-rail-w, 96px)) / 2 + min(1100px, calc(100vw - var(--tf-rail-w, 96px) - 48px)) / 2 + 8px);
+    right: auto;
+  }
+
+  /* Stage battle is map-first: hide the phone tab bar, the duplicate combat
+   * strip, and the map toolbar that sat on top of the character name. */
+  .ps-root.ps-stage .ps-nav,
+  .ps-root.ps-stage .story-combat-strip,
+  .ps-root.ps-stage .bm-toolbar {
+    display: none;
+  }
+  .ps-root.ps-stage .ps-stage-tabs {
+    display: flex;
+    position: fixed;
+    z-index: 8;
+    top: 56px;
+    right: 0.7rem;
+    width: var(--tf-log-w, 380px);
+    max-width: calc(100vw - var(--tf-rail-w, 88px) - 1.2rem);
+    gap: 0.15rem;
+    padding: 0.15rem;
+    background: rgba(18, 12, 8, 0.78);
+    color: #fff8e7;
+    border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 28%, transparent);
+  }
+  .ps-stage-tabs button {
+    flex: 1;
+    min-height: 34px;
+    padding: 0.15rem 0.2rem;
+    font-size: 0.72rem;
+    background: transparent;
+    color: #fff8e7;
+    border: 0;
+  }
+  .ps-stage-tabs button.on { color: #ffe14a; box-shadow: inset 0 -2px 0 #d4af5a; }
+  .ps-root.ps-stage .ps-stage-log { top: calc(56px + 2.5rem); background: rgba(18, 12, 8, 0.78); color: #fff8e7; }
+  .ps-root.ps-stage.ps-pane-open .ps-stage-log { visibility: hidden; pointer-events: none; }
+  .table-stage .table-chat-col,
+  .table-stage .stage-drawer {
+    background: rgba(18, 12, 8, 0.78);
+    color: #fff8e7;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  html[data-layout="stage"],
+  .ps-root.ps-stage {
+    --tf-log-w: 320px;
+  }
+  .table-stage .row.table-main,
+  .table-stage .table-main,
+  .table-stage .stage-drawer,
+  .ps-root.ps-stage .ps-stage-log {
+    width: min(320px, calc(100vw - var(--tf-rail-w, 96px) - 1.2rem));
+  }
+  .table-stage:has(.stage-drawer:not(.is-collapsed)) .stage-drawer-toggle {
+    right: calc(min(320px, calc(100vw - var(--tf-rail-w, 96px) - 1.2rem)) + 1rem);
+  }
+  .table-stage .bm-dock,
+  .ps-root.ps-stage .bm-dock {
+    width: min(920px, calc(100vw - var(--tf-rail-w, 96px) - var(--tf-log-w, 320px) - 48px - var(--tf-seal-w, 0px)));
+  }
+  .ps-root.ps-stage .ps-body .lu-banner,
+  .ps-root.ps-stage .ps-body > .lu-banner {
+    top: 8.2rem;
+    width: min(14rem, 28vw);
+    max-width: 14rem;
+  }
+}
+
+/* Desktop player: map stays up; sheet, journal and dice use the right pane. */
+@media (min-width: 900px) {
+  .ps-root.ps-stage .ps-map {
+    left: var(--tf-rail-w, 88px);
+    right: calc(var(--tf-log-w, 380px) + 0.8rem);
+    top: 56px;
+    bottom: var(--tf-dock-h, 12.5rem);
+    width: auto;
+    height: auto;
+    min-height: 0;
+  }
+  .ps-root.ps-stage .ps-body:not(.tab-map):not(.tab-story):not(.tab-sheet) {
+    position: fixed;
+    top: calc(56px + 2.5rem);
+    right: 0.6rem;
+    bottom: var(--tf-dock-h, 0.6rem);
+    width: var(--tf-log-w, 380px);
+    max-width: calc(100vw - var(--tf-rail-w, 88px) - 1.2rem);
+    overflow: auto;
+    z-index: 5;
+    margin: 0;
+    padding: 0.55rem 0.65rem;
+    background: color-mix(in srgb, var(--tf-c-abyss, #07070c) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 28%, transparent);
+  }
+  .ps-root.ps-stage .ps-body.tab-map,
+  .ps-root.ps-stage .ps-body.tab-story {
+    height: 0;
+    overflow: visible;
+    padding: 0;
+  }
+  /* Sheet uses the table width: abilities, vitals, skills. Rest stays under vitals. */
+  .ps-root.ps-stage .ps-body.tab-sheet {
+    position: fixed;
+    top: calc(56px + 2.5rem);
+    left: var(--tf-rail-w, 88px);
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: auto;
+    max-width: none;
+    z-index: 5;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #120e0a;
+    border: 1px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 28%, transparent);
+  }
+  .ps-root.ps-stage .ps-body.tab-sheet > .ps-sheet {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.75fr) minmax(20rem, 0.95fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.75rem 1rem;
+    overflow: hidden;
+  }
+  .ps-root.ps-stage .ps-sheet-tail { display: contents; }
+  .ps-root.ps-stage .ps-sheet-lead { grid-column: 1; grid-row: 1; min-height: 0; overflow: auto; }
+  .ps-root.ps-stage .ps-vitals { grid-column: 2; grid-row: 1; min-height: 0; overflow: auto; }
+  .ps-root.ps-stage .ps-skills { grid-column: 3; grid-row: 1 / span 2; min-height: 0; overflow: auto; }
+  .ps-root.ps-stage .ps-rest { grid-column: 2; grid-row: 2; }
+  .ps-root.ps-stage .ps-stage-log .chat-form {
+    position: sticky;
+    bottom: 0;
+    background: #120e0a;
+    padding-top: 0.4rem;
+  }
+}
+
+/* No text under 12px. Controls at least 14px. Dim labels stay above 4.5:1 on the abyss. */
+html { font-size: calc(16px * var(--tf-text, 1)); }
+/* Ultrawide and 1440p-tall tables: the 16px base is a speck on Bryan's monitor. */
+@media (min-width: 2560px), (min-height: 1300px) and (min-width: 1400px) {
+  html { font-size: calc(18px * var(--tf-text, 1)); }
+}
+/* The offline banner is a row of its own. It must not cover the player header. */
+html[data-layout="stage"] .llm-offline-banner.ps-error {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  margin: 0;
+  height: 3.25rem;
+  box-sizing: border-box;
+  border-radius: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+body:has(.llm-offline-banner.ps-error) .ps-root.ps-stage .ps-head { top: 3.25rem; }
+body:has(.llm-offline-banner.ps-error) .ps-root.ps-stage .ps-map { top: calc(3.25rem + 56px); }
+body:has(.llm-offline-banner.ps-error) .ps-root.ps-stage .ps-stage-log,
+body:has(.llm-offline-banner.ps-error) .ps-root.ps-stage .ps-stage-rail { top: 3.25rem; }
+.table-stage button,
+.table-stage input,
+.table-stage select,
+.table-stage textarea,
+.ps-root button,
+.ps-root input,
+.ps-root select,
+.ps-root textarea,
+.dm-view-page button,
+.dm-view-page input,
+.dm-view-page select,
+.dm-view-page textarea,
+.join-page button,
+.join-page input,
+.create-shell button,
+.create-shell input,
+.create-shell select,
+.dm-vtab {
+  font-size: max(14px, 0.875rem);
+}
+.tob-name, .tob-conds, .tob-nextchip, .tob-surprised,
+.dm-battle-top .tob-name, .dm-battle-top .tob-hp-text, .dm-battle-top .tob-now, .dm-battle-top .tob-toggle,
+.bm-dock small, .ps-sub, .ps-menu-label, .ps-hp-label, .canon-status, .canon-group h4 {
+  font-size: 12px;
+}

@@ -1,0 +1,39 @@
+{
+  "system_id": "dnd",
+  "edition_id": "5e-2014",
+  "display_name": "D&D SRD 5.1 — 2014 rules (CC-BY-4.0)",
+  "license_spdx": "CC-BY-4.0",
+  "srd_version": "5.1",
+  "rules_name": "System Reference Document 5.1",
+  "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "sources": [
+    {
+      "name": "System Reference Document 5.1 (Creative Commons edition)",
+      "publisher": "Wizards of the Coast LLC",
+      "url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "landing": "https://www.dndbeyond.com/srd",
+      "sha256": "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "5e-bits/5e-database (structured SRD JSON)",
+      "url": "https://github.com/5e-bits/5e-database",
+      "commit": "a6212beb4b278917c2cff41c2b04c4ef4f3e0d6f",
+      "license": "MIT (code/structure); SRD content CC-BY-4.0 (Wizards of the Coast)"
+    }
+  ],
+  "catalog_id": "dnd.srd51.ccby.v1",
+  "content_hash": "sha256:3b809b6ab3414513",
+  "counts": {
+    "class": 12,
+    "subclass": 12,
+    "species": 9,
+    "background": 1,
+    "feat": 1,
+    "spell": 319,
+    "monster": 340,
+    "item": 599,
+    "condition": 15,
+    "rule_chunk": 258
+  }
+}

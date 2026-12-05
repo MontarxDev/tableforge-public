@@ -1,0 +1,63 @@
+.adv-picker { border: 0; padding: 0; margin: 14px 0 6px; min-width: 0; }
+.adv-picker legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.adv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.adv-card {
+  display: flex; flex-direction: column; align-items: stretch; text-align: left; padding: 0; overflow: hidden;
+  border-radius: var(--tf-radius); border: 1px solid var(--tf-panel-border);
+  background: var(--tf-panel-elevated); color: var(--tf-ink); cursor: pointer; min-height: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.adv-card:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--tf-accent) 45%, transparent); }
+.adv-card.on { border-color: var(--tf-accent); box-shadow: 0 0 0 2px var(--tf-glow), var(--tf-shadow); }
+.adv-card:focus-visible { outline: 2px solid var(--tf-accent); outline-offset: 2px; }
+.adv-art {
+  position: relative; display: block; aspect-ratio: 16 / 7; background: #0d0a08 center / cover no-repeat;
+  box-shadow: inset 0 -40px 40px -20px rgba(0, 0, 0, 0.65);
+}
+.adv-art-own { display: grid; place-items: center; font-size: 34px; color: #f3e2c4; text-shadow: 0 2px 12px rgba(0,0,0,.8); background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55)), url(/api/art/scenes/wizard-tower.webp) center / cover no-repeat; }
+.adv-badge {
+  position: absolute; left: 8px; bottom: 8px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; background: rgba(10, 8, 6, 0.75); color: var(--tf-ink); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.adv-body { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px; }
+.adv-body strong { font-family: var(--tf-font-literary); font-size: 1.12rem; line-height: 1.15; }
+.adv-body em { font-size: 0.86rem; color: color-mix(in srgb, var(--tf-ink) 82%, transparent); line-height: 1.3; }
+.adv-body small { color: var(--tf-muted); font-size: 0.78rem; }
+.adv-pitch { margin: 10px 2px 0; font-size: 0.92rem; line-height: 1.45; color: color-mix(in srgb, var(--tf-ink) 88%, transparent); }
+.adv-note { font-size: 0.86rem; color: var(--tf-muted); margin: 8px 0 0; }
+.adv-loading { padding: 12px; }
+@media (max-width: 520px) {
+  .adv-grid { grid-template-columns: 1fr; }
+  .adv-card { flex-direction: row; }
+  .adv-art { aspect-ratio: auto; width: 96px; flex: 0 0 96px; }
+  .adv-badge { left: 4px; bottom: 4px; font-size: 9.5px; padding: 1px 5px; }
+}
+
+.adv-panel summary small { margin-left: 6px; }
+.adv-begin { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin-top: 8px; }
+.adv-begin p { margin: 0; font-style: italic; }
+.adv-current { margin-top: 8px; }
+.adv-scene-title { font-family: var(--tf-font-literary); font-size: 1.15rem; margin-bottom: 4px; }
+.adv-current details summary { cursor: pointer; font-size: 0.86rem; color: var(--tf-muted); }
+.adv-read { font-family: var(--tf-font-literary); font-size: 1.02rem; line-height: 1.45; box-shadow: inset 2px 0 0 var(--tf-c-gold, var(--tf-accent)); padding-left: 10px; margin: 6px 0; }
+.adv-dm { font-size: 0.86rem; line-height: 1.4; margin: 6px 0; }
+.adv-scenes { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; counter-reset: sc; }
+.adv-scenes li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; border-radius: var(--tf-radius-sm); font-size: 0.88rem; counter-increment: sc; }
+.adv-scenes li span::before { content: counter(sc) ". "; color: var(--tf-muted); }
+.adv-scenes li.seen span { color: var(--tf-muted); }
+.adv-scenes li.cur { background: color-mix(in srgb, var(--tf-accent) 18%, transparent); font-weight: 600; }
+.adv-scenes li.next { outline: 1px dashed color-mix(in srgb, var(--tf-accent) 45%, transparent); }
+.adv-scenes button { padding: 2px 10px; font-size: 0.8rem; min-height: 0; }
+.adv-msg { font-size: 0.82rem; margin: 8px 0 0; }
+
+/* Phone DM: the panel fills the Adventure tab instead of floating as a side card. */
+.ps-adventure { padding: 10px 12px 96px; }
+.adv-panel.adv-phone { margin: 0; border-radius: 14px; }
+.adv-panel.adv-phone > summary { pointer-events: none; }
+.adv-panel.adv-phone .adv-begin button, .adv-panel.adv-phone .adv-scenes button { min-height: 40px; padding: 6px 14px; font-size: 0.9rem; }
+.adv-panel.adv-phone .adv-scenes li { padding: 6px 8px; font-size: 0.95rem; }
+
+/* Phase 2.2: travel chip + pending-roll hold */
+.adv-travel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--tf-accent) 55%, transparent); background: color-mix(in srgb, var(--tf-accent) 12%, transparent); }
+.adv-travel span { flex: 1 1 160px; }
+.adv-hold { margin: 8px 0; font-size: 0.88rem; color: #e9c46a; }

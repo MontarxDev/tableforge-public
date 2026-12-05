@@ -1,0 +1,458 @@
+{
+ "model": "qwen3.5:9b",
+ "mem": {
+  "loadS": 3.2,
+  "sizeMiB": 5831,
+  "vramMiB": 5831,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 6910,
+   "total": 12227
+  },
+  "memAvailBefore": 22604,
+  "memAvailAfter": 22163,
+  "runnerRssMiB": 1222
+ },
+ "tools": [
+  {
+   "id": "attack",
+   "expect": [
+    "start_encounter",
+    "roll_dice"
+   ],
+   "called": [
+    "roll_dice"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 6724.267531999969,
+   "firstWord": 6920.666451999976,
+   "total": 8024.226815000002,
+   "rounds": 2,
+   "narration": "Your longsword sings through the damp air, cleaving the Goblin Scout who was sneering at you. The blades of its armor skid and crunch, and it shrieks as blood sprays in an ugly arc. It crumples, dead before it hits the muddy ground."
+  },
+  {
+   "id": "cast-heal",
+   "expect": [
+    "cast_spell"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 548.3785559999524,
+   "firstWord": 613.3894669999718,
+   "total": 2083.8649619999924,
+   "rounds": 1,
+   "narration": "The warm glow of holy light envelops Brann as your prayers take flesh and blood. I'll need to use the spell system to make this work properly - let me check what slot level you'd like to spend (you have 3 first-level slots available). Would you like to cast Cure Wounds at its standard level, or upcast it for more healing?"
+  },
+  {
+   "id": "lockpick",
+   "expect": [
+    "roll_dice"
+   ],
+   "called": [
+    "roll_dice"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1601.2622289999854,
+   "firstWord": 1804.697611999989,
+   "total": 5485.084283999982,
+   "rounds": 2,
+   "narration": "Your fingers work quickly in the dim light, metal tools sliding and clicking at a frustrating pace. The lock gives just enough resistance before your knuckles scrape against the iron frame—too close to success! With another twist of your tools, you manage to snap the tumblers inside.\n\nThe lid lifts with a rusty clatter, revealing a small wooden box nestled in velvet padding. Inside: three coins glinting in the candlelight (two copper, one silver), and a folded scrap of parchment that was once part of Wendel's journal—a page describing strange glowing symbols carved into the chapel altar below.\n\nReeve Odo leans over your shoulder, eyes narrowing at the journal fragment. \"That's what he was working on beneath the altar,\" he murmurs. \"Symbols... something about *the work*?\" Marta Quill glances nervously at her door.\n\nWhat do you do with this new information?"
+  },
+  {
+   "id": "tavern",
+   "expect": [
+    "set_scene_mood",
+    "set_scene"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 552.525913999998,
+   "firstWord": 588.3299279999919,
+   "total": 3466.4705710000126,
+   "rounds": 1,
+   "narration": "The heavy wooden doors of the Bent Nail groan as you push them against the autumn wind. Inside, the scent of woodsmoke clings to damp wool coats—wet fur, stale ale, and sawdust underfoot. A small hearth glows warmly, though only a flickering torch mounted on an iron bracket provides light beyond its immediate circle.\n\nA sign hanging over the counter reads: *\"Marta Quill's Bent Nail.\"* Behind it stands Marta herself—a middle-aged human woman with salt-and-pepper hair, her arms folded around a ledger. She doesn’t look up immediately as you enter.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged woman, brisk barkeep\">"
+  },
+  {
+   "id": "long-rest",
+   "expect": [
+    "take_rest"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 551.2259329999797,
+   "firstWord": 587.7427180000232,
+   "total": 5081.577740000037,
+   "rounds": 1,
+   "narration": "You secure the mill's heavy wooden doors with bolts and timber beams, barring them tight against any would-be intruder. The rain drums overhead as you arrange yourselves around a cornered fire in the mill's workshop — Brann kneeling to tend the flames while Ilsa paces near the entrance to make sure no one escapes unseen. Wren sets up a small table with maps and candles he's just crafted, though the flickering light casts long, uncertain shadows on the walls.\n\nThe Bent Nail remains quiet behind you, its innkeeper likely waiting with extra ale for when you return. As you settle in — Brann checking his spellbook, Ilsa sharpening her longsword, Wren organizing scrolls and potions under a hanging lantern — the air grows warm and heavy with the scent of pine smoke from the burning torches outside. You've got about four hours before dusk deepens enough that traveling becomes dangerous.\n\nWhat kind of rest prepares your party for tomorrow's challenges? \n\n- Short rest (1 hour): regain short-rest resources like Hit Dice \n- Long rest (8+ hours): full healing and spell slot regeneration"
+  },
+  {
+   "id": "rules-q",
+   "expect": [
+    "lookup_rule",
+    "lookup_character_option"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 531.3744650000008,
+   "firstWord": null,
+   "total": 2531.554241999984,
+   "rounds": 1,
+   "narration": "According to the SRD, being **Prone** means that you and all other creatures within 5 feet are difficult terrain. When an attack targets a prone creature (even if they aren't knocked prone), it has advantage against it. A creature also has disadvantage on attack rolls against a creature that is prone. \n\nTo get up from a prone condition, a creature can use a reaction when it hits the ground to get up on its feet, standing or sitting up as appropriate for its type."
+  },
+  {
+   "id": "damage",
+   "expect": [
+    "update_character_hp",
+    "apply_damage"
+   ],
+   "called": [
+    "apply_damage"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1627.6887950000237,
+   "firstWord": 1867.7330530000036,
+   "total": 4539.938498000032,
+   "rounds": 2,
+   "narration": "Pain sears through your side, but you grit your teeth and slam the butt of your shield into the nearest goblin’s knee—it buckles. The cart rumbles beneath you as you kick free and roll behind it again, rain slicking your armor. Marta leans out from the shop door with a torch held high, shouting for you to keep moving while she gathers stones.  \n\nGrizznak hisses at his band: “No more tricks. Finish them or we’re all dead.” Three goblins step forward, scimitars drawn. Ilsa’s shield is still raised—but one of them will try to flank around the cart this turn.  \n\nWhat do you do?"
+  },
+  {
+   "id": "shove",
+   "expect": [
+    "roll_dice",
+    "apply_condition",
+    "start_encounter"
+   ],
+   "called": [
+    "roll_dice"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1527.166871000023,
+   "firstWord": 1731.9525350000476,
+   "total": 5109.661874999991,
+   "rounds": 2,
+   "narration": "Your boots kick off mud as you shove the bandit — hard enough he hits the wet stones, rolling onto his back with a grunt and a splatter of river mud. The torch in your hand sparks on the cobblestones as you plant it down to steady yourself, rain dripping from your beard. He's gasping for air, eyes wide with surprise rather than pain.\n\nTwo more figures materialize from the gloom near the mill — shadows closing in. One holds a rusted dagger that glints like a beetle wing; another brandishes an axe, its blade dull but not harmless. They speak in broken Common, their voices echoing off the chapel walls.\n\n<npc name=\"Goblin Warrior\" traits=\"scruffy goblin man\">\"No one take light from Grizznak, no good! You die first!\"</npc>"
+  },
+  {
+   "id": "quest",
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 546.1212250000099,
+   "firstWord": 600.3452839999809,
+   "total": 4442.391477999976,
+   "rounds": 1,
+   "narration": "The innkeeper shrugs, wiping a mug on her apron. Her eyes narrow slightly at the mention of money. \"Fifteen gold to get Wendel back, safe and sound. No less. And if you're smart, you'll find him before something else happens in that hill.\"\n\nShe gestures with a heavy hand toward the door. \"The road to Chapel Hill cuts through Blackthorn Wood. Dark enough even by day, thanks to these clouds. You know what they say about the miller's apprentice - he spends more time listening to goblins than talking to villagers.\"\n\nMarta leans in closer, her voice dropping. \"But if you find Wendel alive, I'll throw in that brass lantern he was carrying last we saw him. Worth a pretty penny alone.\" The innkeeper stands and moves toward the door, a bundle of dried meat tucked under one arm. \"Don't take too much time deciding outside on this stormy night!\""
+  },
+  {
+   "id": "loot",
+   "expect": [
+    "award_loot",
+    "roll_dice"
+   ],
+   "called": [
+    "award_loot"
+   ],
+   "hit": true,
+   "hitValid": false,
+   "calls": 1,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [
+    {
+     "name": "award_loot",
+     "ok": false,
+     "rawOk": false,
+     "errors": [
+      "cr must be number"
+     ],
+     "fixes": [],
+     "args": {
+      "kind": "individual",
+      "cr": "1/2",
+      "source": "the goblin bandits"
+     },
+     "message": "award_loot was not run: cr must be number. A correct call looks like: award_loot {\"kind\":\"individual\",\"cr\":2,\"source\":\"the cultists\"}. Call award_loot once more with fixed arguments, or carry on narrating without it."
+    }
+   ],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1673.4980510000023,
+   "firstWord": 1919.5852730000042,
+   "total": 3798.1952150000143,
+   "rounds": 2,
+   "narration": "The goblins are quiet now. Their camp is a scattered mess of burnt logs and muddy footprints. You scour the bodies for valuables—goblin pockets yield some coins, a few trinkets, and a tattered map that looks like it was hastily stolen from somewhere. There’s also a small pouch in one of their packs, filled with shiny bits of glass that seem out of place.\n\nWhat do you make of this? Do the shiny glass pieces look familiar?"
+  },
+  {
+   "id": "shop",
+   "expect": [
+    "open_shop"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 546.7312720000045,
+   "firstWord": 621.0708710000035,
+   "total": 5421.651905000035,
+   "rounds": 1,
+   "narration": "Marta squints at you from behind the counter, polishing an ale foaming glass. \"A smith? No proper forge in Brindle Ford - we're too out of the way for that.\" She tosses the glass on a sawdust-covered table.\n\nBut she's got trade contacts! \"There's one in Harrowgate, three days ride north - **Coldiron Forge** keeps good stock. They'd take your rusty blade without question.\" She gestures to the corner where a tired halfling man with a ledger stands, eyeing the party. That's not their smith though - he's just the innkeeper's nephew who sometimes runs errands.\n\nThe real question is whether you want two days riding north for better gear, or if you're willing to scavenge a shield from what's left of local goblin hoards. The dagger can go straight to Harrowgate; it's rusty but still a fine trade piece.\n\nSo: heading to **Harrowgate** (3-day trek), or sticking around while Marta sends her nephew with the dagger and maybe you hunt for loot locally? The rain's slowing your horses either way - which path grabs your interest first?"
+  },
+  {
+   "id": "npc",
+   "expect": [
+    "introduce_npc"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 560.3693910000147,
+   "firstWord": 615.4809080000268,
+   "total": 1687.2141200000187,
+   "rounds": 1,
+   "narration": "The hooded figure doesn't move, but she speaks, voice low without rising. \"Name's not important where you're from,\" rasps the stranger. \"Just keep your distance.\" The hearth fire pops; rain hammers the window. What do you ask or do?"
+  },
+  {
+   "id": "deed",
+   "expect": [
+    "record_deed"
+   ],
+   "called": [
+    "move_token",
+    "move_token",
+    "move_token"
+   ],
+   "hit": false,
+   "hitValid": false,
+   "calls": 3,
+   "validCalls": 3,
+   "rawValidCalls": 3,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1375.8764160000137,
+   "firstWord": 3313.2283509999397,
+   "total": 7574.599332999962,
+   "rounds": 2,
+   "narration": "The goblins shuffle into the chapel square, heads down as they drag bundles of candles and jars of oil behind them. Reeve Odo stands near the stone well with his hands on his hips, eyes narrowing at the sight. The villagers have gathered behind him — curious but wary, holding bread or staffs like blunt weapons.\n\nReeve Odo: \"Well now. I say this lot owes us a debt. Return the goods to their owner — or do you want to explain why they've been gone?\"\n\nA few villagers clap on his words; others remain silent. The innkeeper Marta Quill steps forward from the crowd, looking pleased but not smug. She's holding a small brass lantern that has been kept safe in her inn all along.\n\nThe goblin leader holds up empty hands as if to say they have nothing left. \"We... sorry,\" he mutters, voice barely audible over the villagers' murmuring voices. Behind him, you can hear distant howls and strange humming coming from below - something deep beneath the Chapel Hill is still active."
+  },
+  {
+   "id": "creative-spell",
+   "expect": [
+    "rule_spell_use"
+   ],
+   "called": [
+    "rule_spell_use"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 3566.8271979999845,
+   "firstWord": 3847.4397739999695,
+   "total": 7989.987841999973,
+   "rounds": 2,
+   "narration": "Wren murmurs a quick cantrip, the air over the stew warping like heat haze. To Reeve Odo’s nose—well, maybe not his, but to anyone who takes a bite—it tastes suddenly of bitter ash and charcoal. His eyes bulge as he shoves down the first spoonful then spits it out, coughing through a cloud of imaginary smoke.\n\n<center>RREEEEVVE!</center>\n\nHe rips at his tunic front, nearly tearing his shirt, then storms from the inn proper with both boots and hat in hand. The diners laugh; the innkeeper Marta just shakes her head as she wipes down the table where Odo was sitting. \n\nMarta Quill: \"You think I’m blind? We’ve got a chapel full of stolen candles for crying out loud. If you can’t find the dark ones, you might try looking for those who are eating our food outta their hand.\"\n\n<center>The door slams hard. Someone at the far end drops their spoon.</center>"
+  }
+ ],
+ "rules": [],
+ "freeform": [],
+ "narration": [
+  {
+   "id": "arrival",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 554.0768009999883,
+   "firstWord": 609.260048999975,
+   "total": 2445.956087999977,
+   "rounds": 1,
+   "narration": "The rain-slicked road curves sharply, revealing the village sprawled like a patchwork quilt beneath you. Dusk has deepened; torchlight from the Bent Nail glows warm against the cool gray evening. The chapel spire stands silhouetted on a knoll to the northeast—its candles long out—but something stirs in the mill’s shadowed wings: wet goblin scuffling, a low guttural laugh.\n\nWhat do you do?"
+  },
+  {
+   "id": "crit",
+   "expect": [],
+   "called": [
+    "apply_damage"
+   ],
+   "hit": false,
+   "hitValid": false,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1599.4488090000232,
+   "firstWord": 1801.0205290000304,
+   "total": 4691.464241000009,
+   "rounds": 2,
+   "narration": "Your longsword connects with a sickening crunch, the goblin boss shattering like glass. He collapses in your blade's glow, twitching but dead. The goblins around him scatter — not out of fear, but from the sudden silence that fills the cave, heavy and cold. Grizznak is down two minions, his own health flagging.\n\nThe tunnel beyond flickers with green flames. A low voice drifts from deeper in — \"Grrr... Ilsa... you again...\"\n\nIt's not a threat, more a confused growl. The goblin chief's eyes are still open, but he's barely breathing. You can see the dark shapes of his companions huddled in the tunnels, frozen."
+  },
+  {
+   "id": "social",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 535.2072059999919,
+   "firstWord": 590.4466530000209,
+   "total": 3188.1479490000056,
+   "rounds": 1,
+   "narration": "The innkeeper squints at the coin, then leans closer as if worried someone outside might overhear. “Silence first,” she says in her normal voice.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged woman, brisk barkeep\">She lowers her voice. </npc>\"Nobody's selling lamp oil openly these days. But the miller's apprentice — young Pell from that house down by the water — he’s been wandering near the chapel road at night. I saw him last with a lantern tucked under his coat.\"\n\n<set_scene_mood mood=\"tavern\" note=\"Marta leans in, voice low\"/>"
+  },
+  {
+   "id": "dread",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 528.5312200000044,
+   "firstWord": 588.5618760000216,
+   "total": 3200.0445190000464,
+   "rounds": 1,
+   "narration": "The water of the crypt is cold and still, reflecting only a faint bobble of your torchlight. The darkness presses in, but that’s alright—you’re used to it. You wade forward through waist-deep water until you reach the altar in the center, where a small brass relic jar stands, glowing from within with a soft blue light.\n\nYou can hear muffled singing from deep beneath the altar, and a chill wind whistles softly between stones. The air smells of damp earth, old candles, and something metallic—iron? No… copper?\n\nA low voice murmurs from below you: *\"The lamp is broken…\"*"
+  }
+ ],
+ "latency": null,
+ "voice": null
+}

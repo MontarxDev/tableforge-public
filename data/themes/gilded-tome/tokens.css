@@ -1,0 +1,23 @@
+:root {
+  --tf-bg: #0B0907;
+  --tf-ink: #ECE0C4;
+  --tf-accent: #C9A25A;
+  --tf-on-accent: #2A1E12;
+  --tf-accent-text: #E8CB86;
+  --tf-panel: #15110D;
+  --tf-muted: #B9A886;
+  --tf-bg-image: none;
+  --tf-bg-overlay: linear-gradient(180deg, rgba(11,9,7,0.55), rgba(11,9,7,0.88));
+  --tf-panel-texture: url(/api/art/textures/leather-panel.webp);
+  --tf-panel-border: #4A3A22;
+  --tf-panel-elevated: #221A13;
+  --tf-glow: rgba(232,203,134,.30);
+  --tf-danger: #F08A74;
+  --tf-success: #7CCB8A;
+  --tf-dm-bubble: #15110D;
+  --tf-player-bubble: #2A2416;
+  --tf-radius: 4px;
+  --tf-radius-sm: 2px;
+  --tf-shadow: 0 1px 0 rgba(255,236,190,.07) inset, 0 6px 16px rgba(0,0,0,.6);
+  --tf-font-literary: "Alegreya", "Iowan Old Style", Georgia, serif;
+}

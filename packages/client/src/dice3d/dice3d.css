@@ -1,0 +1,82 @@
+.d3-layer { position: fixed; inset: 0; pointer-events: none; z-index: 150; }
+.d3-scrim {
+  pointer-events: auto; position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer;
+  background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--tf-c-gold, #d4af5a) 28%, transparent) 0%, rgba(6, 5, 4, 0.72) 55%, rgba(4, 3, 2, 0.88) 100%);
+}
+.d3-canvas { position: absolute; opacity: 0; transition: opacity 0.6s ease; }
+/* The felt tray the dice are walled into (physics bounds match this box). */
+.d3-tray {
+  position: absolute; border-radius: 22px; opacity: 0; transform: scale(0.97);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  background:
+    radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--tf-accent, #c08a3e) 16%, rgba(40, 26, 14, 0.86)) 0%, rgba(22, 14, 8, 0.9) 70%, rgba(14, 9, 5, 0.94) 100%);
+  border: 1px solid color-mix(in srgb, var(--tf-accent, #c08a3e) 45%, transparent);
+  box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.6), inset 0 0 0 6px rgba(0, 0, 0, 0.18), 0 14px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px) saturate(0.8);
+}
+.d3-tray.on { opacity: 1; transform: none; }
+.d3-canvas.on { opacity: 1; }
+.d3-card {
+  pointer-events: auto;
+  cursor: pointer;
+  position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 0.15rem; min-width: 9rem; max-width: min(92vw, 40rem);
+  padding: 0.7rem 1.4rem 0.8rem; border-radius: 14px; text-align: center;
+  background: #1b140c;
+  border: 1px solid #f6c94e;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  color: #f4e6c8;
+  animation: d3-pop 0.8s var(--tf-ease-dice, cubic-bezier(0.18, 0.89, 0.32, 1.12)) both;
+}
+.d3-kind { margin: 0; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f4e6c8; }
+.d3-total { font-family: var(--tf-font-display, var(--tf-display-font, Georgia, serif)); font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1; color: #f6c94e; }
+.d3-total.nat20 { color: #ffe14a; text-shadow: 0 0 18px rgba(255, 225, 74, 0.85); }
+.d3-total.nat1 { color: #ff6b5b; }
+.d3-mods { list-style: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.45rem; justify-content: center; margin: 0.2rem 0 0; padding: 0; }
+.d3-mods li {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: 4.2em; min-height: 2.4em; padding: 0 0.9em; border-radius: 0.35em; line-height: 1;
+  font-size: 1rem; font-weight: 700; background: rgba(255, 248, 231, 0.14); color: #fff8e7;
+}
+.d3-label { font-family: var(--tf-font-display, var(--tf-display-font, Georgia, serif)); font-size: 1.05rem; font-weight: 600; color: #f4e6c8; }
+.d3-dc-plaque {
+  font-size: 1.05rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.35rem 0.8rem; border: 0; border-radius: 0.4rem; background: #f6c94e; color: #1a1206;
+}
+.d3-seal { font-size: 1.35rem; font-style: normal; letter-spacing: 0.12em; font-weight: 800; color: #f4e6c8; }
+.d3-card.crit .d3-seal { color: #8ef0a4; } .d3-card.fumble .d3-seal { color: #ff8f80; }
+.d3-card.ok .d3-seal { color: #8ef0a4; } .d3-card.fail .d3-seal { color: #ff8f80; }
+.d3-card small { opacity: 0.8; font-size: 0.78rem; }
+.d3-tv .d3-card { animation-name: d3-pop-tv; padding: 1rem 2rem; }
+@keyframes d3-pop-tv { from { opacity: 0; transform: translate(-50%, 16px) scale(1.2); } to { opacity: 1; transform: translate(-50%, 0) scale(1.5); } }
+.d3-card.crit { border-color: #ffd36b; box-shadow: 0 0 0 2px rgba(255, 211, 107, 0.5), 0 0 60px rgba(255, 196, 80, 0.55); }
+.d3-card.crit .d3-total { color: #ffd36b; text-shadow: 0 0 18px rgba(255, 200, 90, 0.8); }
+.d3-card.fumble { border-color: #d2392b; box-shadow: 0 0 0 2px rgba(210, 57, 43, 0.45), 0 0 50px rgba(210, 57, 43, 0.45); }
+.d3-card.fumble .d3-total { color: #ff6b5b; }
+.d3-tv .d3-card {
+  pointer-events: auto;
+  cursor: pointer; bottom: 18%; padding: 1rem 2rem; }
+.d3-tv .d3-label { font-size: 1.25rem; }
+.d3-phone .d3-card {
+  pointer-events: auto;
+  cursor: pointer; bottom: 5.5rem; }
+@keyframes d3-pop { from { opacity: 0; transform: translate(-50%, 12px) scale(0.85); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+/* Same ultrawide base as stage.css, applied inside the tray so the 600px card isn't a speck. */
+@media (min-width: 2560px), (min-height: 1300px) and (min-width: 1400px) {
+  /* 32px layer: kind 28px, name 32px, total 96px, chips 24px. */
+  .d3-layer { font-size: calc(32px * var(--tf-text, 1)); }
+  .d3-kind { font-size: 0.875em; letter-spacing: 0.12em; }
+  .d3-label { font-size: 1em; }
+  .d3-total { font-size: 3em; }
+  .d3-mods li { font-size: 0.75em; }
+  .d3-dc-plaque { font-size: 0.875em; }
+  .d3-seal { font-size: 1.5em; }
+  .d3-card small { font-size: 0.75em; }
+  .d3-card { max-width: min(70vw, 28em); padding: 0.55em 1.1em 0.65em; gap: 0.28em; }
+}
+@media (prefers-reduced-motion: reduce) { .d3-card {
+  pointer-events: auto;
+  cursor: pointer; animation: none; } .d3-canvas, .d3-tray { transition: none; } }
+.d3-quick { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; cursor: pointer; user-select: none; }
+.d3-quick.compact { font-size: 0.72rem; opacity: 0.85; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

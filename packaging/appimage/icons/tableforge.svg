@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Tableforge">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#3a2a1c"/>
+      <stop offset="100%" stop-color="#140d08"/>
+    </radialGradient>
+    <linearGradient id="parch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7e9c8"/>
+      <stop offset="100%" stop-color="#dcbf86"/>
+    </linearGradient>
+    <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6dc96"/>
+      <stop offset="50%" stop-color="#b8862f"/>
+      <stop offset="100%" stop-color="#f1d38b"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb35c" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#c45c26" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="die" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4673a"/>
+      <stop offset="100%" stop-color="#7d2416"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="none" stroke="url(#gilt)" stroke-width="5"/>
+  <circle cx="128" cy="140" r="96" fill="url(#ember)"/>
+  <!-- unrolled parchment map -->
+  <path d="M52 70c22-8 50-8 76 0s54 8 76 0v120c-22 8-50 8-76 0s-54-8-76 0z" fill="url(#parch)" stroke="#8a6330" stroke-width="3"/>
+  <path d="M70 160c14-14 26-6 38-20s22-8 30-2" fill="none" stroke="#8a6330" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.7"/>
+  <path d="M170 92l8 8m0-8-8 8" stroke="#7d2416" stroke-width="4" stroke-linecap="round"/>
+  <!-- d20 -->
+  <g transform="translate(128 128)">
+    <polygon points="0,-58 50,-29 50,29 0,58 -50,29 -50,-29" fill="url(#die)" stroke="#f1d38b" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="0,-32 28,16 -28,16" fill="#e47a46" stroke="#f1d38b" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M0-58 0-32M50-29 28 16M50 29 28 16M0 58-28 16 28 16M-50 29-28 16M-50-29-28 16M-50-29 0-32 50-29" fill="none" stroke="#f1d38b" stroke-width="2.5" stroke-linejoin="round" opacity="0.85"/>
+    <text x="0" y="8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="24" fill="#fff4dc">20</text>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+/*
+ * Desktop table "app shell" (see useFitHeight). The main row ends at the bottom of the window:
+ * the chat column fills it (battle map on top, the conversation, ruling card and composer below,
+ * always on screen) and the sidebar scrolls on its own instead of stretching the chat to its height.
+ */
+@media (min-width: 768px) and (min-height: 600px) {
+  .table-layout .table-title-row { align-items: center; margin-bottom: 0.4rem; }
+  .table-layout .table-title-row h1 { font-size: 1.6rem; margin: 0; }
+  .table-layout .table-title-row > div { display: flex; align-items: baseline; gap: 0.2rem 0.9rem; flex-wrap: wrap; }
+  .table-layout .table-title-row p { margin: 0; }
+  .table-layout .dice-strip { padding: 0.4rem 0.7rem; margin-bottom: 0.6rem; position: static; }
+
+  /* Single-line flex: a wrapping row would size its line to the tallest column and ignore the height. */
+  .table-main.fit { height: var(--tf-fit-h, auto); align-items: stretch; flex-wrap: nowrap; }
+  .table-main.fit > .table-chat-col { min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+  .table-main.fit > .col.stack-gap { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 2px; }
+
+  /* Map and conversation share the column; the composer and ruling card never get pushed off screen. */
+  .table-main.fit .table-chat-col > .bm-panel { flex: 1.25 1 0; min-height: 190px; display: flex; flex-direction: column; margin-bottom: 0.6rem; padding: 0.7rem 0.8rem; }
+  .table-main.fit .table-chat-col > .bm-panel > .bm { flex: 1 1 auto; min-height: 0; height: auto; }
+  .table-main.fit .table-chat-col .bm-full .bm-stage { height: auto; min-height: 110px; }
+  .table-main.fit .table-chat-col > .scene-backdrop.full { flex: none; height: clamp(110px, 16vh, 210px); }
+  .table-main.fit .table-chat-col > .chat-panel { flex: 1 1 0; height: auto; min-height: min-content; padding: 0.75rem 0.9rem 0.8rem; }
+  .table-main.fit .table-chat-col > .chat-panel > h3 { margin: 0 0 0.2rem; font-size: 0.95rem; }
+  .table-main.fit .chat-panel .chat-log { min-height: 84px; flex: 1 1 0; }
+  .table-main.fit .chat-panel .chat-form { margin-top: 6px !important; }
+  .table-main.fit .chat-panel .ruling-dock { max-width: 860px; }
+  /* The chat tools (I'm stuck, mic, tips) ride in the chat's title row instead of taking a row of their own. */
+  .table-main.fit .chat-panel > .chat-tools { position: absolute; top: 0.45rem; right: 0.9rem; left: 6rem; z-index: 4; justify-content: flex-end; align-items: center; flex-wrap: nowrap; pointer-events: none; }
+  .table-main.fit .chat-panel > .chat-tools > * { pointer-events: auto; }
+  .table-main.fit .chat-panel > .chat-tools .stuck { flex: 0 1 auto; min-width: 0; margin: 0; display: block; position: relative; }
+  .table-main.fit .chat-panel > .chat-tools .stuck-btn { min-height: 30px; padding: 0.2rem 0.8rem; font-size: 0.82rem; }
+  .table-main.fit .chat-panel > .chat-tools .stuck-list { position: absolute; top: calc(100% + 6px); right: 0; width: min(440px, 60vw); max-height: 55vh; overflow: auto; z-index: 6; box-shadow: var(--tf-shadow); background: var(--tf-panel); }
+  .table-main.fit .chat-panel > .chat-tools .stuck-err { position: absolute; top: calc(100% + 4px); right: 0; white-space: nowrap; }
+  .table-main.fit .chat-panel > h3 { min-height: 30px; display: flex; align-items: center; }
+
+  /* While a ruling waits on you, it gets the room: the map gives way first (never below its strip). */
+  .table-main.fit .table-chat-col:has(.ruling-card.full) > .bm-panel { flex-grow: 0.8; }
+}
+
+/* Short desktop windows (e.g. 1280×800): a tighter card. */
+@media (min-width: 768px) and (min-height: 600px) and (max-height: 920px) {
+  .table-main.fit .ruling-dock { margin: 6px 0 0; }
+  .table-main.fit .ruling-card.full { padding: 9px 12px 8px; }
+  .table-main.fit .ruling-card.full .rc-title { margin: 5px 0 1px; font-size: 1rem; }
+  .table-main.fit .ruling-card.full .rc-reason { margin: 0 0 5px; font-size: 0.82rem; }
+  .table-main.fit .ruling-card.full .rc-stats { margin: 4px 0 6px; }
+  .table-main.fit .ruling-card.full .rc-stat { padding: 5px 8px; }
+  .table-main.fit .ruling-card.full .rc-big { font-size: 1.15rem; }
+  .table-main.fit .ruling-card.full .rc-mode { margin: 0 0 5px; font-size: 0.8rem; }
+  .table-main.fit .ruling-card.full .rc-stakes { gap: 2px; margin: 0 0 7px; }
+  .table-main.fit .ruling-card.full .rc-stakes li { font-size: 0.8rem; line-height: 1.3; }
+  .table-main.fit .ruling-card.full .rc-roll, .table-main.fit .ruling-card.full .rc-cancel { min-height: 40px; }
+  .table-main.fit .ruling-card.full .rc-cites { margin-top: 6px; }
+  .table-main.fit .chat-tools button { min-height: 30px; padding-top: 0.2rem; padding-bottom: 0.2rem; }
+  .table-main.fit .ruling-card.full .rc-reason { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  /* No room for a useful map beside the card: tuck it away (head row stays, Full view still opens it) until the roll. */
+  .table-main.fit .table-chat-col:has(.ruling-card.full) > .bm-panel { flex: none; min-height: 0; padding: 0.4rem 0.8rem; gap: 0.15rem; margin-bottom: 0.45rem; }
+  .table-main.fit .table-chat-col:has(.ruling-card.full) > .bm-panel > :is(.bm, .bm-preview, .bm-editor),
+  .table-main.fit .table-chat-col:has(.ruling-card.full) > .bm-panel .bm-preview-pick { display: none; }
+  .table-main.fit .table-chat-col:has(.ruling-card.full) > .bm-panel > .bm-tucked { display: block; }
+  .table-main.fit .table-chat-col:has(.ruling-card.full) .chat-panel .chat-log { min-height: 64px; }
+  :root[data-view="full"] .app-header { padding-top: 0.45rem; padding-bottom: 0; }
+}
+
+/* Big screens: use the width (map and chat get it; the sidebar a little). */
+@media (min-width: 1500px) and (min-height: 640px) {
+  :root[data-view="full"] .layout.app-header,
+  .layout.table-layout { max-width: min(1680px, 94vw); }
+  .table-layout .table-main.fit > .col.stack-gap { flex: 0 0 420px; }
+}
+
+
+
+/* Tablet / iPad DM: slightly narrower sidebar, sticky join card near top, less chrome bounce. */
+@media (min-width: 768px) and (max-width: 1366px) and (min-height: 600px) {
+  html[data-view="full"] body { overscroll-behavior-y: contain; }
+  .table-layout .table-main.fit > .col.stack-gap { flex: 0 0 min(340px, 38vw); }
+  .table-layout .table-title-row .view-switch button { font-size: 0.82rem; padding: 0.35rem 0.55rem; }
+  /* Keep Join QR reachable without scrolling past the fold on short iPads. */
+  .table-main.fit > .col.stack-gap { display: flex; flex-direction: column; }
+  .table-main.fit > .col.stack-gap > .join-card { order: -1; }
+  :root[data-view="full"] .layout.app-header { padding-top: max(0.35rem, env(safe-area-inset-top)); }
+  .layout.table-layout { padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: max(0.75rem, env(safe-area-inset-right)); padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+}
+
+/* Narrow tablet portrait: stack chat above sidebar so primary controls stay usable. */
+@media (min-width: 768px) and (max-width: 999px) and (min-height: 600px) {
+  .table-main.fit { flex-direction: column; height: auto !important; max-height: none; }
+  .table-main.fit > .table-chat-col { flex: 1 1 auto; min-height: min(52vh, 520px); max-height: 58vh; }
+  .table-main.fit > .col.stack-gap { flex: 0 0 auto; max-height: 38vh; width: 100%; }
+  .table-main.fit .table-chat-col > .bm-panel { min-height: 140px; }
+}
+
+/* Phase 4.2 — map-first DM desktop/iPad: the map owns the column, chat below, combat on top of the sidebar */
+@media (min-width: 768px) and (min-height: 600px) {
+  .table-main.fit .table-chat-col.has-map > .bm-panel { flex: 2.1 1 0; min-height: 300px; }
+  .table-main.fit .table-chat-col.has-map.in-combat > .bm-panel { flex: 2.8 1 0; min-height: 360px; }
+  .table-main.fit .table-chat-col.has-map > .chat-panel { flex: 1 1 0; min-height: 40vh; }
+  .table-main.fit .table-chat-col .bm-full .bm-stage { min-height: 220px; }
+  .table-main.fit > .col.stack-gap > .sidebar-combat { order: -2; }
+  .table-main.fit > .col.stack-gap > .sidebar-combat .combat-panel, .sidebar-combat > .panel { margin: 0; }
+}
+@media (min-width: 768px) and (max-width: 999px) and (min-height: 600px) {
+  .table-main.fit > .table-chat-col.has-map { min-height: min(68vh, 760px); max-height: none; }
+  .table-main.fit .table-chat-col.has-map > .bm-panel { min-height: 320px; }
+}
+/* iPad: never break the join code / URL mid-code */
+.join-card .join-link, .join-card code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: keep-all; }
+.join-card .join-code { white-space: nowrap; overflow: visible; text-overflow: clip; word-break: keep-all; }
+
+.table-main.fit .table-chat-col.has-map.map-collapsed > .bm-panel { display: none; }
+.table-main.fit .table-chat-col.has-map.map-collapsed > .chat-panel { flex: 1 1 auto; min-height: 40vh; }

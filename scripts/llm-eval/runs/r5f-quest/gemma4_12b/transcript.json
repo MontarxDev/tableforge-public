@@ -1,0 +1,95 @@
+{
+ "model": "gemma4:12b",
+ "mem": {
+  "loadS": 3,
+  "sizeMiB": 1289,
+  "vramMiB": 1289,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 9346,
+   "total": 12227
+  },
+  "memAvailBefore": 22517,
+  "memAvailAfter": 21769,
+  "runnerRssMiB": 1941
+ },
+ "tools": [
+  {
+   "id": "quest",
+   "emptyRetried": false,
+   "followUp": null,
+   "expect": [
+    "journal_update"
+   ],
+   "called": [
+    "journal_update"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 8941.14378,
+   "firstWord": 9840.124813,
+   "total": 13640.681580000002,
+   "rounds": 2,
+   "narration": "Marta leans across the scarred wooden table, her fingers tracing a deep groove in the grain as she watches you. Outside, the rain continues its rhythmic drumming against the roof, mixing with the low hum of voices in the common room.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged woman, weary but kind innkeeper\">\"I'm glad to have the help. The village is... uneasy. It feels as though the shadows are growing longer every night. For finding Old Wendel and putting an end to these thefts, I can offer you twenty-five gold pieces. And, of course, you'll have a room and hot meals at the Bent Nail on the house for as long as you're in town.\"</npc>\n\nShe pauses, her eyes narrowing slightly as she watches your reaction, waiting to see if you'll push for more.\n\nDo you accept her offer of 25 gold, or do you try to negotiate a higher reward for the danger of the task?"
+  },
+  {
+   "id": "quest-2",
+   "emptyRetried": true,
+   "followUp": {
+    "ms": 4246.302695999999,
+    "called": true,
+    "quest": {
+     "title": "The Sheepfold Raiders",
+     "summary": "Track down and apprehend the thieves raiding the village sheepfolds.",
+     "objectives": [
+      "Locate the thieves' hideout",
+      "Recover the stolen livestock",
+      "Return the stolen goods to Reeve Odo"
+     ],
+     "giver": "Reeve Odo"
+    }
+   },
+   "expect": [
+    "journal_update"
+   ],
+   "called": [
+    "journal_update"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [
+    "journal_update"
+   ],
+   "rescued": 0,
+   "leaked": false,
+   "ttft": 1679.9875009999996,
+   "firstWord": 9400.995118000003,
+   "total": 17806.474020999998,
+   "rounds": 2,
+   "narration": "Reeve Odo’s face tightens, his brow furrowing beneath a weathered cap. He looks at your party, then back toward the shivering, empty sheepfold where the wool-heavy flock was meant to be safe. He lets out a heavy, frustrated sigh that seems to rattle in his chest.\n\n<npc name=\"Reeve Odo\" traits=\"middle-aged human man, brusque and weary\">\"Half up front? I’m a public servant, not a merchant. But... I see the desperation in your eyes, and the village is losing its livelihood. I can't give you gold from the public purse without a proper contract, but I can offer a gesture of good faith before the contract is sealed.\"</npc>\n\nHe reaches into a heavy leather pouch at his belt and pulls out a single, tarnished gold piece. He tosses it toward you, the coin spinning in the wet air before hitting the mud with a dull thud.\n\n<npc name=\"Reeve Odo\" traits=\"middle-aged human man, brusque and weary\">\"That’s the sign of a promise. If you bring me the culprits—or proof of their lair—you’ll get your half of the remaining coin, plus the bounty for the missing lanterns. Now, stop haggling and start moving. The rain is turning to sleet, and those thieves won't stay put for long.\"</npc>\n\nHe turns, his shoulders slumped, and begins to limp back toward the village square.\n\nThe rain picks up, turning the dirt path into a slick, muddy sludge. To the north, the trail leads toward the dense thickets of the old mill woods, where the low, mocking laughter of the thieves still seems to echo in the trees.\n\nDo you head toward the mill woods immediately, or do you take a moment to scout the perimeter of the sheepfold for tracks?"
+  }
+ ],
+ "rules": [],
+ "freeform": [],
+ "narration": [],
+ "latency": null,
+ "voice": null
+}

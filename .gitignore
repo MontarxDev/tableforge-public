@@ -1,0 +1,48 @@
+node_modules/
+dist/
+*.db
+*.db-journal
+.env
+.env.local
+.DS_Store
+coverage/
+*.log
+.vite/
+
+*.db
+*.db-*
+node_modules/
+
+# SRD build cache (PDFs, 5e-database clone, extraction output)
+.srd-cache/
+# Rules embedding cache (nomic-embed-text vectors)
+data/cache/
+
+# Art generation scratch (keep WebP outputs tracked)
+data/art/raw/
+data/uploads/*
+!data/uploads/.gitignore
+.art-review-*
+scripts/battlemap/raw/
+
+# Local backups (scripts/upgrade.sh, the host scheduler)
+/backups/
+
+# Capacitor / mobile
+packages/mobile/android/.gradle/
+packages/mobile/android/app/build/
+packages/mobile/android/build/
+packages/mobile/android/local.properties
+packages/mobile/android/app/src/main/assets/public/
+packages/mobile/ios/App/Pods/
+packages/mobile/ios/App/App/public/
+packages/mobile/node_modules/
+
+# Python bytecode
+__pycache__/
+*.pyc
+.run/
+
+# Symlinks (git worktrees often link node_modules)
+node_modules
+packages/*/node_modules

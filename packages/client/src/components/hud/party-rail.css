@@ -1,0 +1,99 @@
+.party-rail {
+  display: none;
+}
+@media (min-width: 900px) {
+  .table-stage .party-rail,
+  .ps-root.ps-stage .party-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    pointer-events: auto;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    height: 100%;
+  }
+}
+.party-rail-medallion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  width: 76px;
+  color: var(--tf-c-bone, #efe6d2);
+}
+.party-rail-art {
+  position: relative;
+  width: 64px;
+  height: 72px;
+  border-radius: 50% / 42%;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--tf-c-gold, #d4af5a) 55%, #2a2418);
+  background: #141018;
+  box-shadow: 0 0 0 1px #000, 0 6px 14px #0008;
+}
+.party-rail-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.party-rail-initial {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  font-family: var(--tf-font-display);
+  font-size: 1.4rem;
+  color: var(--tf-c-gold, #d4af5a);
+}
+.party-rail-art img[src=""],
+.party-rail-art img:not([src]) {
+  display: none;
+}
+.party-rail-name {
+  font-family: var(--tf-font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+.party-rail-hp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  width: 100%;
+}
+.party-rail-hp-bar {
+  width: 54px;
+  height: 5px;
+  border-radius: 99px;
+  background: #0008;
+  overflow: hidden;
+  border: 1px solid #0006;
+}
+.party-rail-hp-bar > span {
+  display: block;
+  height: 100%;
+  background: #3fae6a;
+}
+.party-rail-hp.tone-bloodied .party-rail-hp-bar > span { background: #d4af5a; }
+.party-rail-hp.tone-down .party-rail-hp-bar > span { background: #c0392b; }
+.party-rail-hp-text {
+  font-family: var(--tf-font-ui);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--tf-c-bone, #efe6d2);
+}
+.party-rail-medallion.is-mine .party-rail-art {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tf-c-gold, #d4af5a) 70%, transparent);
+}
+.party-rail-medallion.is-current .party-rail-art {
+  box-shadow: 0 0 0 3px var(--tf-c-gold, #d4af5a), 0 0 18px color-mix(in srgb, var(--tf-c-gold, #d4af5a) 55%, transparent);
+}
+.party-rail-medallion.is-down .party-rail-art { filter: grayscale(1); opacity: 0.7; }

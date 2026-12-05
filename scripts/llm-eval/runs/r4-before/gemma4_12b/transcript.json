@@ -1,0 +1,469 @@
+{
+ "model": "gemma4:12b",
+ "mem": {
+  "loadS": 3.2,
+  "sizeMiB": 1289,
+  "vramMiB": 1289,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 9346,
+   "total": 12227
+  },
+  "memAvailBefore": 22384,
+  "memAvailAfter": 21631,
+  "runnerRssMiB": 1945
+ },
+ "tools": [
+  {
+   "id": "attack",
+   "expect": [
+    "start_encounter",
+    "roll_dice"
+   ],
+   "called": [
+    "start_encounter",
+    "set_scene_mood",
+    "lookup_monster",
+    "roll_dice"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 4,
+   "validCalls": 4,
+   "rawValidCalls": 4,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 8611.523231,
+   "firstWord": 16840.19440399998,
+   "total": 20751.65632399998,
+   "rounds": 5,
+   "narration": "Your blade flashes in the dim light as you drive forward, aiming for the nearest goblin. The creature's yellow eyes widen in a momentary flash of panic before it heaves its spear toward you.\n\nThe goblin's strike is clumsy, but its spear tip finds a gap in your mail. A sharp sting pierces your side, and you feel the breath leave your lungs for a split second as the wood and iron bite deep.\n\nThe other two goblins are already circling, their jagged blades glinting as they prepare to strike. One begins to cackle, a wet, rattling sound that echoes off the damp cave walls.\n\nThe goblin you charged is reeling, its spear tip buried slightly in the sodden dirt. Do you press the attack, or do you pull back to parry the others?"
+  },
+  {
+   "id": "cast-heal",
+   "expect": [
+    "cast_spell"
+   ],
+   "called": [
+    "cast_spell",
+    "update_character_hp"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 2,
+   "validCalls": 2,
+   "rawValidCalls": 2,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 5404.436221999989,
+   "firstWord": 6493.297980000003,
+   "total": 11295.207728000009,
+   "rounds": 3,
+   "narration": "As you press your hands against Brann’s wounded side, a warm, golden radiance bleeds from your palms into his skin. The jagged gash on his shoulder knits together, the blood slowing and the raw flesh sealing as the divine energy takes hold. \n\nBrann lets out a long, shuddering breath, his posture relaxing slightly as the searing pain recedes. He looks up at you, his face pale but showing a flicker of gratitude.\n\nBrann stands a bit straighter, his breathing finally evening out. <npc name=\"Brann Holloway\" traits=\"low-voiced, weary cleric man\">\"Thank you... I felt my strength slipping for a moment there.\"</npc>\n\nThe rain continues to drum against the nearby trees, the sound muffled but constant. A low, guttural growl echoes from the shadows near the old mill—was that a goblin, or just the wind caught in the timber?\n\nDo you press on toward the mill, or do you call out into the dark?"
+  },
+  {
+   "id": "lockpick",
+   "expect": [
+    "roll_dice"
+   ],
+   "called": [
+    "lookup_rule",
+    "lookup_rule",
+    "lookup_rule",
+    "roll_dice"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 4,
+   "validCalls": 4,
+   "rawValidCalls": 4,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 480.58108399999037,
+   "firstWord": 6469.7720779999945,
+   "total": 10661.199578999993,
+   "rounds": 5,
+   "narration": "The iron-bound chest sits heavy on the floor, its dark metal grain slick with a thin layer of dust. You kneel before it, the metal of your thieves' tools clicking softly as you insert a tension wrench into the keyhole. Your hands are steady, but the mechanism feels stubborn—built to withstand more than just a casual thief's curiosity.\n\nAs you work the internal pins, they catch and grind with a dull, metallic protest. A faint *thunk* echoes from inside the lock, but the heavy lid remains motionless. You are just a hair's breadth away from success, yet the mechanism seems to have jammed against a deliberate internal obstruction.\n\nThe silence of the room feels heavier as your tools slide uselessly against the internal tumblers.\n\nDo you try to force the lock with more pressure, or do you look for another way to crack the seal?"
+  },
+  {
+   "id": "tavern",
+   "expect": [
+    "set_scene_mood",
+    "set_scene"
+   ],
+   "called": [
+    "set_scene",
+    "set_scene_mood"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 2,
+   "validCalls": 2,
+   "rawValidCalls": 1,
+   "coerced": [
+    {
+     "name": "set_scene",
+     "fixes": [
+      "description: inferred \"The Bent Nail, tavern\""
+     ]
+    }
+   ],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 5531.8296709999995,
+   "firstWord": 6274.900987000015,
+   "total": 11128.672968000013,
+   "rounds": 2,
+   "narration": "The heavy oak door groans on its hinges as it swings inward, cutting off the rhythmic patter of the autumn rain. A wave of warmth and the thick, savory scent of roasting mutton washes over you, mingling with the sharp tang of spilled ale and woodsmoke.\n\nThe interior of the Bent Nail is dim, lit by flickering wall sconces that cast long, dancing shadows across the timber beams. A few locals sit huddled at tables, their faces obscured by the gloom, and the low hum of conversation provides a constant backdrop to the crackle of the hearth. Behind the bar, a woman with a weary but welcoming face is wiping down a mug.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged woman, brisk barkeep\">\"Welcome in, travelers. You're just in time for a dry seat. The rain isn't letting up anytime soon.\"</npc>\n\nShe gestures with her chin toward a cluster of empty chairs near the fire. \n\nDo you approach her, or take a seat and scan the room?"
+  },
+  {
+   "id": "long-rest",
+   "expect": [
+    "take_rest"
+   ],
+   "called": [
+    "take_rest"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 435.2404019999958,
+   "firstWord": 875.0496969999949,
+   "total": 4947.757743999988,
+   "rounds": 2,
+   "narration": "The heavy timber door of the mill groans as the bar is slammed into place, sealing out the damp night air. You spend the hours in the flickering warmth of a small fire, your bodies heavy with exhaustion as the deep, restorative sleep of a long rest pulls you under.\n\nWhen you emerge, the morning light is grey and thin, filtering through the cracks in the stonework. The village of Brindle Ford is beginning to stir, and the heavy silence of the mill is broken only by the rhythmic drip of condensation from the rafters. You are refreshed, your spirits bolstered, and your supplies intact.\n\nThe watch remains posted, their eyes scanning the perimeter for any sign of movement from the village or the woods.\n\nA crow caws sharply from a nearby beam, its metallic cry echoing through the rafters. The day is yours—how do you wish to proceed?"
+  },
+  {
+   "id": "rules-q",
+   "expect": [
+    "lookup_rule",
+    "lookup_character_option"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 330.0737059999956,
+   "firstWord": 406.2421289999911,
+   "total": 2261.4314279999962,
+   "rounds": 1,
+   "narration": "The **Prone** condition means you can't stand up, crouch, or lie down on your own. While you are prone, your movement speed is halved, and you have disadvantage on melee weapon attacks. However, you have advantage on Strength (Athletics) checks made to escape a grapple.\n\n[SRD 5.2.1 — Conditions]"
+  },
+  {
+   "id": "damage",
+   "expect": [
+    "update_character_hp",
+    "apply_damage"
+   ],
+   "called": [
+    "apply_damage"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 630.6259169999976,
+   "firstWord": 1145.9769289999967,
+   "total": 4875.7772479999985,
+   "rounds": 2,
+   "narration": "The blade bites deep, a jagged line of red blossoming across your shoulder as the force of the blow sends you reeling backward. You collide with the side of the heavy wooden cart, the timber groaning under your weight as you slump against it, gasping for air. The copper tang of blood hits your tongue, and for a moment, the world tilts and swims before the ringing in your ears settles into a dull thrum. \n\nAcross the muddy path, the goblin sneers, its yellowed teeth bared as it resets its stance, the scimitar catching the dim light.\n\nThe rain continues to fall, slicking the ground and making every footing precarious. Do you brace yourself behind the cart's cover, or do you call out to your companions for aid?"
+  },
+  {
+   "id": "shove",
+   "expect": [
+    "roll_dice",
+    "apply_condition",
+    "start_encounter"
+   ],
+   "called": [
+    "lookup_rule",
+    "roll_dice"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 2,
+   "validCalls": 2,
+   "rawValidCalls": 2,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 549.35628800001,
+   "firstWord": 2212.7273640000203,
+   "total": 6455.661297000013,
+   "rounds": 3,
+   "narration": "You plant your feet against the damp timber of the bridge, bracing your weight as you lunge forward. Your hands strike the bandit's chest with a heavy thud, and with a grunt of effort, you heave against his center of gravity. \n\nThe bandit stumbles backward, his feet skidding on the slick wood before he hits the ground with a muffled thud, sprawling into a heap. He lies there, sprawled on his back, his face twisted in a grimace of surprise.\n\nThe wood of the bridge groans under the shift in weight, and the only sound for a moment is the steady rhythm of the rain hitting the river below.\n\nThe bandit's comrade, only a few feet away, looks at his fallen friend and then back at you, his eyes wide with a mixture of fear and growing rage. Do you prepare for another strike, or do you call out to him before they move again?"
+  },
+  {
+   "id": "quest",
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 368.42321400000947,
+   "firstWord": 443.04781899999944,
+   "total": 5385.210090000008,
+   "rounds": 1,
+   "narration": "Marta leans over the scarred wooden counter, her weary face illuminated by the flickering light of the few remaining candles in the Bent Nail. She reaches into a small pouch at her belt and pulls out a heavy, clinking coin.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged woman, weary but kind innkeeper\">\"Twenty-five gold pieces, to be split among you. That's a fair price for a man's life and the safety of our village. Bring Old Wendel home, and you'll have your reward.\"</npc>\n\nShe sighs, her eyes drifting toward the darkened window where the rain continues to lash against the glass. \n\nThe rain outside has turned the dirt road into a slurry of mud and slush. You can see the looming silhouette of Chapel Hill in the distance, its jagged peak partially obscured by the grey mist and the falling autumn rain. \n\nThe tavern is nearly empty, save for the low murmur of a few patrons in the corner who seem more interested in their ale than the village's troubles. Beyond the heavy oak door, the air smells of wet earth and spent woodsmoke.\n\nWhat do you do?"
+  },
+  {
+   "id": "loot",
+   "expect": [
+    "award_loot",
+    "roll_dice"
+   ],
+   "called": [
+    "award_loot"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 626.0859000000055,
+   "firstWord": 1166.8282739999995,
+   "total": 5976.314385999984,
+   "rounds": 2,
+   "narration": "The last of the bandits falls, their breathing rattling in their chests before finally ceasing. The silence that follows is heavy, broken only by the dripping of rain from the nearby trees and the distant, rhythmic hum of the forest. \n\nYou sift through the remains of the makeshift camp. Amidst the discarded furs and rusted scraps of iron, you find a small, leather-wrapped bundle. Inside, tucked away from the prying eyes of a casual passerby, lies a gleaming silvered dagger and a single, delicately corked vial of shimmering crimson liquid—a potion of healing. \n\nNearby, a small pouch spills its contents: a handful of copper and silver coins, clearly scavenged treasures from local travelers.\n\nThe bodies are cooling in the damp air, but the task of securing these spoils is nearly complete.\n\nThe woods are quiet for now, but do you want to keep searching the dense undergrowth beyond the camp, or is it time to move on toward the cave?"
+  },
+  {
+   "id": "shop",
+   "expect": [
+    "open_shop"
+   ],
+   "called": [
+    "open_shop"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 0,
+   "coerced": [
+    {
+     "name": "open_shop",
+     "fixes": [
+      "type: inferred \"blacksmith\""
+     ]
+    }
+   ],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 1257.1292569999932,
+   "firstWord": 1782.675150999974,
+   "total": 7413.330367999995,
+   "rounds": 2,
+   "narration": "The heavy thud of a hammer against an anvil provides a rhythmic heartbeat to the village's outskirts. You find Ironstep's Forge, where the air is thick with the metallic tang of heated iron and the orange glow of the furnace illuminates a row of sturdy-looking equipment.\n\nHaldan, a stout dwarf with soot-stained hands and a beard singed by stray sparks, wipes his brow with a grime-slicked cloth as you approach.\n\n<npc name=\"Haldan Ironstep\" traits=\"stout dwarf man, soot-stained hands, gruff but fair\">\"Right then. You look like you're lookin' to gear up. I've got some sturdy shields ready for the road, and I'm always lookin' to take some scrap off your hands—though that dagger of yours looks like it's seen better days.\"</npc>\n\nHe motions toward a rack of polished wooden and iron-rimmed shields. He's offering 10 gold pieces for a shield, and he'll take your rusty dagger for half the price of a new one—though he'll likely grumble about the \"pitted mess\" of its blade.\n\nDo you want to strike a bargain for the shield, or perhaps see if you can haggle him down for a better price on the dagger?"
+  },
+  {
+   "id": "npc",
+   "expect": [
+    "introduce_npc"
+   ],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 318.3677080000052,
+   "firstWord": 391.1606619999802,
+   "total": 5433.656339000008,
+   "rounds": 1,
+   "narration": "The stranger remains motionless, her face obscured by the deep shadows of her cloak. The firelight dances across the jagged edges of her hood, casting a flickering glow on her hands—pale and steady. She doesn't move to stand, but her presence feels heavy in the small, dimly lit space of the inn's common room.\n\nThe crackle of the logs is the only sound between you for a heartbeat before she speaks. Her voice is low, raspy, and carries a weary cadence.\n\n<npc name=\"The hooded stranger\" traits=\"mysterious woman, middle-aged, weary\">\"Names are for those who wish to be found, traveler. As for my business... let's just say the shadows in this valley have grown long, and I prefer to keep my footing in the grey.\"</npc>\n\nShe leans slightly forward, and you catch a faint scent of pine resin and old leather.\n\nNearby, Marta watches from the bar, her hand hovering near a keg. She looks tense.\n\nDo you press her for more details, or do you turn your attention to the bustling warmth of the tavern?"
+  },
+  {
+   "id": "deed",
+   "expect": [
+    "record_deed"
+   ],
+   "called": [
+    "record_deed",
+    "set_scene_mood"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 2,
+   "validCalls": 2,
+   "rawValidCalls": 2,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 2353.5171090000076,
+   "firstWord": 3643.9590510000126,
+   "total": 14054.844615000009,
+   "rounds": 3,
+   "narration": "The heavy iron shackles clink as you lead the wretched, shivering goblins into the heart of Brindle Ford. Villagers emerge from their homes like moths to a flame, their faces illuminated by the flickering warmth of the returned candles. \n\nThe stolen wax pillars and brass lanterns, now reclaimed, are piled in the center of the square. You heave them forward into the arms of Reeve Odo. The man’s mouth hangs open for a moment, his stern features collapsing into a look of sheer, stunned relief. \n\n<npc name=\"Reeve Odo\" traits=\"middle-aged man, stern and authoritative\">\"By the gods... you actually did it. You brought our light back.\"</npc>\n\nHe turns to the crowd, his voice booming. \"Behold! The shadows have been pushed back by the courage of these travelers! Let it be known that the thieves were caught and delivered to our justice!\"\n\nA roar of approval erupts from the crowd—a sea of cheering voices and clapping hands. The goblins, terrified by the sheer volume of the human's roar, cower in their chains, whimpering in their throats. You stand before the village, a trio of heroes bathed in the very light you fought to restore.\n\nThe villagers begin to press forward, some offering nods of deep respect, others reaching out to touch your gear or offer a shared toast of cider.\n\nReeve Odo looks back at you, his expression softening with genuine gratitude. <npc name=\"Reeve Odo\" traits=\"middle-aged man, stern and authoritative\">\"I cannot pay you in gold while the village is still reeling, but I will ensure your names are spoken with honor here forever. And for that... I believe a hearty feast and a warm bed at the Bent Nail are the least we can offer.\"</npc>\n\nThe roar of the crowd settles into a hum of grateful chatter. A young girl stands at the front, eyes wide, looking at your weapons.\n\nDo you take the Reeve's praise as given, or do you search the crowd for the specific reward promised to the one who brought Wendel home?"
+  },
+  {
+   "id": "creative-spell",
+   "expect": [
+    "rule_spell_use"
+   ],
+   "called": [
+    "rule_spell_use"
+   ],
+   "hit": true,
+   "hitValid": true,
+   "calls": 1,
+   "validCalls": 1,
+   "rawValidCalls": 1,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 1414.3227569999872,
+   "firstWord": 1923.399042999983,
+   "total": 6681.744183999981,
+   "rounds": 2,
+   "narration": "Wren weaves a subtle thread of magic into the pot, and the rich, savory aroma of the reeve's stew instantly curdles into something foul. As the man takes a spoonful, his face contorts; the broth now tastes of bitter soot and dry, calcified ash. He nearly chokes, his eyes bulging in indignation.\n\n<npc name=\"Reeve Odo\" traits=\"human man, short-tempered and impatient\">\"Filth! This is an insult to my station!\"</npc>\n\nHe slams his spoon down, the wooden handle clattering against the table, and stands so abruptly his chair skids backward. He doesn't wait for a response. He whirls around and storms out of the Bent Nail, the heavy oak door banging against the wall in his wake.\n\nThe tavern falls into a sudden, expectant silence. Marta watches the door, then turns her gaze back toward your table, a flicker of amusement dancing in her eyes.\n\nThe heavy door settles into its frame; the tavern is quiet—do you speak now, or wait for Marta's reaction?"
+  }
+ ],
+ "rules": [],
+ "freeform": [],
+ "narration": [
+  {
+   "id": "arrival",
+   "expect": [],
+   "called": [
+    "set_scene",
+    "set_scene_mood"
+   ],
+   "hit": false,
+   "hitValid": false,
+   "calls": 2,
+   "validCalls": 2,
+   "rawValidCalls": 2,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 1704.4844559999765,
+   "firstWord": 3221.9560560000245,
+   "total": 8777.001973000006,
+   "rounds": 3,
+   "narration": "The wind bites at your faces as you stand upon the crest of Chapel Hill. Below, the village of Brindle Ford is bathed in the bruised shadows of early autumn. Most of the streetlamps are dark—stolen, as you've been told—leaving only a few sputtering lanterns to provide a meager, flickering defense against the night.\n\nIn the distance, the silhouette of the old mill stands like a jagged tooth against the horizon, and a faint, rhythmic thrum of goblin laughter drifts up the slope, echoing off the rocky faces of the hill. The silence of the surrounding woods feels heavy, broken only by the steady patter of rain on your cloaks.\n\nA trail of disrupted earth and trampled grass leads away from the village toward a cluster of limestone outcroppings further up the ridge.\n\nIlsa, you feel the weight of your sword hilt against your hip. Brann, the air here feels thick with a strange, unsettling stillness. Wren, the shadows seem to stretch and writhe just a bit faster than they should.\n\nThe path ahead is muddy and slick; do you choose to follow the visible trail toward the outcroppings or try to navigate the heavier brush to stay unseen?"
+  },
+  {
+   "id": "crit",
+   "expect": [],
+   "called": [
+    "apply_damage",
+    "end_encounter",
+    "award_xp"
+   ],
+   "hit": false,
+   "hitValid": false,
+   "calls": 3,
+   "validCalls": 3,
+   "rawValidCalls": 3,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 708.4728330000071,
+   "firstWord": 3715.9516329999897,
+   "total": 7967.1005239999795,
+   "rounds": 4,
+   "narration": "The heavy steel of your blade whistles through the air. With a resounding *thwack*, the overhead swing connects true, driven by your full strength. Grizznak’s eyes go wide as the force of the blow buckles his spine, sending him crashing into the stone floor. He lets out a choked gasp before falling still, the life fleeing his body.\n\nAround the cave, the remaining goblins freeze. The sudden, violent silence is broken only by the frantic scraping of claws on stone as they break into a panicked retreat, fleeing into the deeper recesses of the cavern.\n\nYou stand over the fallen leader, your chest heaving, the adrenaline of the fight still humming in your veins as the cavern settles into a heavy, watchful quiet.\n\nThe cave floor is littered with broken pottery and the lingering scent of damp earth and musk. Do you search the bodies for supplies, or head deeper into the tunnels to finish what remains?"
+  },
+  {
+   "id": "social",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "hitValid": false,
+   "calls": 0,
+   "validCalls": 0,
+   "rawValidCalls": 0,
+   "coerced": [],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 400.1798600000038,
+   "firstWord": 473.1014530000102,
+   "total": 5032.22091199999,
+   "rounds": 1,
+   "narration": "Marta's weathered hands move with practiced grace, catching the silver and tucking it into a pouch at her belt. She leans forward, her shadow stretching across the scarred wood of the bar, and lowers her voice until it's barely a whisper over the low hum of the tavern's evening crowd.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged woman, husky but kind voice\">\"Keep your voice down, traveler. It's a sensitive matter. Most of the oil we sell goes to the villagers' own lanterns, but lately... there's been a few orders for larger quantities. A man, rough-looking, came by twice last week. Claimed he was helping a relative set up a workshop out toward the old mill. He didn't mention a name, just paid in heavy coin.\"</npc>\n\nOutside, the rain begins to lash against the windowpanes with renewed strength.\n\nDoes the mention of the old mill give you pause, or do you want more details on this man’s appearance?"
+  },
+  {
+   "id": "dread",
+   "expect": [],
+   "called": [
+    "set_scene",
+    "set_scene_mood"
+   ],
+   "hit": false,
+   "hitValid": false,
+   "calls": 2,
+   "validCalls": 2,
+   "rawValidCalls": 1,
+   "coerced": [
+    {
+     "name": "set_scene",
+     "fixes": [
+      "description: inferred \"The Flooded Crypt, eerie\""
+     ]
+    }
+   ],
+   "invalid": [],
+   "blocked": [],
+   "leaked": false,
+   "ttft": 719.6880129999772,
+   "firstWord": 1787.235240000009,
+   "total": 5778.832553999993,
+   "rounds": 2,
+   "narration": "The air here is thick with the cloyingly sweet scent of stagnant water and ancient dust. As you descend, your boots sink into a layer of slick, grey silt, and the only sound is the rhythmic *drip... drip...* of moisture falling from the cracked vaulted ceiling. \n\nThe water reaches your knees, frigid and heavy against your legs, concealing the floor beneath. Ahead, the crypt stretches into a suffocating gloom, where the shadows seem to cling to the crumbling sarcophagi like velvet. Your torch flickers, casting long, dancing shapes against the weeping stone walls.\n\nA low, rhythmic humming—almost like a vibration in your teeth—echoes from deeper within the gloom.\n\nThe water ripples slightly in front of you, though nothing seems to be moving. Do you press deeper into the gloom, or do you pause to listen to the source of the hum?"
+  }
+ ],
+ "latency": null,
+ "voice": null
+}

@@ -1,0 +1,17 @@
+{
+  "theme_id": "parchment-candles",
+  "display_name": "Parchment & Candles",
+  "prompt_skin": "Warm tavern narrator; sensory, concise.",
+  "css_tokens": {
+    "--tf-bg": "#1a1410",
+    "--tf-ink": "#f4e4c1",
+    "--tf-accent": "#b8541f",
+    "--tf-on-accent": "#fff8f0",
+    "--tf-accent-text": "#e07a45",
+    "--tf-panel": "#2a2118",
+    "--tf-muted": "#bfa37e",
+    "--tf-bg-image": "url(/api/art/textures/parchment.webp)",
+    "--tf-bg-overlay": "linear-gradient(180deg, rgba(26,20,16,0.72), rgba(26,20,16,0.88))",
+    "--tf-panel-texture": "url(/api/art/textures/leather-panel.webp)"
+  }
+}

@@ -1,0 +1,997 @@
+{
+  "version": 1,
+  "style": "tableforge-painted-outline-locked-2026-11-14",
+  "icons": {
+    "attack": {
+      "slug": "attack",
+      "name": "Attack",
+      "category": "actions",
+      "ids": [
+        "attack",
+        "main-hand-attack",
+        "Attack",
+        "Main Hand Attack"
+      ],
+      "href64": "/icons/generated/64/actions/attack.png",
+      "href128": "/icons/generated/128/actions/attack.png"
+    },
+    "dash": {
+      "slug": "dash",
+      "name": "Dash",
+      "category": "actions",
+      "ids": [
+        "dash",
+        "Dash"
+      ],
+      "href64": "/icons/generated/64/actions/dash.png",
+      "href128": "/icons/generated/128/actions/dash.png"
+    },
+    "shove": {
+      "slug": "shove",
+      "name": "Shove",
+      "category": "actions",
+      "ids": [
+        "shove",
+        "Shove"
+      ],
+      "href64": "/icons/generated/64/actions/shove.png",
+      "href128": "/icons/generated/128/actions/shove.png"
+    },
+    "help": {
+      "slug": "help",
+      "name": "Help",
+      "category": "actions",
+      "ids": [
+        "help",
+        "Help"
+      ],
+      "href64": "/icons/generated/64/actions/help.png",
+      "href128": "/icons/generated/128/actions/help.png"
+    },
+    "jump": {
+      "slug": "jump",
+      "name": "Jump",
+      "category": "actions",
+      "ids": [
+        "jump",
+        "Jump"
+      ],
+      "href64": "/icons/generated/64/actions/jump.png",
+      "href128": "/icons/generated/128/actions/jump.png"
+    },
+    "disengage": {
+      "slug": "disengage",
+      "name": "Disengage",
+      "category": "actions",
+      "ids": [
+        "disengage",
+        "Disengage"
+      ],
+      "href64": "/icons/generated/64/actions/disengage.png",
+      "href128": "/icons/generated/128/actions/disengage.png"
+    },
+    "dodge": {
+      "slug": "dodge",
+      "name": "Dodge",
+      "category": "actions",
+      "ids": [
+        "dodge",
+        "Dodge"
+      ],
+      "href64": "/icons/generated/64/actions/dodge.png",
+      "href128": "/icons/generated/128/actions/dodge.png"
+    },
+    "hide": {
+      "slug": "hide",
+      "name": "Hide",
+      "category": "actions",
+      "ids": [
+        "hide",
+        "Hide"
+      ],
+      "href64": "/icons/generated/64/actions/hide.png",
+      "href128": "/icons/generated/128/actions/hide.png"
+    },
+    "throw": {
+      "slug": "throw",
+      "name": "Throw",
+      "category": "actions",
+      "ids": [
+        "throw",
+        "Throw"
+      ],
+      "href64": "/icons/generated/64/actions/throw.png",
+      "href128": "/icons/generated/128/actions/throw.png"
+    },
+    "unarmed-strike": {
+      "slug": "unarmed-strike",
+      "name": "Unarmed Strike",
+      "category": "actions",
+      "ids": [
+        "unarmed-strike",
+        "Unarmed Strike",
+        "unarmed"
+      ],
+      "href64": "/icons/generated/64/actions/unarmed-strike.png",
+      "href128": "/icons/generated/128/actions/unarmed-strike.png"
+    },
+    "move": {
+      "slug": "move",
+      "name": "Move",
+      "category": "actions",
+      "ids": [
+        "move",
+        "Move"
+      ],
+      "href64": "/icons/generated/64/actions/move.png",
+      "href128": "/icons/generated/128/actions/move.png"
+    },
+    "ready": {
+      "slug": "ready",
+      "name": "Ready",
+      "category": "actions",
+      "ids": [
+        "ready",
+        "Ready",
+        "Ready Action"
+      ],
+      "href64": "/icons/generated/64/actions/ready.png",
+      "href128": "/icons/generated/128/actions/ready.png"
+    },
+    "search": {
+      "slug": "search",
+      "name": "Search",
+      "category": "actions",
+      "ids": [
+        "search",
+        "Search"
+      ],
+      "href64": "/icons/generated/64/actions/search.png",
+      "href128": "/icons/generated/128/actions/search.png"
+    },
+    "dip": {
+      "slug": "dip",
+      "name": "Dip",
+      "category": "actions",
+      "ids": [
+        "dip",
+        "Dip"
+      ],
+      "href64": "/icons/generated/64/actions/dip.png",
+      "href128": "/icons/generated/128/actions/dip.png"
+    },
+    "ranged-attack": {
+      "slug": "ranged-attack",
+      "name": "Ranged Attack",
+      "category": "actions",
+      "ids": [
+        "ranged-attack",
+        "Ranged Attack",
+        "ranged"
+      ],
+      "href64": "/icons/generated/64/actions/ranged-attack.png",
+      "href128": "/icons/generated/128/actions/ranged-attack.png"
+    },
+    "use-object": {
+      "slug": "use-object",
+      "name": "Use an Object",
+      "category": "actions",
+      "ids": [
+        "use-object",
+        "use-an-object",
+        "interact",
+        "Use an Object",
+        "Interact"
+      ],
+      "href64": "/icons/generated/64/actions/use-object.png",
+      "href128": "/icons/generated/128/actions/use-object.png"
+    },
+    "grapple": {
+      "slug": "grapple",
+      "name": "Grapple",
+      "category": "actions",
+      "ids": [
+        "grapple",
+        "Grapple"
+      ],
+      "href64": "/icons/generated/64/actions/grapple.png",
+      "href128": "/icons/generated/128/actions/grapple.png"
+    },
+    "escape-grapple": {
+      "slug": "escape-grapple",
+      "name": "Escape a Grapple",
+      "category": "actions",
+      "ids": [
+        "escape-grapple",
+        "escape",
+        "Escape a Grapple"
+      ],
+      "href64": "/icons/generated/64/actions/escape-grapple.png",
+      "href128": "/icons/generated/128/actions/escape-grapple.png"
+    },
+    "opportunity-attack": {
+      "slug": "opportunity-attack",
+      "name": "Opportunity Attack",
+      "category": "actions",
+      "ids": [
+        "opportunity-attack",
+        "Opportunity Attack"
+      ],
+      "href64": "/icons/generated/64/actions/opportunity-attack.png",
+      "href128": "/icons/generated/128/actions/opportunity-attack.png"
+    },
+    "improvised-attack": {
+      "slug": "improvised-attack",
+      "name": "Improvised Melee Attack",
+      "category": "actions",
+      "ids": [
+        "improvised-attack",
+        "improvised-melee",
+        "Improvised Melee Attack"
+      ],
+      "href64": "/icons/generated/64/actions/improvised-attack.png",
+      "href128": "/icons/generated/128/actions/improvised-attack.png"
+    },
+    "off-hand-attack": {
+      "slug": "off-hand-attack",
+      "name": "Off-Hand Attack",
+      "category": "actions",
+      "ids": [
+        "off-hand-attack",
+        "off-hand",
+        "Off-Hand Attack",
+        "two-weapon"
+      ],
+      "href64": "/icons/generated/64/actions/off-hand-attack.png",
+      "href128": "/icons/generated/128/actions/off-hand-attack.png"
+    },
+    "short-rest": {
+      "slug": "short-rest",
+      "name": "Short Rest",
+      "category": "actions",
+      "ids": [
+        "short-rest",
+        "Short Rest"
+      ],
+      "href64": "/icons/generated/64/actions/short-rest.png",
+      "href128": "/icons/generated/128/actions/short-rest.png"
+    },
+    "long-rest": {
+      "slug": "long-rest",
+      "name": "Long Rest",
+      "category": "actions",
+      "ids": [
+        "long-rest",
+        "Long Rest"
+      ],
+      "href64": "/icons/generated/64/actions/long-rest.png",
+      "href128": "/icons/generated/128/actions/long-rest.png"
+    },
+    "inventory": {
+      "slug": "inventory",
+      "name": "Inventory",
+      "category": "actions",
+      "ids": [
+        "inventory",
+        "Inventory"
+      ],
+      "href64": "/icons/generated/64/actions/inventory.png",
+      "href128": "/icons/generated/128/actions/inventory.png"
+    },
+    "end-turn": {
+      "slug": "end-turn",
+      "name": "End Turn",
+      "category": "actions",
+      "ids": [
+        "end-turn",
+        "End Turn"
+      ],
+      "href64": "/icons/generated/64/actions/end-turn.png",
+      "href128": "/icons/generated/128/actions/end-turn.png"
+    },
+    "cast-spell": {
+      "slug": "cast-spell",
+      "name": "Cast a Spell",
+      "category": "actions",
+      "ids": [
+        "cast-spell",
+        "Cast a Spell",
+        "cast"
+      ],
+      "href64": "/icons/generated/64/actions/cast-spell.png",
+      "href128": "/icons/generated/128/actions/cast-spell.png"
+    },
+    "stabilize": {
+      "slug": "stabilize",
+      "name": "Stabilize",
+      "category": "actions",
+      "ids": [
+        "stabilize",
+        "Stabilize"
+      ],
+      "href64": "/icons/generated/64/actions/stabilize.png",
+      "href128": "/icons/generated/128/actions/stabilize.png"
+    },
+    "drink-potion": {
+      "slug": "drink-potion",
+      "name": "Drink a Potion",
+      "category": "actions",
+      "ids": [
+        "drink-potion",
+        "use-consumable",
+        "Drink a Potion"
+      ],
+      "href64": "/icons/generated/64/actions/drink-potion.png",
+      "href128": "/icons/generated/128/actions/drink-potion.png"
+    },
+    "stand-from-prone": {
+      "slug": "stand-from-prone",
+      "name": "Stand from Prone",
+      "category": "actions",
+      "ids": [
+        "stand-from-prone",
+        "stand",
+        "Stand from Prone"
+      ],
+      "href64": "/icons/generated/64/actions/stand-from-prone.png",
+      "href128": "/icons/generated/128/actions/stand-from-prone.png"
+    },
+    "climb": {
+      "slug": "climb",
+      "name": "Climb",
+      "category": "actions",
+      "ids": [
+        "climb",
+        "Climb"
+      ],
+      "href64": "/icons/generated/64/actions/climb.png",
+      "href128": "/icons/generated/128/actions/climb.png"
+    },
+    "off-hand-ranged": {
+      "slug": "off-hand-ranged",
+      "name": "Off-Hand Ranged Attack",
+      "category": "actions",
+      "ids": [
+        "off-hand-ranged",
+        "Off-Hand Ranged Attack"
+      ],
+      "href64": "/icons/generated/64/actions/off-hand-ranged.png",
+      "href128": "/icons/generated/128/actions/off-hand-ranged.png"
+    },
+    "hold-turn": {
+      "slug": "hold-turn",
+      "name": "Hold Turn",
+      "category": "actions",
+      "ids": [
+        "hold-turn",
+        "delay-turn",
+        "Hold Turn",
+        "Delayed Turn"
+      ],
+      "href64": "/icons/generated/64/actions/hold-turn.png",
+      "href128": "/icons/generated/128/actions/hold-turn.png"
+    },
+    "swim": {
+      "slug": "swim",
+      "name": "Swim",
+      "category": "actions",
+      "ids": [
+        "swim",
+        "Swim"
+      ],
+      "href64": "/icons/generated/64/actions/swim.png",
+      "href128": "/icons/generated/128/actions/swim.png"
+    },
+    "crawl": {
+      "slug": "crawl",
+      "name": "Crawl",
+      "category": "actions",
+      "ids": [
+        "crawl",
+        "Crawl"
+      ],
+      "href64": "/icons/generated/64/actions/crawl.png",
+      "href128": "/icons/generated/128/actions/crawl.png"
+    },
+    "drop-prone": {
+      "slug": "drop-prone",
+      "name": "Drop Prone",
+      "category": "actions",
+      "ids": [
+        "drop-prone",
+        "Drop Prone"
+      ],
+      "href64": "/icons/generated/64/actions/drop-prone.png",
+      "href128": "/icons/generated/128/actions/drop-prone.png"
+    },
+    "rage": {
+      "slug": "rage",
+      "name": "Rage",
+      "category": "features",
+      "ids": [
+        "rage",
+        "Rage"
+      ],
+      "href64": "/icons/generated/64/features/rage.png",
+      "href128": "/icons/generated/128/features/rage.png"
+    },
+    "second-wind": {
+      "slug": "second-wind",
+      "name": "Second Wind",
+      "category": "features",
+      "ids": [
+        "second-wind",
+        "Second Wind"
+      ],
+      "href64": "/icons/generated/64/features/second-wind.png",
+      "href128": "/icons/generated/128/features/second-wind.png"
+    },
+    "bardic-inspiration": {
+      "slug": "bardic-inspiration",
+      "name": "Bardic Inspiration",
+      "category": "features",
+      "ids": [
+        "bardic-inspiration",
+        "Bardic Inspiration"
+      ],
+      "href64": "/icons/generated/64/features/bardic-inspiration.png",
+      "href128": "/icons/generated/128/features/bardic-inspiration.png"
+    },
+    "lay-on-hands": {
+      "slug": "lay-on-hands",
+      "name": "Lay on Hands",
+      "category": "features",
+      "ids": [
+        "lay-on-hands",
+        "Lay on Hands"
+      ],
+      "href64": "/icons/generated/64/features/lay-on-hands.png",
+      "href128": "/icons/generated/128/features/lay-on-hands.png"
+    },
+    "divine-smite": {
+      "slug": "divine-smite",
+      "name": "Divine Smite",
+      "category": "features",
+      "ids": [
+        "divine-smite",
+        "Divine Smite"
+      ],
+      "href64": "/icons/generated/64/features/divine-smite.png",
+      "href128": "/icons/generated/128/features/divine-smite.png"
+    },
+    "flurry-of-blows": {
+      "slug": "flurry-of-blows",
+      "name": "Flurry of Blows",
+      "category": "features",
+      "ids": [
+        "flurry-of-blows",
+        "Flurry of Blows",
+        "flurry",
+        "ki-flurry"
+      ],
+      "href64": "/icons/generated/64/features/flurry-of-blows.png",
+      "href128": "/icons/generated/128/features/flurry-of-blows.png"
+    },
+    "action-surge": {
+      "slug": "action-surge",
+      "name": "Action Surge",
+      "category": "features",
+      "ids": [
+        "action-surge",
+        "Action Surge"
+      ],
+      "href64": "/icons/generated/64/features/action-surge.png",
+      "href128": "/icons/generated/128/features/action-surge.png"
+    },
+    "sneak-attack": {
+      "slug": "sneak-attack",
+      "name": "Sneak Attack",
+      "category": "features",
+      "ids": [
+        "sneak-attack",
+        "Sneak Attack",
+        "sneak-attack-melee",
+        "sneak-attack-ranged"
+      ],
+      "href64": "/icons/generated/64/features/sneak-attack.png",
+      "href128": "/icons/generated/128/features/sneak-attack.png"
+    },
+    "wild-shape": {
+      "slug": "wild-shape",
+      "name": "Wild Shape",
+      "category": "features",
+      "ids": [
+        "wild-shape",
+        "Wild Shape",
+        "combat-wild-shape"
+      ],
+      "href64": "/icons/generated/64/features/wild-shape.png",
+      "href128": "/icons/generated/128/features/wild-shape.png"
+    },
+    "channel-divinity": {
+      "slug": "channel-divinity",
+      "name": "Channel Divinity",
+      "category": "features",
+      "ids": [
+        "channel-divinity",
+        "Channel Divinity"
+      ],
+      "href64": "/icons/generated/64/features/channel-divinity.png",
+      "href128": "/icons/generated/128/features/channel-divinity.png"
+    },
+    "cunning-action": {
+      "slug": "cunning-action",
+      "name": "Cunning Action",
+      "category": "features",
+      "ids": [
+        "cunning-action",
+        "Cunning Action"
+      ],
+      "href64": "/icons/generated/64/features/cunning-action.png",
+      "href128": "/icons/generated/128/features/cunning-action.png"
+    },
+    "stunning-strike": {
+      "slug": "stunning-strike",
+      "name": "Stunning Strike",
+      "category": "features",
+      "ids": [
+        "stunning-strike",
+        "Stunning Strike"
+      ],
+      "href64": "/icons/generated/64/features/stunning-strike.png",
+      "href128": "/icons/generated/128/features/stunning-strike.png"
+    },
+    "reckless-attack": {
+      "slug": "reckless-attack",
+      "name": "Reckless Attack",
+      "category": "features",
+      "ids": [
+        "reckless-attack",
+        "Reckless Attack"
+      ],
+      "href64": "/icons/generated/64/features/reckless-attack.png",
+      "href128": "/icons/generated/128/features/reckless-attack.png"
+    },
+    "frenzy": {
+      "slug": "frenzy",
+      "name": "Frenzy",
+      "category": "features",
+      "ids": [
+        "frenzy",
+        "Frenzy"
+      ],
+      "href64": "/icons/generated/64/features/frenzy.png",
+      "href128": "/icons/generated/128/features/frenzy.png"
+    },
+    "patient-defense": {
+      "slug": "patient-defense",
+      "name": "Patient Defense",
+      "category": "features",
+      "ids": [
+        "patient-defense",
+        "Patient Defense"
+      ],
+      "href64": "/icons/generated/64/features/patient-defense.png",
+      "href128": "/icons/generated/128/features/patient-defense.png"
+    },
+    "step-of-the-wind": {
+      "slug": "step-of-the-wind",
+      "name": "Step of the Wind",
+      "category": "features",
+      "ids": [
+        "step-of-the-wind",
+        "Step of the Wind"
+      ],
+      "href64": "/icons/generated/64/features/step-of-the-wind.png",
+      "href128": "/icons/generated/128/features/step-of-the-wind.png"
+    },
+    "indomitable": {
+      "slug": "indomitable",
+      "name": "Indomitable",
+      "category": "features",
+      "ids": [
+        "indomitable",
+        "Indomitable"
+      ],
+      "href64": "/icons/generated/64/features/indomitable.png",
+      "href128": "/icons/generated/128/features/indomitable.png"
+    },
+    "slow-fall": {
+      "slug": "slow-fall",
+      "name": "Slow Fall",
+      "category": "features",
+      "ids": [
+        "slow-fall",
+        "Slow Fall"
+      ],
+      "href64": "/icons/generated/64/features/slow-fall.png",
+      "href128": "/icons/generated/128/features/slow-fall.png"
+    },
+    "divine-sense": {
+      "slug": "divine-sense",
+      "name": "Divine Sense",
+      "category": "features",
+      "ids": [
+        "divine-sense",
+        "Divine Sense"
+      ],
+      "href64": "/icons/generated/64/features/divine-sense.png",
+      "href128": "/icons/generated/128/features/divine-sense.png"
+    },
+    "font-of-magic": {
+      "slug": "font-of-magic",
+      "name": "Font of Magic",
+      "category": "features",
+      "ids": [
+        "font-of-magic",
+        "Font of Magic",
+        "Convert Sorcery Points"
+      ],
+      "href64": "/icons/generated/64/features/font-of-magic.png",
+      "href128": "/icons/generated/128/features/font-of-magic.png"
+    },
+    "uncanny-dodge": {
+      "slug": "uncanny-dodge",
+      "name": "Uncanny Dodge",
+      "category": "features",
+      "ids": [
+        "uncanny-dodge",
+        "Uncanny Dodge"
+      ],
+      "href64": "/icons/generated/64/features/uncanny-dodge.png",
+      "href128": "/icons/generated/128/features/uncanny-dodge.png"
+    },
+    "turn-undead": {
+      "slug": "turn-undead",
+      "name": "Turn Undead",
+      "category": "features",
+      "ids": [
+        "turn-undead",
+        "Turn Undead"
+      ],
+      "href64": "/icons/generated/64/features/turn-undead.png",
+      "href128": "/icons/generated/128/features/turn-undead.png"
+    },
+    "deflect-missiles": {
+      "slug": "deflect-missiles",
+      "name": "Deflect Missiles",
+      "category": "features",
+      "ids": [
+        "deflect-missiles",
+        "Deflect Missiles"
+      ],
+      "href64": "/icons/generated/64/features/deflect-missiles.png",
+      "href128": "/icons/generated/128/features/deflect-missiles.png"
+    },
+    "danger-sense": {
+      "slug": "danger-sense",
+      "name": "Danger Sense",
+      "category": "features",
+      "ids": [
+        "danger-sense",
+        "Danger Sense"
+      ],
+      "href64": "/icons/generated/64/features/danger-sense.png",
+      "href128": "/icons/generated/128/features/danger-sense.png"
+    },
+    "cutting-words": {
+      "slug": "cutting-words",
+      "name": "Cutting Words",
+      "category": "features",
+      "ids": [
+        "cutting-words",
+        "Cutting Words"
+      ],
+      "href64": "/icons/generated/64/features/cutting-words.png",
+      "href128": "/icons/generated/128/features/cutting-words.png"
+    },
+    "preserve-life": {
+      "slug": "preserve-life",
+      "name": "Preserve Life",
+      "category": "features",
+      "ids": [
+        "preserve-life",
+        "Preserve Life"
+      ],
+      "href64": "/icons/generated/64/features/preserve-life.png",
+      "href128": "/icons/generated/128/features/preserve-life.png"
+    },
+    "evasion": {
+      "slug": "evasion",
+      "name": "Evasion",
+      "category": "features",
+      "ids": [
+        "evasion",
+        "Evasion"
+      ],
+      "href64": "/icons/generated/64/features/evasion.png",
+      "href128": "/icons/generated/128/features/evasion.png"
+    },
+    "arcane-recovery": {
+      "slug": "arcane-recovery",
+      "name": "Arcane Recovery",
+      "category": "features",
+      "ids": [
+        "arcane-recovery",
+        "Arcane Recovery"
+      ],
+      "href64": "/icons/generated/64/features/arcane-recovery.png",
+      "href128": "/icons/generated/128/features/arcane-recovery.png"
+    },
+    "song-of-rest": {
+      "slug": "song-of-rest",
+      "name": "Song of Rest",
+      "category": "features",
+      "ids": [
+        "song-of-rest",
+        "Song of Rest"
+      ],
+      "href64": "/icons/generated/64/features/song-of-rest.png",
+      "href128": "/icons/generated/128/features/song-of-rest.png"
+    },
+    "countercharm": {
+      "slug": "countercharm",
+      "name": "Countercharm",
+      "category": "features",
+      "ids": [
+        "countercharm",
+        "Countercharm"
+      ],
+      "href64": "/icons/generated/64/features/countercharm.png",
+      "href128": "/icons/generated/128/features/countercharm.png"
+    },
+    "combat-inspiration": {
+      "slug": "combat-inspiration",
+      "name": "Combat Inspiration",
+      "category": "features",
+      "ids": [
+        "combat-inspiration",
+        "Combat Inspiration"
+      ],
+      "href64": "/icons/generated/64/features/combat-inspiration.png",
+      "href128": "/icons/generated/128/features/combat-inspiration.png"
+    },
+    "destructive-wrath": {
+      "slug": "destructive-wrath",
+      "name": "Destructive Wrath",
+      "category": "features",
+      "ids": [
+        "destructive-wrath",
+        "Destructive Wrath"
+      ],
+      "href64": "/icons/generated/64/features/destructive-wrath.png",
+      "href128": "/icons/generated/128/features/destructive-wrath.png"
+    },
+    "divine-intervention": {
+      "slug": "divine-intervention",
+      "name": "Divine Intervention",
+      "category": "features",
+      "ids": [
+        "divine-intervention",
+        "Divine Intervention"
+      ],
+      "href64": "/icons/generated/64/features/divine-intervention.png",
+      "href128": "/icons/generated/128/features/divine-intervention.png"
+    },
+    "portent": {
+      "slug": "portent",
+      "name": "Portent",
+      "category": "features",
+      "ids": [
+        "portent",
+        "Portent"
+      ],
+      "href64": "/icons/generated/64/features/portent.png",
+      "href128": "/icons/generated/128/features/portent.png"
+    },
+    "relentless-rage": {
+      "slug": "relentless-rage",
+      "name": "Relentless Rage",
+      "category": "features",
+      "ids": [
+        "relentless-rage",
+        "Relentless Rage"
+      ],
+      "href64": "/icons/generated/64/features/relentless-rage.png",
+      "href128": "/icons/generated/128/features/relentless-rage.png"
+    },
+    "ki": {
+      "slug": "ki",
+      "name": "Ki",
+      "category": "features",
+      "ids": [
+        "ki",
+        "Ki",
+        "Ki Point"
+      ],
+      "href64": "/icons/generated/64/features/ki.png",
+      "href128": "/icons/generated/128/features/ki.png"
+    },
+    "quivering-palm": {
+      "slug": "quivering-palm",
+      "name": "Quivering Palm",
+      "category": "features",
+      "ids": [
+        "quivering-palm",
+        "Quivering Palm"
+      ],
+      "href64": "/icons/generated/64/features/quivering-palm.png",
+      "href128": "/icons/generated/128/features/quivering-palm.png"
+    },
+    "pact-of-the-blade": {
+      "slug": "pact-of-the-blade",
+      "name": "Pact of the Blade",
+      "category": "features",
+      "ids": [
+        "pact-of-the-blade",
+        "Pact of the Blade",
+        "Pact Weapon"
+      ],
+      "href64": "/icons/generated/64/features/pact-of-the-blade.png",
+      "href128": "/icons/generated/128/features/pact-of-the-blade.png"
+    },
+    "brutal-critical": {
+      "slug": "brutal-critical",
+      "name": "Brutal Critical",
+      "category": "features",
+      "ids": [
+        "brutal-critical",
+        "Brutal Critical"
+      ],
+      "href64": "/icons/generated/64/features/brutal-critical.png",
+      "href128": "/icons/generated/128/features/brutal-critical.png"
+    },
+    "cleansing-touch": {
+      "slug": "cleansing-touch",
+      "name": "Cleansing Touch",
+      "category": "features",
+      "ids": [
+        "cleansing-touch",
+        "Cleansing Touch"
+      ],
+      "href64": "/icons/generated/64/features/cleansing-touch.png",
+      "href128": "/icons/generated/128/features/cleansing-touch.png"
+    },
+    "primeval-awareness": {
+      "slug": "primeval-awareness",
+      "name": "Primeval Awareness",
+      "category": "features",
+      "ids": [
+        "primeval-awareness",
+        "Primeval Awareness"
+      ],
+      "href64": "/icons/generated/64/features/primeval-awareness.png",
+      "href128": "/icons/generated/128/features/primeval-awareness.png"
+    },
+    "arcane-ward": {
+      "slug": "arcane-ward",
+      "name": "Arcane Ward",
+      "category": "features",
+      "ids": [
+        "arcane-ward",
+        "Arcane Ward"
+      ],
+      "href64": "/icons/generated/64/features/arcane-ward.png",
+      "href128": "/icons/generated/128/features/arcane-ward.png"
+    },
+    "combat-wild-shape": {
+      "slug": "combat-wild-shape",
+      "name": "Combat Wild Shape",
+      "category": "features",
+      "ids": [
+        "combat-wild-shape",
+        "Combat Wild Shape",
+        "Wild Shape: Combat"
+      ],
+      "href64": "/icons/generated/64/features/combat-wild-shape.png",
+      "href128": "/icons/generated/128/features/combat-wild-shape.png"
+    },
+    "empty-body": {
+      "slug": "empty-body",
+      "name": "Empty Body",
+      "category": "features",
+      "ids": [
+        "empty-body",
+        "Empty Body"
+      ],
+      "href64": "/icons/generated/64/features/empty-body.png",
+      "href128": "/icons/generated/128/features/empty-body.png"
+    },
+    "metamagic-distant": {
+      "slug": "metamagic-distant",
+      "name": "Distant Spell",
+      "category": "features",
+      "ids": [
+        "metamagic-distant",
+        "Distant Spell",
+        "distant-spell"
+      ],
+      "href64": "/icons/generated/64/features/metamagic-distant.png",
+      "href128": "/icons/generated/128/features/metamagic-distant.png"
+    },
+    "metamagic-extended": {
+      "slug": "metamagic-extended",
+      "name": "Extended Spell",
+      "category": "features",
+      "ids": [
+        "metamagic-extended",
+        "Extended Spell",
+        "extended-spell"
+      ],
+      "href64": "/icons/generated/64/features/metamagic-extended.png",
+      "href128": "/icons/generated/128/features/metamagic-extended.png"
+    },
+    "metamagic-careful": {
+      "slug": "metamagic-careful",
+      "name": "Careful Spell",
+      "category": "features",
+      "ids": [
+        "metamagic-careful",
+        "Careful Spell",
+        "careful-spell"
+      ],
+      "href64": "/icons/generated/64/features/metamagic-careful.png",
+      "href128": "/icons/generated/128/features/metamagic-careful.png"
+    },
+    "metamagic-empowered": {
+      "slug": "metamagic-empowered",
+      "name": "Empowered Spell",
+      "category": "features",
+      "ids": [
+        "metamagic-empowered",
+        "Empowered Spell",
+        "empowered-spell"
+      ],
+      "href64": "/icons/generated/64/features/metamagic-empowered.png",
+      "href128": "/icons/generated/128/features/metamagic-empowered.png"
+    },
+    "metamagic-quickened": {
+      "slug": "metamagic-quickened",
+      "name": "Quickened Spell",
+      "category": "features",
+      "ids": [
+        "metamagic-quickened",
+        "Quickened Spell",
+        "quickened-spell"
+      ],
+      "href64": "/icons/generated/64/features/metamagic-quickened.png",
+      "href128": "/icons/generated/128/features/metamagic-quickened.png"
+    },
+    "metamagic-heightened": {
+      "slug": "metamagic-heightened",
+      "name": "Heightened Spell",
+      "category": "features",
+      "ids": [
+        "metamagic-heightened",
+        "Heightened Spell",
+        "heightened-spell"
+      ],
+      "href64": "/icons/generated/64/features/metamagic-heightened.png",
+      "href128": "/icons/generated/128/features/metamagic-heightened.png"
+    },
+    "metamagic-subtle": {
+      "slug": "metamagic-subtle",
+      "name": "Subtle Spell",
+      "category": "features",
+      "ids": [
+        "metamagic-subtle",
+        "Subtle Spell",
+        "subtle-spell"
+      ],
+      "href64": "/icons/generated/64/features/metamagic-subtle.png",
+      "href128": "/icons/generated/128/features/metamagic-subtle.png"
+    },
+    "metamagic-twinned": {
+      "slug": "metamagic-twinned",
+      "name": "Twinned Spell",
+      "category": "features",
+      "ids": [
+        "metamagic-twinned",
+        "Twinned Spell",
+        "twinned-spell"
+      ],
+      "href64": "/icons/generated/64/features/metamagic-twinned.png",
+      "href128": "/icons/generated/128/features/metamagic-twinned.png"
+    }
+  }
+}

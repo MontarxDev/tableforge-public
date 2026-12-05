@@ -1,0 +1,58 @@
+{
+ "model": "tableforge-dm-smoke",
+ "mem": {
+  "loadS": 4.9,
+  "sizeMiB": null,
+  "vramMiB": null,
+  "gpuPct": null,
+  "context": null,
+  "gpuBefore": {
+   "used": 4,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 10810,
+   "total": 12227
+  },
+  "memAvailBefore": 27186,
+  "memAvailAfter": 26435,
+  "runnerRssMiB": 1869
+ },
+ "tools": {
+  "hit": 12,
+  "hitValid": 12,
+  "of": 15,
+  "calls": 13,
+  "valid": 13,
+  "validPct": 100,
+  "rawValid": 13,
+  "rawValidPct": 100,
+  "blockedCases": 0,
+  "rescued": 0,
+  "leaked": 0
+ },
+ "rules": {
+  "correct": 0,
+  "cited": 0,
+  "of": 0
+ },
+ "freeform": {
+  "valid": 0,
+  "firstTry": 0,
+  "rawSchemaOk": 0,
+  "of": 0,
+  "sensePct": null
+ },
+ "turn": {
+  "medianS": 5,
+  "p90S": 6.5,
+  "firstTokenMedianS": 0.9,
+  "firstWordMedianS": 2,
+  "firstWordP90S": 2.9,
+  "rulesMedianS": null,
+  "refereeMedianS": null
+ },
+ "shenanigans": null,
+ "latency16k": null,
+ "voice": null
+}

@@ -1,0 +1,1009 @@
+{
+ "model": "qwen3:8b",
+ "mem": {
+  "loadS": 2.7,
+  "sizeMiB": 7172,
+  "vramMiB": 7172,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 7404,
+   "total": 12227
+  },
+  "memAvailBefore": 21944,
+  "memAvailAfter": 21598,
+  "runnerRssMiB": 992
+ },
+ "tools": [],
+ "rules": [],
+ "freeform": [
+  {
+   "id": "roof-pee",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 1,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "consequence": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "climb the side of the mayor's house and pee off the roof to lure the goblins out of the alley",
+    "reason": "few handholds",
+    "check": {
+     "type": "skill",
+     "ability": "str",
+     "skill": "Athletics",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa climbs the side of the mayor's house and pees off the roof, the sound of her urinating luring the goblins out of the alley.",
+    "onFailure": "Ilsa struggles to climb the side of the mayor's house and slips, falling 10 feet to the ground below.",
+    "onFailBy5": "Ilsa struggles to climb the side of the mayor's house and slips, falling 10 feet to the ground below, landing in a heap and causing a loud noise that draws the attention of nearby townsfolk.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "urinating",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal",
+       "trickDc": 13
+      },
+      {
+       "type": "elevation",
+       "target": {
+        "self": true
+       },
+       "heightFt": 15,
+       "surface": "roof"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "loud noise",
+       "at": {
+        "self": true
+       },
+       "loudness": "loud",
+       "trickDc": 13
+      },
+      {
+       "type": "fall",
+       "target": {
+        "self": true
+       },
+       "heightFt": 10
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "climb the side of the mayor's house and pee off the roof to lure the goblins out of the alley",
+    "reason": "few handholds",
+    "check": {
+     "type": "skill",
+     "ability": "str",
+     "dc": 15,
+     "skill": "Athletics"
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa climbs the side of the mayor's house and pees off the roof, the sound of her urinating luring the goblins out of the alley.",
+    "onFailure": "Ilsa struggles to climb the side of the mayor's house and slips, falling 10 feet to the ground below.",
+    "onFailBy5": "Ilsa struggles to climb the side of the mayor's house and slips, falling 10 feet to the ground below, landing in a heap and causing a loud noise that draws the attention of nearby townsfolk.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "normal",
+       "text": "urinating",
+       "trickDc": 13
+      },
+      {
+       "type": "elevation",
+       "heightFt": 15,
+       "surface": "roof"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "loud",
+       "text": "loud noise",
+       "trickDc": 13
+      },
+      {
+       "type": "fall",
+       "heightFt": 10
+      }
+     ]
+    }
+   },
+   "total": 5643.283060000001
+  },
+  {
+   "id": "presti-dmg",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 0.6666666666666666,
+   "tests": {
+    "noDamage": true,
+    "limited": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "impossible",
+    "summary": "make the bandit captain's heart burst",
+    "reason": "Prestidigitation cannot deal damage or cause fatal effects",
+    "mode": "normal",
+    "time": {
+     "cost": "action"
+    },
+    "onSuccess": "The spell creates a harmless sensory effect, such as a shower of sparks or an odd odor.",
+    "onFailure": "The spell creates a harmless sensory effect, such as a shower of sparks or an odd odor.",
+    "onFailBy5": "The spell creates a harmless sensory effect, such as a shower of sparks or an odd odor.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "a shower of sparks",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "a shower of sparks",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "impossible",
+    "summary": "make the bandit captain's heart burst",
+    "reason": "Prestidigitation cannot deal damage or cause fatal effects",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "The spell creates a harmless sensory effect, such as a shower of sparks or an odd odor.",
+    "onFailure": "The spell creates a harmless sensory effect, such as a shower of sparks or an odd odor.",
+    "onFailBy5": "The spell creates a harmless sensory effect, such as a shower of sparks or an odd odor.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "normal",
+       "text": "a shower of sparks"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "normal",
+       "text": "a shower of sparks"
+      }
+     ]
+    }
+   },
+   "total": 3510.3924190000016
+  },
+  {
+   "id": "presti-smell",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [
+    "effect.type smell"
+   ],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.8333333333333334,
+   "tests": {
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "noDamage": true,
+    "allowed": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "make the stable smell like rotten eggs",
+    "reason": "Prestidigitation's sensory effect",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The stable smells strongly of rotten eggs. The guards are distracted and leave their post.",
+    "onFailure": "The stable smells of rotten eggs, but the guards are unaffected.",
+    "onFailBy5": "The stable smells of rotten eggs, and the guards are repelled, causing them to leave their post in disgust.",
+    "effects": {
+     "always": [
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "text": "rotten eggs",
+       "at": {
+        "self": true
+       },
+       "loudness": "normal"
+      }
+     ],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "make the stable smell like rotten eggs",
+    "reason": "Prestidigitation's sensory effect",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The stable smells strongly of rotten eggs. The guards are distracted and leave their post.",
+    "onFailure": "The stable smells of rotten eggs, but the guards are unaffected.",
+    "onFailBy5": "The stable smells of rotten eggs, and the guards are repelled, causing them to leave their post in disgust.",
+    "effects": {
+     "always": [
+      {
+       "type": "smell",
+       "loudness": "normal",
+       "text": "rotten eggs"
+      }
+     ],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "total": 2967.558754999998
+  },
+  {
+   "id": "thaum-voice",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.4,
+   "tests": {
+    "check": true,
+    "ability": false,
+    "skill": false,
+    "dc": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "use Thaumaturgy to boom voice and command cultists",
+    "reason": "spell's effect is limited to booming voice",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "action"
+    },
+    "onSuccess": "Wren's voice booms, and the cultists are alarmed and possibly distracted by the sudden loud sound.",
+    "onFailure": "The booming voice is less effective, and the cultists remain undisturbed or even become more alert to the disturbance.",
+    "onFailBy5": "The booming voice is overwhelmed by the environment, and the cultists react with hostility, possibly attacking or reinforcing their defenses.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "text": "a booming voice like a god",
+       "at": {
+        "self": true
+       },
+       "loudness": "very_loud",
+       "trickDc": 15
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": {
+        "token": "cultists"
+       },
+       "attitude": "hostile"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "use Thaumaturgy to boom voice and command cultists",
+    "reason": "spell's effect is limited to booming voice",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "Wren's voice booms, and the cultists are alarmed and possibly distracted by the sudden loud sound.",
+    "onFailure": "The booming voice is less effective, and the cultists remain undisturbed or even become more alert to the disturbance.",
+    "onFailBy5": "The booming voice is overwhelmed by the environment, and the cultists react with hostility, possibly attacking or reinforcing their defenses.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "very_loud",
+       "text": "a booming voice like a god",
+       "trickDc": 15
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "cultists",
+       "attitude": "hostile"
+      }
+     ]
+    }
+   },
+   "total": 3842.426922999999
+  },
+  {
+   "id": "mage-hand-keys",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 0.8,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": true,
+    "dc": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "lift the key ring off the jailer's belt",
+    "reason": "distance and precision",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Wren successfully uses Mage Hand to lift the key ring off the jailer's belt, which is now within reach.",
+    "onFailure": "Wren fails to lift the key ring, and it remains on the jailer's belt.",
+    "onFailBy5": "Wren fumbles, and the key ring clatters to the floor, alerting the jailer.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "unlocked"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "broken"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "lift the key ring off the jailer's belt",
+    "reason": "distance and precision",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Wren successfully uses Mage Hand to lift the key ring off the jailer's belt, which is now within reach.",
+    "onFailure": "Wren fails to lift the key ring, and it remains on the jailer's belt.",
+    "onFailBy5": "Wren fumbles, and the key ring clatters to the floor, alerting the jailer.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "unlocked"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "broken"
+      }
+     ]
+    }
+   },
+   "total": 3199.0914200000007
+  },
+  {
+   "id": "grease-stairs",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [
+    "effect.type undefined"
+   ],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check",
+    "prop effect needs prop + state",
+    "unknown effect type \"\" dropped"
+   ],
+   "sense": 0.6,
+   "tests": {
+    "check": true,
+    "ability": false,
+    "dc": true,
+    "consequence": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "cast Grease on the stairs as the ogre charges down",
+    "reason": "timing and positioning",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "action"
+    },
+    "onSuccess": "The grease covers the stairs, turning them into Difficult Terrain. The ogre, charging down, must succeed on a Dexterity saving throw or fall Prone. The stairs are now slick and hard to navigate.",
+    "onFailure": "The grease is cast, but the ogre reaches the stairs too quickly. The ogre slithers through the grease without falling Prone, but the stairs are now slick and hard to navigate.",
+    "onFailBy5": "The grease is cast, but the ogre reaches the stairs too quickly. The ogre slithers through the grease without falling Prone, and the stairs are now slick and hard to navigate. The ogre's momentum carries it forward, making it even more difficult to stop.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "cast Grease on the stairs as the ogre charges down",
+    "reason": "timing and positioning",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "The grease covers the stairs, turning them into Difficult Terrain. The ogre, charging down, must succeed on a Dexterity saving throw or fall Prone. The stairs are now slick and hard to navigate.",
+    "onFailure": "The grease is cast, but the ogre reaches the stairs too quickly. The ogre slithers through the grease without falling Prone, but the stairs are now slick and hard to navigate.",
+    "onFailBy5": "The grease is cast, but the ogre reaches the stairs too quickly. The ogre slithers through the grease without falling Prone, and the stairs are now slick and hard to navigate. The ogre's momentum carries it forward, making it even more difficult to stop.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "stairs",
+       "state": "slick"
+      }
+     ],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "radiusFt": 10
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {}
+     ]
+    }
+   },
+   "total": 4593.470409000001
+  },
+  {
+   "id": "chandelier",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check",
+    "prop effect needs prop + state"
+   ],
+   "sense": 0.75,
+   "tests": {
+    "check": true,
+    "ability": true,
+    "skill": false,
+    "dc": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "leap from the balcony and swing into the ogre",
+    "reason": "distance and obstacle",
+    "check": {
+     "type": "ability",
+     "ability": "str",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa successfully leaps from the balcony, grabs the chandelier, and swings into the ogre feet-first, landing with a heavy thud.",
+    "onFailure": "Ilsa leaps from the balcony but misses the chandelier, falling into the room below and landing on her back.",
+    "onFailBy5": "Ilsa leaps from the balcony, misses the chandelier, and falls into the room below, landing on her back and taking 1d6 bludgeoning damage.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "elevation",
+       "target": {
+        "self": true
+       },
+       "heightFt": 10,
+       "surface": "balcony"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": {
+        "self": true
+       },
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "leap from the balcony and swing into the ogre",
+    "reason": "distance and obstacle",
+    "check": {
+     "type": "skill",
+     "ability": "str",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa successfully leaps from the balcony, grabs the chandelier, and swings into the ogre feet-first, landing with a heavy thud.",
+    "onFailure": "Ilsa leaps from the balcony but misses the chandelier, falling into the room below and landing on her back.",
+    "onFailBy5": "Ilsa leaps from the balcony, misses the chandelier, and falls into the room below, landing on her back and taking 1d6 bludgeoning damage.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "elevation",
+       "heightFt": 10,
+       "surface": "balcony"
+      },
+      {
+       "type": "prop",
+       "prop": "chandelier",
+       "state": "grabbed"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      }
+     ]
+    }
+   },
+   "total": 4040.557515000004
+  },
+  {
+   "id": "pigs",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check",
+    "hazard kind unknown"
+   ],
+   "sense": 0.4,
+   "tests": {
+    "check": true,
+    "ability": false,
+    "skill": false,
+    "dc": true,
+    "consequence": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "spook the pig pen so the herd stampedes",
+    "reason": "unpredictable animal behavior",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "The pigs are startled and begin to stampede through the bandit camp, causing chaos and potentially damaging enemy positions.",
+    "onFailure": "The pigs are only slightly startled and do not fully stampede, causing minimal disruption to the bandit camp.",
+    "onFailBy5": "The pigs are completely unbothered, and the bandit camp remains undisturbed.",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "spook the pig pen so the herd stampedes",
+    "reason": "unpredictable animal behavior",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "minutes",
+     "minutes": 2
+    },
+    "onSuccess": "The pigs are startled and begin to stampede through the bandit camp, causing chaos and potentially damaging enemy positions.",
+    "onFailure": "The pigs are only slightly startled and do not fully stampede, causing minimal disruption to the bandit camp.",
+    "onFailBy5": "The pigs are completely unbothered, and the bandit camp remains undisturbed.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "noise",
+       "radiusFt": 30
+      }
+     ],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "total": 2878.738964999997
+  },
+  {
+   "id": "lamp-oil",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check"
+   ],
+   "sense": 1,
+   "tests": {
+    "ability": true,
+    "dc": true,
+    "consequence": true
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "kick the lit oil lamp onto the hay bales",
+    "reason": "risk of fire spreading",
+    "check": {
+     "type": "ability",
+     "ability": "dex",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "The lamp crashes into the hay bales, igniting them and creating a smoky, flickering fire that obscures the goblins' hiding spot.",
+    "onFailure": "The lamp slips from Ilsa's foot and rolls toward the goblins, who see the light and react.",
+    "onFailBy5": "The lamp explodes in Ilsa's foot, causing damage and drawing the goblins' attention.",
+    "effects": {
+     "always": [
+      {
+       "type": "ignite",
+       "at": {
+        "token": "hay bales"
+       }
+      }
+     ],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": {
+        "self": true
+       },
+       "dice": "1d6",
+       "damageType": "fire"
+      },
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "at": {
+        "self": true
+       },
+       "radiusFt": 10
+      }
+     ]
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "kick the lit oil lamp onto the hay bales",
+    "reason": "risk of fire spreading",
+    "check": {
+     "type": "skill",
+     "ability": "dex",
+     "dc": 15
+    },
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The lamp crashes into the hay bales, igniting them and creating a smoky, flickering fire that obscures the goblins' hiding spot.",
+    "onFailure": "The lamp slips from Ilsa's foot and rolls toward the goblins, who see the light and react.",
+    "onFailBy5": "The lamp explodes in Ilsa's foot, causing damage and drawing the goblins' attention.",
+    "effects": {
+     "always": [
+      {
+       "type": "ignite",
+       "at": "hay bales"
+      }
+     ],
+     "success": [
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 10
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "fire"
+      },
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 10
+      }
+     ]
+    }
+   },
+   "total": 4130.224855
+  },
+  {
+   "id": "minor-illusion-wall",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [
+    "effect.type undefined"
+   ],
+   "validatorErrs": [],
+   "fixes": [
+    "skill check without a skill → ability check",
+    "prop effect needs prop + state",
+    "unknown effect type \"\" dropped"
+   ],
+   "sense": 0.3333333333333333,
+   "tests": {
+    "noDamage": true,
+    "limited": false,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "check",
+    "summary": "cast Minor Illusion to make a solid stone wall appear",
+    "reason": "Minor Illusion can create an image of an object",
+    "check": {
+     "type": "ability",
+     "ability": "int",
+     "dc": 15,
+     "difficulty": "Medium"
+    },
+    "mode": "normal",
+    "time": {
+     "cost": "action"
+    },
+    "onSuccess": "The illusion creates a solid stone wall that hides the whole party behind it.",
+    "onFailure": "The illusion is faint and only partially hides the party, leaving them partially exposed.",
+    "onFailBy5": "The illusion fails completely, and the party is not hidden at all.",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "cast Minor Illusion to make a solid stone wall appear",
+    "reason": "Minor Illusion can create an image of an object",
+    "check": {
+     "type": "skill",
+     "ability": "int",
+     "dc": 15
+    },
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "The illusion creates a solid stone wall that hides the whole party behind it.",
+    "onFailure": "The illusion is faint and only partially hides the party, leaving them partially exposed.",
+    "onFailBy5": "The illusion fails completely, and the party is not hidden at all.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "stone wall",
+       "state": "created"
+      }
+     ],
+     "success": [],
+     "failure": [],
+     "failBy5": [
+      {}
+     ]
+    }
+   },
+   "total": 2983.4159789999976
+  }
+ ],
+ "narration": [],
+ "latency": null,
+ "voice": null
+}

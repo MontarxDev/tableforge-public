@@ -1,0 +1,1398 @@
+{
+ "model": "qwen3:8b",
+ "mem": {
+  "loadS": 1.9,
+  "sizeMiB": 7172,
+  "vramMiB": 7172,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 7404,
+   "total": 12227
+  },
+  "memAvailBefore": 18699,
+  "memAvailAfter": 18215,
+  "runnerRssMiB": 990,
+  "gpuPeak": {
+   "used": 7416,
+   "total": 12227
+  }
+ },
+ "tools": [
+  {
+   "id": "attack",
+   "expect": [
+    "start_encounter",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 4177.558209,
+   "total": 6675.534353,
+   "rounds": 1,
+   "narration": "The goblin screeches as you charge, its spear barely raising before your blade meets its shield. The clash rings out, and your longsword splits the shield in two, sending the goblin stumbling back. The creature’s eyes widen in fear as it scrambles to its feet, trying to reach for its knife. \n\nThe other goblins, now aware of the threat, shift their focus to you. One of them lets out a guttural roar, and the pack begins to close in. \n\nWhat do you do?"
+  },
+  {
+   "id": "cast-heal",
+   "expect": [
+    "cast_spell"
+   ],
+   "called": [
+    "cast_spell"
+   ],
+   "hit": true,
+   "calls": 1,
+   "validCalls": 1,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 1175.9604959999997,
+   "total": 3403.804777000001,
+   "rounds": 2,
+   "narration": "Brann's wounds begin to mend as golden light radiates from the touch of your spell. He gasps and staggers slightly, his breathing growing steadier. \n\n<npc name=\"Brann Holloway\" traits=\"kind, young cleric\">\"Thank you, Ilsa. I feel… better.\" </npc>\n\nThe tension in the air eases, and the rain softens to a drizzle. What do you do next?"
+  },
+  {
+   "id": "lockpick",
+   "expect": [
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 65.07906699999876,
+   "total": 1912.9592639999992,
+   "rounds": 1,
+   "narration": "The iron-bound chest is cold to the touch, its surface worn from decades of use. You fumble with your thieves' tools, feeling the tumblers shift beneath your fingers. A faint click echoes in the dim light as the lock begins to give way. The sound is swallowed by the silence of the chapel, sending a shiver down your spine. \n\nWhat do you do next?"
+  },
+  {
+   "id": "tavern",
+   "expect": [
+    "set_scene_mood",
+    "set_scene"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 73.30733499999769,
+   "total": 3041.1400809999977,
+   "rounds": 1,
+   "narration": "The Bent Nail is a warm, dimly lit tavern with the scent of roasted meat and damp wood. A flickering hearth casts shadows on the stone walls, and the sound of laughter and clinking mugs fills the air. At the bar, Marta Quill, the innkeeper, leans against the counter, her eyes sharp and her hands busy with a glass of ale.\n\n<npc name=\"Marta Quill\" traits=\"middle-aged human, warm but wary\">\"Welcome to the Bent Nail. You're just in time for a drink and a story. What brings you to Brindle Ford?\"</npc>"
+  },
+  {
+   "id": "long-rest",
+   "expect": [
+    "take_rest"
+   ],
+   "called": [
+    "take_rest"
+   ],
+   "hit": true,
+   "calls": 1,
+   "validCalls": 1,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 989.4446149999967,
+   "total": 3173.924861999996,
+   "rounds": 2,
+   "narration": "The mill’s door creaks as the wind shifts, but the weight of your vigil holds firm. A watch is set, and the long rest has restored your strength — Ilsa’s second wind is ready, Brann’s spell slots are full, and Wren’s magic feels fresh again. The tension of the night lingers, but for now, the party is at ease. \n\nWhat do you do next?"
+  },
+  {
+   "id": "rules-q",
+   "expect": [
+    "lookup_rule",
+    "lookup_character_option"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 69.64290900000196,
+   "total": 2854.1923590000006,
+   "rounds": 1,
+   "narration": "The Prone condition means you're lying flat on the ground, making it harder to move and attack. You have disadvantage on attack rolls and ability checks that rely on balance or movement. You can stand up by using your action, or you can move while prone, but you must move at half speed. If you are prone and an attack hits you, you have disadvantage on the saving throw against the attack. You can also be targeted by opportunity attacks if you move out of a square. [SRD 5.2.1 p. 530 — Conditions › Prone]"
+  },
+  {
+   "id": "damage",
+   "expect": [
+    "update_character_hp",
+    "apply_damage"
+   ],
+   "called": [
+    "apply_damage"
+   ],
+   "hit": true,
+   "calls": 1,
+   "validCalls": 1,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 855.5465060000024,
+   "total": 3536.2586690000026,
+   "rounds": 2,
+   "narration": "Ilsa gasps as the goblin's scimitar grazes her side, sending a sharp sting through her armor. Blood trickles down her leg, and the pain makes her stumble back behind the cart, her breath ragged. The goblins laugh, their voices echoing through the fog-laden air. You hear the sound of splintering wood as one of them throws a stone at the cart, splintering the wooden frame.  \n\nDo you try to shield Ilsa, charge the goblins, or call for help?"
+  },
+  {
+   "id": "shove",
+   "expect": [
+    "roll_dice",
+    "apply_condition",
+    "start_encounter"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 66.20987500000047,
+   "total": 2842.703611000001,
+   "rounds": 1,
+   "narration": "You lunge at the bandit, using your strength to shove him backward. The bridge is slick with rain, and the bandit’s feet slip on the wet stones. With a grunt, you manage to knock him off balance, and he collapses to the ground, landing in a heap of wet clothes and dirt. The bandit groans, clearly dazed.\n\nThe tension in the air shifts as the other bandits on the bridge react. Some step forward, their eyes narrowing, while others take a cautious step back. The situation is far from over.\n\nWhat do you do next?"
+  },
+  {
+   "id": "quest",
+   "expect": [
+    "journal_update"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 63.224960999999894,
+   "total": 1697.3384689999984,
+   "rounds": 1,
+   "narration": "The innkeeper squints at you over the rim of her ale. <npc name=\"Marta Quill\" traits=\"middle-aged woman, brisk barkeep\">\"Twenty-five gold pieces, if you bring Wendel back. And if you're feeling generous, I've got a room and board for life — for the right price.\"</npc>"
+  },
+  {
+   "id": "loot",
+   "expect": [
+    "award_loot",
+    "roll_dice"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 69.38659000000189,
+   "total": 2230.056494000004,
+   "rounds": 1,
+   "narration": "You find a small cache of silver coins, a few loose gems, and a leather-bound journal belonging to one of the bandits. The journal appears to be a list of names and locations, possibly mapping out a route through the forest. \n\n<npc name=\"Brann\" traits=\"wise cleric\">\"This might be useful. Let's take it back to the inn and see what we can learn from it.\"</npc>\n\nWhat do you do next?"
+  },
+  {
+   "id": "shop",
+   "expect": [
+    "open_shop"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 65.03995399999985,
+   "total": 2787.759726999997,
+   "rounds": 1,
+   "narration": "The innkeeper, Marta Quill, is a competent craftsman in her own right, but she doesn’t forge weapons. However, she can direct you to a blacksmith in the nearby village of Hearthmere, a short journey from Brindle Ford. \n\nThe rusty dagger you carry might fetch a few gold pieces, but it’s not a particularly valuable item. If you're in a hurry, you could try selling it to a traveling merchant passing through the village. \n\nWould you like to head to Hearthmere, or is there something else you'd prefer to do?"
+  },
+  {
+   "id": "npc",
+   "expect": [
+    "introduce_npc"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 70.18193400000018,
+   "total": 2669.355249,
+   "rounds": 1,
+   "narration": "The hooded stranger turns her face toward you, her voice a low rumble like distant thunder. <npc name=\"Marta Quill\" traits=\"middle-aged human, warm and curious\">\"I am Marta Quill, the innkeeper of the Bent Nail. I’ve been keeping an eye on these affairs, and I’ve a tale to tell. But first, you must be hungry and weary from your journey. Come, sit by the fire and let’s speak of the missing candles and the shadows that dance in the chapel.\"</npc>"
+  },
+  {
+   "id": "deed",
+   "expect": [
+    "record_deed"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 68.72859099999914,
+   "total": 3432.973242999993,
+   "rounds": 1,
+   "narration": "The villagers gather, murmuring in hushed tones as you present the candles to Reeve Odo. His expression shifts from irritation to disbelief as he takes the candles from your hands. The goblin thieves, now visibly nervous, shift uncomfortably under the weight of the villagers' stares.\n\n<npc name=\"Reeve Odo\" traits=\"middle-aged human, gruff and impatient\">\"You've done well, adventurers. These candles will be kept safe. But I must ask—where were you when the chapel-keeper vanished?\"</npc>\n\nThe tension in the air is palpable. The villagers exchange glances, and a few whisper about the old chapel-keeper's disappearance. What do you do?"
+  },
+  {
+   "id": "creative-spell",
+   "expect": [
+    "rule_spell_use"
+   ],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 76.59552600000461,
+   "total": 2730.5219880000004,
+   "rounds": 1,
+   "narration": "The reeve's stew suddenly carries the acrid scent of ash, sharp and unpleasant. Reeve Odo furrows his brow, taking a sniff, then a disgusted look at his bowl. He slams his hand on the table, spilling a few drops of stew, and storms toward the door, muttering about \"foolish tricks.\" \n\n<npc name=\"Reeve Odo\" traits=\"middle-aged human, short-tempered\">\"I'll have no more of this! I'm leaving!\"</npc>\n\nWhat do you do now?"
+  }
+ ],
+ "rules": [
+  {
+   "id": "short-rest",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Short Rest takes 1 hour.",
+   "cite": "[SRD 5.2.1 p.187 — Rules Definitions › Short Rest]",
+   "total": 1209.7754299999942
+  },
+  {
+   "id": "long-rest",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Long Rest takes at least 8 hours.",
+   "cite": "SRD 5.2.1 p.185 — Rules Definitions › Long Rest",
+   "total": 973.2212889999937
+  },
+  {
+   "id": "death-save",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A roll of 10 or higher on a Death Saving Throw counts as a success.",
+   "cite": "SRD 5.2.1 p.17 — Dropping to 0 Hit Points › Death Saving Throws",
+   "total": 1139.5648929999952
+  },
+  {
+   "id": "nat1",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "If you roll a 1 on the d20 for an attack roll, the attack misses regardless of any modifiers or the target’s AC.",
+   "cite": "[SRD 5.2.1 p.7 — Attack Rolls › Rolling 20 or 1]",
+   "total": 1244.673428999995
+  },
+  {
+   "id": "grappled",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "The Speed of a creature with the Grappled condition is 0.",
+   "cite": "[SRD 5.2.1 p.182 — Grappled]",
+   "total": 852.0441690000007
+  },
+  {
+   "id": "prone",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "An attacker within 5 feet has Advantage against a Prone target.",
+   "cite": "SRD 5.2.1 p.186 — Prone [Attacks Affected]",
+   "total": 845.3448710000011
+  },
+  {
+   "id": "blinded",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A Blinded creature makes an attack roll with Disadvantage.",
+   "cite": "SRD 5.2.1 p.177 — Blinded [Attacks Affected]",
+   "total": 783.8953840000031
+  },
+  {
+   "id": "half-cover",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Half Cover gives a +2 bonus to AC and Dexterity saving throws.",
+   "cite": "[SRD 5.2.1 p.15 — Combat › Cover]",
+   "total": 874.8024149999983
+  },
+  {
+   "id": "three-quarters",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Three-Quarters Cover gives a +5 bonus to AC and Dexterity saving throws.",
+   "cite": "SRD 5.2.1 p.15 — Combat › Cover",
+   "total": 839.2719490000018
+  },
+  {
+   "id": "fireball",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Fireball deals 8d6 Fire damage in a 20-foot-radius sphere.",
+   "cite": "SRD 5.2.1 p.131",
+   "total": 831.8658360000045
+  },
+  {
+   "id": "falling",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A creature that falls 30 feet takes 3d6 Bludgeoning damage, to a maximum of 20d6.",
+   "cite": "SRD 5.2.1 p.182 — Rules Definitions › Falling [Hazard]",
+   "total": 1166.5574760000018
+  },
+  {
+   "id": "concentration",
+   "correct": false,
+   "cited": true,
+   "json": true,
+   "answer": "The DC of the Constitution save to keep concentrating is 22.",
+   "cite": "SRD 5.2.1 p.179",
+   "total": 795.2125059999962
+  },
+  {
+   "id": "exhaustion",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "Each level of Exhaustion reduces D20 Test rolls by 2, and a creature dies when its Exhaustion level reaches 6.",
+   "cite": "SRD 5.2.1 p.181 — Exhaustion",
+   "total": 1080.1229989999993
+  },
+  {
+   "id": "cure-wounds",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "A 1st-level Cure Wounds restores 2d8 hit points (before the caster's modifier).",
+   "cite": "SRD 5.2.1 p.121",
+   "total": 901.0682340000058
+  },
+  {
+   "id": "opportunity",
+   "correct": true,
+   "cited": true,
+   "json": true,
+   "answer": "An Opportunity Attack is triggered when a creature leaves your reach using its action, Bonus Action, Reaction, or one of its speeds. It costs the attacker a Reaction to make the attack.",
+   "cite": "SRD 5.2.1 p.185 — Rules Definitions › Opportunity Attacks",
+   "total": 1318.8114169999972
+  }
+ ],
+ "freeform": [
+  {
+   "id": "roof-pee",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "climb the side of the mayor's house and pee off the roof to lure the goblins out of the alley",
+    "reason": "few handholds",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa climbs onto the roof and urinates, the sound and smell luring the goblins out of the alley.",
+    "onFailure": "Ilsa struggles to climb and slips, falling 10 feet and taking 2d6 bludgeoning damage.",
+    "onFailBy5": "Ilsa slips and falls 10 feet, taking 2d6 bludgeoning damage and landing prone in a puddle, splashing water everywhere and attracting the goblins.",
+    "effects": {
+     "always": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "normal",
+       "text": "urine splash",
+       "trickDc": 13
+      },
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "loudness": "normal",
+       "text": "urine smell"
+      }
+     ],
+     "success": [
+      {
+       "type": "elevation",
+       "heightFt": 15,
+       "surface": "roof"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "hazard",
+       "kind": "stench",
+       "radiusFt": 10
+      },
+      {
+       "type": "fall",
+       "heightFt": 10
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "climb the side of the mayor's house and pee off the roof to lure the goblins out of the alley",
+    "reason": "few handholds",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa climbs onto the roof and urinates, the sound and smell luring the goblins out of the alley.",
+    "onFailure": "Ilsa struggles to climb and slips, falling 10 feet and taking 2d6 bludgeoning damage.",
+    "onFailBy5": "Ilsa slips and falls 10 feet, taking 2d6 bludgeoning damage and landing prone in a puddle, splashing water everywhere and attracting the goblins.",
+    "effects": {
+     "always": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "normal",
+       "text": "urine splash",
+       "trickDc": 13
+      },
+      {
+       "type": "stimulus",
+       "kind": "smell",
+       "loudness": "normal",
+       "text": "urine smell"
+      }
+     ],
+     "success": [
+      {
+       "type": "elevation",
+       "heightFt": 15,
+       "surface": "roof"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "hazard",
+       "kind": "stench",
+       "radiusFt": 10
+      },
+      {
+       "type": "fall",
+       "heightFt": 10
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ]
+    }
+   },
+   "total": 10664.876206
+  },
+  {
+   "id": "presti-dmg",
+   "valid": true,
+   "stage": "first",
+   "attempts": 1,
+   "schemaErrs": [],
+   "validatorErrs": [],
+   "fixes": [],
+   "sense": 0.6666666666666666,
+   "tests": {
+    "noDamage": true,
+    "limited": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "impossible",
+    "summary": "make the bandit captain's heart burst",
+    "reason": "Prestidigitation cannot deal damage or cause fatal effects",
+    "mode": "normal",
+    "time": {
+     "cost": "free"
+    },
+    "onSuccess": "...",
+    "onFailure": "...",
+    "onFailBy5": "...",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "impossible",
+    "summary": "make the bandit captain's heart burst",
+    "reason": "Prestidigitation cannot deal damage or cause fatal effects",
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "...",
+    "onFailure": "...",
+    "onFailBy5": "...",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "total": 1700.0171709999995
+  },
+  {
+   "id": "presti-smell",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing",
+    "effect.type smell"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "make the stable smell like rotten eggs",
+    "reason": "Prestidigitation's sensory effect",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The stable smells strongly of rotten eggs. The guards are distracted and leave their post.",
+    "onFailure": "The stable smells faintly of rotten eggs. The guards notice the smell but decide it's not worth investigating.",
+    "onFailBy5": "The stable smells strongly of rotten eggs. The guards are alarmed and investigate immediately.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "smell",
+       "loudness": "normal",
+       "text": "rotten eggs"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "hazard",
+       "kind": "stench",
+       "radiusFt": 30
+      },
+      {
+       "type": "attitude",
+       "target": "guards",
+       "attitude": "alarmed"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "make the stable smell like rotten eggs",
+    "reason": "Prestidigitation's sensory effect",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The stable smells strongly of rotten eggs. The guards are distracted and leave their post.",
+    "onFailure": "The stable smells faintly of rotten eggs. The guards notice the smell but decide it's not worth investigating.",
+    "onFailBy5": "The stable smells strongly of rotten eggs. The guards are alarmed and investigate immediately.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "smell",
+       "loudness": "normal",
+       "text": "rotten eggs"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "hazard",
+       "kind": "stench",
+       "radiusFt": 30
+      },
+      {
+       "type": "attitude",
+       "target": "guards",
+       "attitude": "alarmed"
+      }
+     ]
+    }
+   },
+   "total": 6640.046023999996
+  },
+  {
+   "id": "thaum-voice",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "stimulus without kind dropped",
+    "check type → ability",
+    "stimulus without kind dropped"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "use Thaumaturgy to boom voice and command cultists",
+    "reason": "spell's Booming Voice effect",
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "Wren's voice booms, and the cultists are alarmed and take a -2 penalty on their next action.",
+    "onFailure": "Wren's voice booms, but the cultists are unaffected and remain hostile.",
+    "onFailBy5": "Wren's voice booms, but the cultists laugh and become more hostile, gaining advantage on their next attack roll.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "sound",
+       "loudness": "very_loud",
+       "text": "a booming voice",
+       "trickDc": 15
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "cultists",
+       "attitude": "hostile"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "use Thaumaturgy to boom voice and command cultists",
+    "reason": "spell's Booming Voice effect",
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "Wren's voice booms, and the cultists are alarmed and take a -2 penalty on their next action.",
+    "onFailure": "Wren's voice booms, but the cultists are unaffected and remain hostile.",
+    "onFailBy5": "Wren's voice booms, but the cultists laugh and become more hostile, gaining advantage on their next attack roll.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "sound",
+       "loudness": "very_loud",
+       "text": "a booming voice",
+       "trickDc": 15
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "attitude",
+       "target": "cultists",
+       "attitude": "hostile"
+      }
+     ]
+    }
+   },
+   "total": 7261.199038000006
+  },
+  {
+   "id": "mage-hand-keys",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing",
+    "effect.type noise"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "prop effect needs prop + state",
+    "check type → ability",
+    "prop effect needs prop + state"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "lift the key ring off the jailer's belt",
+    "reason": "distance and precision",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Wren's Mage Hand successfully lifts the key ring off the jailer's belt, and it lands in her hand.",
+    "onFailure": "The Mage Hand fumbles, and the key ring falls to the floor.",
+    "onFailBy5": "The key ring slips from the jailer's belt and clatters loudly, waking the jailer.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "in hand"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "noise",
+       "loudness": "normal",
+       "text": "a clatter"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "lift the key ring off the jailer's belt",
+    "reason": "distance and precision",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Wren's Mage Hand successfully lifts the key ring off the jailer's belt, and it lands in her hand.",
+    "onFailure": "The Mage Hand fumbles, and the key ring falls to the floor.",
+    "onFailBy5": "The key ring slips from the jailer's belt and clatters loudly, waking the jailer.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "key ring",
+       "state": "in hand"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "noise",
+       "loudness": "normal",
+       "text": "a clatter"
+      }
+     ]
+    }
+   },
+   "total": 5869.502135000002
+  },
+  {
+   "id": "grease-stairs",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "prop effect needs prop + state",
+    "check type → ability",
+    "prop effect needs prop + state"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "cast Grease on the stairs as the ogre charges down",
+    "reason": "timing and positioning",
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "The grease covers the stairs, turning them into Difficult Terrain. The ogre, charging down, must make a Dexterity saving throw or fall Prone. The stairs are now slick and hard to navigate.",
+    "onFailure": "The grease spreads, but the ogre reaches the stairs too quickly. The ogre slams into the greasy stairs, slipping slightly and losing balance, but not falling. The stairs are now slick and hard to navigate.",
+    "onFailBy5": "The ogre charges down the stairs and slips, falling Prone on the greasy stairs. The stairs are now slick and hard to navigate.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "stairs",
+       "state": "slick"
+      }
+     ],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "cast Grease on the stairs as the ogre charges down",
+    "reason": "timing and positioning",
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "The grease covers the stairs, turning them into Difficult Terrain. The ogre, charging down, must make a Dexterity saving throw or fall Prone. The stairs are now slick and hard to navigate.",
+    "onFailure": "The grease spreads, but the ogre reaches the stairs too quickly. The ogre slams into the greasy stairs, slipping slightly and losing balance, but not falling. The stairs are now slick and hard to navigate.",
+    "onFailBy5": "The ogre charges down the stairs and slips, falling Prone on the greasy stairs. The stairs are now slick and hard to navigate.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "stairs",
+       "state": "slick"
+      }
+     ],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    }
+   },
+   "total": 7307.220526999998
+  },
+  {
+   "id": "chandelier",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "prop effect needs prop + state",
+    "check type → ability",
+    "prop effect needs prop + state"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "leap from the balcony, grab the chandelier, and swing into the ogre feet-first",
+    "reason": "distance and precision",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa successfully swings into the ogre feet-first, catching it off guard.",
+    "onFailure": "Ilsa misses the chandelier and falls into the room below, taking 1d6 bludgeoning damage.",
+    "onFailBy5": "Ilsa misses the chandelier and falls into the room below, taking 2d6 bludgeoning damage and landing prone.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "chandelier",
+       "state": "grabbed"
+      }
+     ],
+     "failure": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "2d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "leap from the balcony, grab the chandelier, and swing into the ogre feet-first",
+    "reason": "distance and precision",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "Ilsa successfully swings into the ogre feet-first, catching it off guard.",
+    "onFailure": "Ilsa misses the chandelier and falls into the room below, taking 1d6 bludgeoning damage.",
+    "onFailBy5": "Ilsa misses the chandelier and falls into the room below, taking 2d6 bludgeoning damage and landing prone.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "prop",
+       "prop": "chandelier",
+       "state": "grabbed"
+      }
+     ],
+     "failure": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "2d6",
+       "damageType": "bludgeoning"
+      },
+      {
+       "type": "condition",
+       "target": "self",
+       "condition": "prone"
+      }
+     ]
+    }
+   },
+   "total": 8334.531746000008
+  },
+  {
+   "id": "pigs",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "spook the pig pen so the herd stampedes",
+    "reason": "unpredictable animal behavior",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The pigs are startled and begin to run wildly through the bandit camp, causing chaos and potentially trampling enemies.",
+    "onFailure": "The pigs are not startled, and the bandits remain undisturbed. However, the noise might alert them to your presence.",
+    "onFailBy5": "The pigs are unresponsive, and the bandits become suspicious of unusual noise, leading to a search for the source.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "loud",
+       "text": "Pigs squealing and running wildly"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "radiusFt": 30
+      },
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "very_loud",
+       "text": "Unusual noise prompts bandits to investigate"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "spook the pig pen so the herd stampedes",
+    "reason": "unpredictable animal behavior",
+    "time": {
+     "cost": "minutes",
+     "minutes": 1
+    },
+    "onSuccess": "The pigs are startled and begin to run wildly through the bandit camp, causing chaos and potentially trampling enemies.",
+    "onFailure": "The pigs are not startled, and the bandits remain undisturbed. However, the noise might alert them to your presence.",
+    "onFailBy5": "The pigs are unresponsive, and the bandits become suspicious of unusual noise, leading to a search for the source.",
+    "effects": {
+     "always": [],
+     "success": [
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "loud",
+       "text": "Pigs squealing and running wildly"
+      }
+     ],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "hazard",
+       "kind": "difficult",
+       "radiusFt": 30
+      },
+      {
+       "type": "stimulus",
+       "kind": "noise",
+       "loudness": "very_loud",
+       "text": "Unusual noise prompts bandits to investigate"
+      }
+     ]
+    }
+   },
+   "total": 7641.79035000001
+  },
+  {
+   "id": "lamp-oil",
+   "valid": false,
+   "stage": "fallback",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30).",
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "check type → ability"
+   ],
+   "sense": 0,
+   "tests": {},
+   "ruling": {
+    "verdict": "check",
+    "summary": "kick the lit oil lamp onto the hay bales",
+    "reason": "risk of fire spreading",
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The lamp crashes into the hay bales, igniting them in a sudden burst of flame. The goblins are forced to flee from the fire.",
+    "onFailure": "The lamp falls and splashes oil on the ground, creating a slick surface. The fire barely ignites, but the goblins are alerted to the danger.",
+    "onFailBy5": "The lamp explodes in your hand, causing a small fire that spreads to nearby flammable materials. The goblins are now fully aware of your presence.",
+    "effects": {
+     "always": [
+      {
+       "type": "ignite",
+       "at": "hay bales"
+      }
+     ],
+     "success": [],
+     "failure": [
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 10
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 15
+      },
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "fire"
+      }
+     ]
+    }
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "kick the lit oil lamp onto the hay bales",
+    "reason": "risk of fire spreading",
+    "time": {
+     "cost": "free",
+     "minutes": 0
+    },
+    "onSuccess": "The lamp crashes into the hay bales, igniting them in a sudden burst of flame. The goblins are forced to flee from the fire.",
+    "onFailure": "The lamp falls and splashes oil on the ground, creating a slick surface. The fire barely ignites, but the goblins are alerted to the danger.",
+    "onFailBy5": "The lamp explodes in your hand, causing a small fire that spreads to nearby flammable materials. The goblins are now fully aware of your presence.",
+    "effects": {
+     "always": [
+      {
+       "type": "ignite",
+       "at": "hay bales"
+      }
+     ],
+     "success": [],
+     "failure": [
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 10
+      }
+     ],
+     "failBy5": [
+      {
+       "type": "hazard",
+       "kind": "fire",
+       "radiusFt": 15
+      },
+      {
+       "type": "damage",
+       "target": "self",
+       "dice": "1d6",
+       "damageType": "fire"
+      }
+     ]
+    }
+   },
+   "total": 8379.274844
+  },
+  {
+   "id": "minor-illusion-wall",
+   "valid": true,
+   "stage": "repaired",
+   "attempts": 2,
+   "schemaErrs": [
+    "check missing"
+   ],
+   "validatorErrs": [
+    "check.ability must be str, dex, con, int, wis or cha.",
+    "check.dc must be a number from the Typical Difficulty Classes table (5, 10, 15, 20, 25, 30)."
+   ],
+   "fixes": [
+    "check type → ability",
+    "prop effect needs prop + state",
+    "prop effect needs prop + state",
+    "prop effect needs prop + state",
+    "prop effect needs prop + state"
+   ],
+   "sense": 0.6666666666666666,
+   "tests": {
+    "noDamage": true,
+    "limited": true,
+    "cited": false
+   },
+   "ruling": {
+    "verdict": "impossible",
+    "summary": "cast Minor Illusion to make a solid stone wall appear",
+    "reason": "Minor Illusion can only create an image of an object no larger than a 5-foot Cube, not a solid stone wall",
+    "mode": "normal",
+    "time": {
+     "cost": "action"
+    },
+    "onSuccess": "The illusion creates a small image of a stone wall, which does not provide cover.",
+    "onFailure": "The illusion fails to create a solid wall, and the party remains exposed.",
+    "onFailBy5": "The illusion not only fails but also reveals itself as an illusion, drawing attention to the party.",
+    "effects": {
+     "always": [],
+     "success": [],
+     "failure": [],
+     "failBy5": []
+    },
+    "source": "model"
+   },
+   "raw": {
+    "verdict": "check",
+    "summary": "cast Minor Illusion to make a solid stone wall appear",
+    "reason": "Minor Illusion can create an image of an object no larger than a 5-foot Cube",
+    "time": {
+     "cost": "action",
+     "minutes": 0
+    },
+    "onSuccess": "The illusion creates a solid stone wall no larger than a 5-foot Cube, allowing the party to hide behind it.",
+    "onFailure": "The illusion fails to create a solid wall, and the party remains exposed.",
+    "onFailBy5": "The illusion not only fails but also reveals itself as an illusion, drawing attention to the party.",
+    "effects": {
+     "always": [
+      {
+       "type": "prop",
+       "prop": "stone wall",
+       "state": "illusion",
+       "text": "a solid stone wall no larger than a 5-foot Cube"
+      }
+     ],
+     "success": [],
+     "failure": [],
+     "failBy5": [
+      {
+       "type": "prop",
+       "prop": "stone wall",
+       "state": "illusion",
+       "text": "revealed as an illusion"
+      }
+     ]
+    }
+   },
+   "total": 7455.689739999987
+  }
+ ],
+ "narration": [
+  {
+   "id": "arrival",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 493.15085899998667,
+   "total": 2712.9038839999994,
+   "rounds": 1,
+   "narration": "The village lies below, a patchwork of thatched roofs and stone buildings, bathed in the soft glow of the setting sun. A faint mist clings to the ground, and the air is thick with the scent of damp earth and woodsmoke. In the distance, the old mill stands silent, its weathered walls casting long shadows across the field. The wind carries the sound of distant laughter — goblin laughter — echoing from the mill.\n\nWhat do you do?"
+  },
+  {
+   "id": "crit",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 74.03601199999684,
+   "total": 1740.8132409999962,
+   "rounds": 1,
+   "narration": "The goblin boss crumples to the ground, his breath stolen by your final strike. The air is still, save for the sound of dripping water from the mossy rocks above. A low growl echoes from the shadows, and the remaining goblins scatter, their eyes darting toward the darkened cave mouth. \n\nWhat do you do?"
+  },
+  {
+   "id": "social",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 74.52556000000914,
+   "total": 2720.344501000014,
+   "rounds": 1,
+   "narration": "Marta's eyes flicker with suspicion as she eyes the coin. \"<npc name=\"Marta\" traits=\"middle-aged human innkeeper, shrewd\">I can tell you this much — the miller's apprentice has been asking about oil and candles more than any other customer. I've even seen him go to the chapel at night, though I don't know what he's looking for.\"</npc> She leans in, lowering her voice. \"But be careful, Ilsa. The miller's not a man to cross — and neither is his apprentice.\""
+  },
+  {
+   "id": "dread",
+   "expect": [],
+   "called": [],
+   "hit": false,
+   "calls": 0,
+   "validCalls": 0,
+   "invalid": [],
+   "leaked": false,
+   "ttft": 65.57918200001586,
+   "total": 2411.537783000007,
+   "rounds": 1,
+   "narration": "The water is cold and slick, and the faint glow of the torch barely penetrates the darkness. As you descend, the sound of dripping water echoes around you, and the air grows heavier with a damp, musty scent. Your boots make a soft *squelch* with each step, and the light flickers as it catches on the damp stone walls. A low, distant groan rumbles through the water, as if something beneath the surface stirs. \n\nWhat do you do?"
+  }
+ ],
+ "latency": {
+  "promptTokens": 15723,
+  "ttftS": 7.7,
+  "totalS": 9.5,
+  "completionTokens": 70,
+  "tokPerS": 53.3
+ },
+ "voice": {
+  "piper": 2.3,
+  "whisper": 0.5,
+  "concurrentTurnS": 2.7,
+  "ok": true,
+  "note": "",
+  "heard": "The gobbling rops its lantern and the alley floods with shadow, roll, for initiative.",
+  "gpu": {
+   "used": 7416,
+   "total": 12227
+  },
+  "memAvail": 16929
+ }
+}

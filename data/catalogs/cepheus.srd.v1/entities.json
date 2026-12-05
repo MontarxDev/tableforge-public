@@ -1,0 +1,9 @@
+[
+  {
+    "catalogId": "cepheus.srd.v1",
+    "entityType": "class",
+    "slug": "adventurer",
+    "name": "Adventurer",
+    "data": { "note": "Minimal stub — expand with open SRD text only" }
+  }
+]

@@ -1,0 +1,73 @@
+{
+ "model": "gemma3:12b",
+ "mem": {
+  "loadS": 3.4,
+  "sizeMiB": 7684,
+  "vramMiB": 7684,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 9720,
+   "total": 12227
+  },
+  "memAvailBefore": 21883,
+  "memAvailAfter": 21535,
+  "runnerRssMiB": 1310,
+  "gpuPeak": {
+   "used": 9730,
+   "total": 12227
+  }
+ },
+ "tools": {
+  "hit": 0,
+  "of": 14,
+  "calls": 0,
+  "valid": 0,
+  "validPct": null,
+  "leaked": 0
+ },
+ "rules": {
+  "correct": 15,
+  "cited": 15,
+  "of": 15
+ },
+ "freeform": {
+  "valid": 10,
+  "firstTry": 10,
+  "rawSchemaOk": 6,
+  "of": 10,
+  "sensePct": 77
+ },
+ "turn": {
+  "medianS": null,
+  "p90S": null,
+  "firstTokenMedianS": null,
+  "rulesMedianS": 1.9,
+  "refereeMedianS": 6.9
+ },
+ "latency16k": {
+  "promptTokens": null,
+  "ttftS": null,
+  "totalS": null,
+  "completionTokens": null,
+  "error": "ollama 400: {\"error\":{\"message\":\"registry.ollama.ai/library/gemma3:12b does not support tools\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}\n",
+  "tokPerS": 35.5
+ },
+ "voice": {
+  "piper": 2.7,
+  "whisper": 0.5,
+  "concurrentTurnS": 3.9,
+  "ok": true,
+  "note": "",
+  "heard": "The goblin drops its lantern and the alley floods with shadow, roll for initiative.",
+  "gpu": {
+   "used": 9730,
+   "total": 12227
+  },
+  "memAvail": 14242
+ }
+}

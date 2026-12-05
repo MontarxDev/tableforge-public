@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tableforge — First-run models</title>
+  <style>
+    :root { color-scheme: dark; --bg:#1a1410; --card:#2a2118; --ink:#f3e6d0; --muted:#b9a894; --accent:#d4a24c; --ok:#6fbf73; --err:#e07070; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: radial-gradient(1200px 600px at 20% -10%, #3a2a18, var(--bg)); color: var(--ink); min-height: 100vh; }
+    main { max-width: 640px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 .4rem; letter-spacing: .02em; }
+    p.lead { color: var(--muted); margin: 0 0 1.5rem; line-height: 1.45; }
+    .card { background: var(--card); border: 1px solid #4a3a28; border-radius: 12px; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
+    label.choice { display: flex; gap: .75rem; align-items: flex-start; padding: .65rem 0; border-top: 1px solid #3a2e22; }
+    label.choice:first-of-type { border-top: 0; }
+    label.choice strong { display: block; }
+    label.choice span { color: var(--muted); font-size: .9rem; }
+    .bar { height: 12px; background: #18120c; border-radius: 999px; overflow: hidden; margin: .75rem 0 .4rem; }
+    .bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #a67c2d, var(--accent)); transition: width .25s; }
+    .row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+    button { appearance: none; border: 0; border-radius: 8px; padding: .65rem 1rem; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #1a1208; }
+    button.ghost { background: transparent; color: var(--ink); border: 1px solid #5a4a38; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .status { font-family: ui-monospace, monospace; font-size: .85rem; color: var(--muted); white-space: pre-wrap; min-height: 2.5rem; }
+    .ok { color: var(--ok); } .err { color: var(--err); }
+    .note { font-size: .85rem; color: var(--muted); margin-top: 1rem; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Download the local DM</h1>
+    <p class="lead">Tableforge’s AppImage is lean — model weights are <b>not</b> inside the file. Pick what to fetch once; afterward it works offline from your PC.</p>
+
+    <div class="card" id="choices">
+      <label class="choice"><input type="checkbox" name="m" value="gemma4:12b" checked /> <div><strong>Smart DM — gemma4:12b</strong><span>The table DM model (~8 GB). Required.</span></div></label>
+      <label class="choice"><input type="checkbox" name="m" value="nomic-embed-text" checked /> <div><strong>Rules search — nomic-embed-text</strong><span>Required for SRD embeddings (~274 MB).</span></div></label>
+    </div>
+
+    <div class="card">
+      <div id="phase">Ready</div>
+      <div class="bar"><i id="pct"></i></div>
+      <div class="status" id="detail">Select models, then Download.</div>
+      <div class="row">
+        <button class="primary" id="go">Download</button>
+        <button class="ghost" id="cancel" disabled>Cancel</button>
+        <button class="ghost" id="retry" disabled>Retry</button>
+        <button class="ghost" id="open" disabled>Open table</button>
+      </div>
+    </div>
+    <p class="note">Needs network <b>only for this first fetch</b>. Files land in your Ollama library (<code>~/.ollama</code>). Disk: plan ~6–14 GB depending on choices. RAM/VRAM: 8 GB+ for Fast; 12 GB+ comfortable for Smart.</p>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const port = location.port || "8790";
+    let lastModels = ["gemma4:12b", "nomic-embed-text"];
+
+    function selected() {
+      return [...document.querySelectorAll('input[name="m"]:checked')].map((el) => el.value);
+    }
+
+    async function refresh() {
+      try {
+        const s = await fetch("/api/status").then((r) => r.json());
+        const phase = s.phase || "idle";
+        $("phase").textContent = phase === "complete" ? "Complete" : phase === "error" ? "Error" : phase === "downloading" ? `Downloading ${s.current || ""}` : phase;
+        $("phase").className = phase === "complete" ? "ok" : phase === "error" ? "err" : "";
+        const pct = typeof s.percent === "number" ? s.percent : phase === "complete" ? 100 : 0;
+        $("pct").style.width = pct + "%";
+        $("detail").textContent = s.error || s.detail || "";
+        const busy = ["downloading", "starting", "cancelling"].includes(phase);
+        $("go").disabled = busy;
+        $("cancel").disabled = !busy;
+        $("retry").disabled = phase !== "error";
+        $("open").disabled = phase !== "complete" && phase !== "skipping";
+        if (phase === "complete") $("open").disabled = false;
+      } catch (e) {
+        $("detail").textContent = "Setup helper not reachable — is the AppImage still running setup?";
+      }
+    }
+
+    $("go").onclick = async () => {
+      lastModels = selected();
+      if (!lastModels.length) { $("detail").textContent = "Pick at least one model."; return; }
+      $("go").disabled = true;
+      await fetch("/api/pull", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ models: lastModels }) });
+      refresh();
+    };
+    $("cancel").onclick = () => fetch("/api/cancel", { method: "POST" });
+    $("retry").onclick = () => $("go").click();
+    $("open").onclick = () => { location.href = "http://127.0.0.1:" + (localStorage.tfPort || "8787") + "/"; };
+
+    setInterval(refresh, 800);
+    refresh();
+  </script>
+</body>
+</html>

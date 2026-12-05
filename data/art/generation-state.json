@@ -1,0 +1,2907 @@
+{
+  "completed": {
+    "portrait:dragonborn:barbarian": {
+      "out": "portraits/dragonborn-barbarian.webp",
+      "skipped": true,
+      "at": "2026-10-05T22:46:04.493Z"
+    },
+    "portrait:dragonborn:bard": {
+      "out": "portraits/dragonborn-bard.webp",
+      "skipped": true,
+      "at": "2026-10-05T22:46:04.493Z"
+    },
+    "portrait:dragonborn:cleric": {
+      "out": "portraits/dragonborn-cleric.webp",
+      "skipped": true,
+      "at": "2026-10-05T22:46:04.493Z"
+    },
+    "portrait:dragonborn:druid": {
+      "out": "portraits/dragonborn-druid.webp",
+      "skipped": true,
+      "at": "2026-10-05T22:46:04.493Z"
+    },
+    "portrait:dragonborn:monk": {
+      "out": "portraits/dragonborn-monk.webp",
+      "skipped": true,
+      "at": "2026-10-05T22:46:04.493Z"
+    },
+    "portrait:dragonborn:fighter": {
+      "out": "portraits/dragonborn-fighter.webp",
+      "skipped": true,
+      "at": "2026-10-05T22:46:04.493Z"
+    },
+    "portrait:dragonborn:paladin": {
+      "out": "portraits/dragonborn-paladin.webp",
+      "skipped": true,
+      "at": "2026-10-05T22:46:04.493Z"
+    },
+    "portrait:dragonborn:ranger": {
+      "out": "portraits/dragonborn-ranger.webp",
+      "skipped": true,
+      "at": "2026-10-05T22:46:04.493Z"
+    },
+    "portrait:dragonborn:warlock": {
+      "out": "portraits/dragonborn-warlock.webp",
+      "bytes": 202332,
+      "ms": 77440,
+      "at": "2026-10-05T22:47:21.960Z"
+    },
+    "portrait:dragonborn:rogue": {
+      "out": "portraits/dragonborn-rogue.webp",
+      "bytes": 167866,
+      "ms": 83298,
+      "at": "2026-10-05T22:47:27.793Z"
+    },
+    "portrait:dwarf:barbarian": {
+      "out": "portraits/dwarf-barbarian.webp",
+      "bytes": 238780,
+      "ms": 84576,
+      "at": "2026-10-05T22:47:29.097Z"
+    },
+    "portrait:dwarf:bard": {
+      "out": "portraits/dwarf-bard.webp",
+      "bytes": 208156,
+      "ms": 86714,
+      "at": "2026-10-05T22:47:31.235Z"
+    },
+    "portrait:dragonborn:wizard": {
+      "out": "portraits/dragonborn-wizard.webp",
+      "bytes": 236802,
+      "ms": 87674,
+      "at": "2026-10-05T22:47:32.195Z"
+    },
+    "portrait:dragonborn:sorcerer": {
+      "out": "portraits/dragonborn-sorcerer.webp",
+      "bytes": 251388,
+      "ms": 92244,
+      "at": "2026-10-05T22:47:36.763Z"
+    },
+    "portrait:dwarf:monk": {
+      "out": "portraits/dwarf-monk.webp",
+      "bytes": 199160,
+      "ms": 55695,
+      "at": "2026-10-05T22:48:26.931Z"
+    },
+    "portrait:dwarf:paladin": {
+      "out": "portraits/dwarf-paladin.webp",
+      "bytes": 241004,
+      "ms": 59945,
+      "at": "2026-10-05T22:48:32.140Z"
+    },
+    "portrait:dwarf:druid": {
+      "out": "portraits/dwarf-druid.webp",
+      "bytes": 249950,
+      "ms": 64428,
+      "at": "2026-10-05T22:48:32.221Z"
+    },
+    "portrait:dwarf:fighter": {
+      "out": "portraits/dwarf-fighter.webp",
+      "bytes": 232466,
+      "ms": 68269,
+      "at": "2026-10-05T22:48:37.366Z"
+    },
+    "portrait:dwarf:cleric": {
+      "out": "portraits/dwarf-cleric.webp",
+      "bytes": 248272,
+      "ms": 83685,
+      "at": "2026-10-05T22:48:45.645Z"
+    },
+    "portrait:dwarf:ranger": {
+      "out": "portraits/dwarf-ranger.webp",
+      "bytes": 189364,
+      "ms": 75314,
+      "at": "2026-10-05T22:48:52.078Z"
+    },
+    "portrait:dwarf:rogue": {
+      "out": "portraits/dwarf-rogue.webp",
+      "bytes": 182864,
+      "ms": 79393,
+      "at": "2026-10-05T22:49:46.325Z"
+    },
+    "portrait:dwarf:sorcerer": {
+      "out": "portraits/dwarf-sorcerer.webp",
+      "bytes": 243756,
+      "ms": 78341,
+      "at": "2026-10-05T22:49:50.481Z"
+    },
+    "portrait:elf:barbarian": {
+      "out": "portraits/elf-barbarian.webp",
+      "bytes": 194894,
+      "ms": 66139,
+      "at": "2026-10-05T22:49:51.785Z"
+    },
+    "portrait:dwarf:warlock": {
+      "out": "portraits/dwarf-warlock.webp",
+      "bytes": 226230,
+      "ms": 80714,
+      "at": "2026-10-05T22:49:52.935Z"
+    },
+    "portrait:dwarf:wizard": {
+      "out": "portraits/dwarf-wizard.webp",
+      "bytes": 223604,
+      "ms": 79228,
+      "at": "2026-10-05T22:49:56.595Z"
+    },
+    "portrait:elf:bard": {
+      "out": "portraits/elf-bard.webp",
+      "bytes": 213158,
+      "ms": 69892,
+      "at": "2026-10-05T22:50:01.970Z"
+    },
+    "portrait:elf:cleric": {
+      "out": "portraits/elf-cleric.webp",
+      "bytes": 214642,
+      "ms": 58699,
+      "at": "2026-10-05T22:50:45.024Z"
+    },
+    "portrait:elf:paladin": {
+      "out": "portraits/elf-paladin.webp",
+      "bytes": 225166,
+      "ms": 49949,
+      "at": "2026-10-05T22:50:46.544Z"
+    },
+    "portrait:elf:druid": {
+      "out": "portraits/elf-druid.webp",
+      "bytes": 198360,
+      "ms": 64667,
+      "at": "2026-10-05T22:50:55.149Z"
+    },
+    "portrait:elf:monk": {
+      "out": "portraits/elf-monk.webp",
+      "bytes": 149860,
+      "ms": 63044,
+      "at": "2026-10-05T22:50:55.979Z"
+    },
+    "portrait:elf:fighter": {
+      "out": "portraits/elf-fighter.webp",
+      "bytes": 213568,
+      "ms": 65148,
+      "at": "2026-10-05T22:50:56.934Z"
+    },
+    "portrait:elf:ranger": {
+      "out": "portraits/elf-ranger.webp",
+      "bytes": 198008,
+      "ms": 74900,
+      "at": "2026-10-05T22:51:16.870Z"
+    },
+    "portrait:elf:sorcerer": {
+      "out": "portraits/elf-sorcerer.webp",
+      "bytes": 218580,
+      "ms": 57974,
+      "at": "2026-10-05T22:51:44.518Z"
+    },
+    "portrait:elf:wizard": {
+      "out": "portraits/elf-wizard.webp",
+      "bytes": 177224,
+      "ms": 50375,
+      "at": "2026-10-05T22:51:46.354Z"
+    },
+    "portrait:elf:rogue": {
+      "out": "portraits/elf-rogue.webp",
+      "bytes": 174580,
+      "ms": 86451,
+      "at": "2026-10-05T22:52:11.475Z"
+    },
+    "portrait:elf:warlock": {
+      "out": "portraits/elf-warlock.webp",
+      "bytes": 201220,
+      "ms": 85561,
+      "at": "2026-10-05T22:52:20.710Z"
+    },
+    "portrait:gnome:bard": {
+      "out": "portraits/gnome-bard.webp",
+      "bytes": 224416,
+      "ms": 66736,
+      "at": "2026-10-05T22:52:23.606Z"
+    },
+    "portrait:gnome:barbarian": {
+      "out": "portraits/gnome-barbarian.webp",
+      "bytes": 233058,
+      "ms": 94426,
+      "at": "2026-10-05T22:52:31.361Z"
+    },
+    "portrait:gnome:cleric": {
+      "out": "portraits/gnome-cleric.webp",
+      "bytes": 217646,
+      "ms": 75924,
+      "at": "2026-10-05T22:53:00.442Z"
+    },
+    "portrait:gnome:druid": {
+      "out": "portraits/gnome-druid.webp",
+      "bytes": 224086,
+      "ms": 77225,
+      "at": "2026-10-05T22:53:03.579Z"
+    },
+    "portrait:gnome:monk": {
+      "out": "portraits/gnome-monk.webp",
+      "bytes": 175004,
+      "ms": 76791,
+      "at": "2026-10-05T22:53:37.501Z"
+    },
+    "portrait:gnome:paladin": {
+      "out": "portraits/gnome-paladin.webp",
+      "bytes": 228772,
+      "ms": 79444,
+      "at": "2026-10-05T22:53:43.051Z"
+    },
+    "portrait:gnome:ranger": {
+      "out": "portraits/gnome-ranger.webp",
+      "bytes": 205612,
+      "ms": 71694,
+      "at": "2026-10-05T22:53:43.055Z"
+    },
+    "portrait:gnome:fighter": {
+      "out": "portraits/gnome-fighter.webp",
+      "bytes": 211406,
+      "ms": 98511,
+      "at": "2026-10-05T22:53:49.986Z"
+    },
+    "portrait:gnome:rogue": {
+      "out": "portraits/gnome-rogue.webp",
+      "bytes": 181020,
+      "ms": 78500,
+      "at": "2026-10-05T22:54:18.942Z"
+    },
+    "portrait:gnome:sorcerer": {
+      "out": "portraits/gnome-sorcerer.webp",
+      "bytes": 216992,
+      "ms": 99483,
+      "at": "2026-10-05T22:54:43.062Z"
+    },
+    "portrait:gnome:wizard": {
+      "out": "portraits/gnome-wizard.webp",
+      "bytes": 233344,
+      "ms": 62033,
+      "at": "2026-10-05T22:54:45.084Z"
+    },
+    "portrait:half-elf:barbarian": {
+      "out": "portraits/half-elf-barbarian.webp",
+      "bytes": 209016,
+      "ms": 80390,
+      "at": "2026-10-05T22:55:03.446Z"
+    },
+    "portrait:gnome:warlock": {
+      "out": "portraits/gnome-warlock.webp",
+      "bytes": 224088,
+      "ms": 88167,
+      "at": "2026-10-05T22:55:05.669Z"
+    },
+    "portrait:half-elf:bard": {
+      "out": "portraits/half-elf-bard.webp",
+      "bytes": 186862,
+      "ms": 90514,
+      "at": "2026-10-05T22:55:20.501Z"
+    },
+    "portrait:half-elf:cleric": {
+      "out": "portraits/half-elf-cleric.webp",
+      "bytes": 179062,
+      "ms": 81211,
+      "at": "2026-10-05T22:55:40.153Z"
+    },
+    "portrait:half-elf:druid": {
+      "out": "portraits/half-elf-druid.webp",
+      "bytes": 200410,
+      "ms": 73359,
+      "at": "2026-10-05T22:55:56.422Z"
+    },
+    "portrait:half-elf:paladin": {
+      "out": "portraits/half-elf-paladin.webp",
+      "bytes": 214340,
+      "ms": 58738,
+      "at": "2026-10-05T22:56:04.407Z"
+    },
+    "portrait:half-elf:monk": {
+      "out": "portraits/half-elf-monk.webp",
+      "bytes": 168344,
+      "ms": 66933,
+      "at": "2026-10-05T22:56:10.380Z"
+    },
+    "portrait:half-elf:fighter": {
+      "out": "portraits/half-elf-fighter.webp",
+      "bytes": 220482,
+      "ms": 86625,
+      "at": "2026-10-05T22:56:11.709Z"
+    },
+    "portrait:half-elf:ranger": {
+      "out": "portraits/half-elf-ranger.webp",
+      "bytes": 177854,
+      "ms": 61992,
+      "at": "2026-10-05T22:56:22.493Z"
+    },
+    "portrait:half-elf:rogue": {
+      "out": "portraits/half-elf-rogue.webp",
+      "bytes": 173318,
+      "ms": 81589,
+      "at": "2026-10-05T22:57:01.742Z"
+    },
+    "portrait:half-elf:warlock": {
+      "out": "portraits/half-elf-warlock.webp",
+      "bytes": 186506,
+      "ms": 61429,
+      "at": "2026-10-05T22:57:05.837Z"
+    },
+    "portrait:half-elf:sorcerer": {
+      "out": "portraits/half-elf-sorcerer.webp",
+      "bytes": 234376,
+      "ms": 70452,
+      "at": "2026-10-05T22:57:06.875Z"
+    },
+    "portrait:half-elf:wizard": {
+      "out": "portraits/half-elf-wizard.webp",
+      "bytes": 199606,
+      "ms": 72338,
+      "at": "2026-10-05T22:57:22.719Z"
+    },
+    "portrait:half-orc:barbarian": {
+      "out": "portraits/half-orc-barbarian.webp",
+      "bytes": 200040,
+      "ms": 88365,
+      "at": "2026-10-05T22:57:40.074Z"
+    },
+    "portrait:half-orc:bard": {
+      "out": "portraits/half-orc-bard.webp",
+      "bytes": 187514,
+      "ms": 102139,
+      "at": "2026-10-05T22:58:04.632Z"
+    },
+    "portrait:half-orc:fighter": {
+      "out": "portraits/half-orc-fighter.webp",
+      "bytes": 193254,
+      "ms": 73351,
+      "at": "2026-10-05T22:58:20.226Z"
+    },
+    "portrait:half-orc:monk": {
+      "out": "portraits/half-orc-monk.webp",
+      "bytes": 190896,
+      "ms": 61257,
+      "at": "2026-10-05T22:58:23.976Z"
+    },
+    "portrait:half-orc:druid": {
+      "out": "portraits/half-orc-druid.webp",
+      "bytes": 207318,
+      "ms": 81945,
+      "at": "2026-10-05T22:58:27.783Z"
+    },
+    "portrait:half-orc:cleric": {
+      "out": "portraits/half-orc-cleric.webp",
+      "bytes": 217700,
+      "ms": 104355,
+      "at": "2026-10-05T22:58:46.098Z"
+    },
+    "portrait:half-orc:paladin": {
+      "out": "portraits/half-orc-paladin.webp",
+      "bytes": 180422,
+      "ms": 71914,
+      "at": "2026-10-05T22:58:51.988Z"
+    },
+    "portrait:half-orc:ranger": {
+      "out": "portraits/half-orc-ranger.webp",
+      "bytes": 176882,
+      "ms": 74338,
+      "at": "2026-10-05T22:59:18.971Z"
+    },
+    "portrait:half-orc:rogue": {
+      "out": "portraits/half-orc-rogue.webp",
+      "bytes": 167246,
+      "ms": 69333,
+      "at": "2026-10-05T22:59:29.560Z"
+    },
+    "portrait:half-orc:warlock": {
+      "out": "portraits/half-orc-warlock.webp",
+      "bytes": 198398,
+      "ms": 69907,
+      "at": "2026-10-05T22:59:37.690Z"
+    },
+    "portrait:half-orc:wizard": {
+      "out": "portraits/half-orc-wizard.webp",
+      "bytes": 204950,
+      "ms": 71670,
+      "at": "2026-10-05T22:59:57.768Z"
+    },
+    "portrait:halfling:bard": {
+      "out": "portraits/halfling-bard.webp",
+      "bytes": 200114,
+      "ms": 57061,
+      "at": "2026-10-05T23:00:16.033Z"
+    },
+    "portrait:halfling:barbarian": {
+      "out": "portraits/halfling-barbarian.webp",
+      "bytes": 218530,
+      "ms": 85781,
+      "at": "2026-10-05T23:00:17.769Z"
+    },
+    "portrait:half-orc:sorcerer": {
+      "out": "portraits/half-orc-sorcerer.webp",
+      "bytes": 198480,
+      "ms": 118060,
+      "at": "2026-10-05T23:00:22.037Z"
+    },
+    "portrait:halfling:cleric": {
+      "out": "portraits/halfling-cleric.webp",
+      "bytes": 192334,
+      "ms": 70651,
+      "at": "2026-10-05T23:00:40.211Z"
+    },
+    "portrait:halfling:druid": {
+      "out": "portraits/halfling-druid.webp",
+      "bytes": 221362,
+      "ms": 81772,
+      "at": "2026-10-05T23:00:59.462Z"
+    },
+    "portrait:halfling:paladin": {
+      "out": "portraits/halfling-paladin.webp",
+      "bytes": 214654,
+      "ms": 66340,
+      "at": "2026-10-05T23:01:24.110Z"
+    },
+    "portrait:halfling:fighter": {
+      "out": "portraits/halfling-fighter.webp",
+      "bytes": 195584,
+      "ms": 88630,
+      "at": "2026-10-05T23:01:26.398Z"
+    },
+    "portrait:halfling:ranger": {
+      "out": "portraits/halfling-ranger.webp",
+      "bytes": 173680,
+      "ms": 72935,
+      "at": "2026-10-05T23:01:34.972Z"
+    },
+    "portrait:halfling:monk": {
+      "out": "portraits/halfling-monk.webp",
+      "bytes": 183438,
+      "ms": 82207,
+      "at": "2026-10-05T23:01:38.240Z"
+    },
+    "portrait:halfling:rogue": {
+      "out": "portraits/halfling-rogue.webp",
+      "bytes": 175606,
+      "ms": 79305,
+      "at": "2026-10-05T23:01:59.516Z"
+    },
+    "portrait:halfling:sorcerer": {
+      "out": "portraits/halfling-sorcerer.webp",
+      "bytes": 201306,
+      "ms": 71784,
+      "at": "2026-10-05T23:02:11.246Z"
+    },
+    "portrait:halfling:wizard": {
+      "out": "portraits/halfling-wizard.webp",
+      "bytes": 233048,
+      "ms": 72025,
+      "at": "2026-10-05T23:02:38.424Z"
+    },
+    "portrait:halfling:warlock": {
+      "out": "portraits/halfling-warlock.webp",
+      "bytes": 200144,
+      "ms": 87613,
+      "at": "2026-10-05T23:02:51.723Z"
+    },
+    "portrait:human:cleric": {
+      "out": "portraits/human-cleric.webp",
+      "bytes": 222252,
+      "ms": 60144,
+      "at": "2026-10-05T23:02:59.660Z"
+    },
+    "portrait:human:barbarian": {
+      "out": "portraits/human-barbarian.webp",
+      "bytes": 258076,
+      "ms": 85458,
+      "at": "2026-10-05T23:03:00.430Z"
+    },
+    "portrait:human:bard": {
+      "out": "portraits/human-bard.webp",
+      "bytes": 217310,
+      "ms": 85222,
+      "at": "2026-10-05T23:03:03.462Z"
+    },
+    "portrait:human:druid": {
+      "out": "portraits/human-druid.webp",
+      "bytes": 239342,
+      "ms": 73752,
+      "at": "2026-10-05T23:03:24.998Z"
+    },
+    "portrait:human:fighter": {
+      "out": "portraits/human-fighter.webp",
+      "bytes": 208138,
+      "ms": 89559,
+      "at": "2026-10-05T23:04:07.984Z"
+    },
+    "portrait:human:monk": {
+      "out": "portraits/human-monk.webp",
+      "bytes": 154438,
+      "ms": 76899,
+      "at": "2026-10-05T23:04:08.622Z"
+    },
+    "portrait:human:ranger": {
+      "out": "portraits/human-ranger.webp",
+      "bytes": 206668,
+      "ms": 79629,
+      "at": "2026-10-05T23:04:20.059Z"
+    },
+    "portrait:human:paladin": {
+      "out": "portraits/human-paladin.webp",
+      "bytes": 244670,
+      "ms": 82081,
+      "at": "2026-10-05T23:04:21.741Z"
+    },
+    "portrait:human:rogue": {
+      "out": "portraits/human-rogue.webp",
+      "bytes": 183858,
+      "ms": 102721,
+      "at": "2026-10-05T23:04:46.183Z"
+    },
+    "portrait:human:sorcerer": {
+      "out": "portraits/human-sorcerer.webp",
+      "bytes": 205990,
+      "ms": 87303,
+      "at": "2026-10-05T23:04:52.302Z"
+    },
+    "portrait:human:wizard": {
+      "out": "portraits/human-wizard.webp",
+      "bytes": 189052,
+      "ms": 65983,
+      "at": "2026-10-05T23:05:14.605Z"
+    },
+    "portrait:human:warlock": {
+      "out": "portraits/human-warlock.webp",
+      "bytes": 184750,
+      "ms": 82218,
+      "at": "2026-10-05T23:05:30.202Z"
+    },
+    "portrait:tiefling:bard": {
+      "out": "portraits/tiefling-bard.webp",
+      "bytes": 194228,
+      "ms": 75090,
+      "at": "2026-10-05T23:05:36.832Z"
+    },
+    "portrait:tiefling:barbarian": {
+      "out": "portraits/tiefling-barbarian.webp",
+      "bytes": 219928,
+      "ms": 87462,
+      "at": "2026-10-05T23:05:47.521Z"
+    },
+    "portrait:tiefling:cleric": {
+      "out": "portraits/tiefling-cleric.webp",
+      "bytes": 159616,
+      "ms": 67275,
+      "at": "2026-10-05T23:05:53.459Z"
+    },
+    "portrait:tiefling:druid": {
+      "out": "portraits/tiefling-druid.webp",
+      "bytes": 208806,
+      "ms": 77591,
+      "at": "2026-10-05T23:06:09.893Z"
+    },
+    "portrait:tiefling:fighter": {
+      "out": "portraits/tiefling-fighter.webp",
+      "bytes": 186438,
+      "ms": 55590,
+      "at": "2026-10-05T23:06:10.195Z"
+    },
+    "portrait:tiefling:monk": {
+      "out": "portraits/tiefling-monk.webp",
+      "bytes": 178926,
+      "ms": 61445,
+      "at": "2026-10-05T23:06:31.648Z"
+    },
+    "portrait:tiefling:ranger": {
+      "out": "portraits/tiefling-ranger.webp",
+      "bytes": 175052,
+      "ms": 67622,
+      "at": "2026-10-05T23:06:55.143Z"
+    },
+    "portrait:tiefling:rogue": {
+      "out": "portraits/tiefling-rogue.webp",
+      "bytes": 162836,
+      "ms": 65314,
+      "at": "2026-10-05T23:06:58.773Z"
+    },
+    "portrait:tiefling:paladin": {
+      "out": "portraits/tiefling-paladin.webp",
+      "bytes": 211084,
+      "ms": 89279,
+      "at": "2026-10-05T23:07:06.111Z"
+    },
+    "portrait:tiefling:sorcerer": {
+      "out": "portraits/tiefling-sorcerer.webp",
+      "bytes": 225954,
+      "ms": 69880,
+      "at": "2026-10-05T23:07:19.773Z"
+    },
+    "portrait:tiefling:warlock": {
+      "out": "portraits/tiefling-warlock.webp",
+      "bytes": 185634,
+      "ms": 78087,
+      "at": "2026-10-05T23:07:28.282Z"
+    },
+    "portrait:tiefling:wizard": {
+      "out": "portraits/tiefling-wizard.webp",
+      "bytes": 187346,
+      "ms": 78200,
+      "at": "2026-10-05T23:07:49.848Z"
+    },
+    "monster:hobgoblin": {
+      "out": "monsters/hobgoblin.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.540Z"
+    },
+    "monster:goblin": {
+      "out": "monsters/goblin.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.539Z"
+    },
+    "monster:bugbear": {
+      "out": "monsters/bugbear.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.540Z"
+    },
+    "monster:orc": {
+      "out": "monsters/orc.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.540Z"
+    },
+    "monster:kobold": {
+      "out": "monsters/kobold.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.540Z"
+    },
+    "monster:bandit": {
+      "out": "monsters/bandit.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.540Z"
+    },
+    "monster:gnoll": {
+      "out": "monsters/gnoll.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.541Z"
+    },
+    "monster:lizardfolk": {
+      "out": "monsters/lizardfolk.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.541Z"
+    },
+    "monster:adult-brass-dragon": {
+      "out": "monsters/adult-brass-dragon.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.541Z"
+    },
+    "monster:adult-blue-dragon": {
+      "out": "monsters/adult-blue-dragon.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.540Z"
+    },
+    "monster:aboleth": {
+      "out": "monsters/aboleth.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.541Z"
+    },
+    "monster:adult-black-dragon": {
+      "out": "monsters/adult-black-dragon.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.540Z"
+    },
+    "monster:acolyte": {
+      "out": "monsters/acolyte.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.541Z"
+    },
+    "monster:adult-bronze-dragon": {
+      "out": "monsters/adult-bronze-dragon.webp",
+      "skipped": true,
+      "at": "2026-10-05T23:12:08.541Z"
+    },
+    "monster:wolf": {
+      "out": "monsters/wolf.webp",
+      "bytes": 248378,
+      "ms": 70027,
+      "at": "2026-10-05T23:13:18.571Z"
+    },
+    "monster:dire-wolf": {
+      "out": "monsters/dire-wolf.webp",
+      "bytes": 264754,
+      "ms": 75048,
+      "at": "2026-10-05T23:13:23.617Z"
+    },
+    "monster:skeleton": {
+      "out": "monsters/skeleton.webp",
+      "bytes": 192208,
+      "ms": 75864,
+      "at": "2026-10-05T23:13:24.434Z"
+    },
+    "monster:wight": {
+      "out": "monsters/wight.webp",
+      "bytes": 203242,
+      "ms": 76082,
+      "at": "2026-10-05T23:13:24.653Z"
+    },
+    "monster:zombie": {
+      "out": "monsters/zombie.webp",
+      "bytes": 212048,
+      "ms": 78070,
+      "at": "2026-10-05T23:13:26.640Z"
+    },
+    "monster:ghoul": {
+      "out": "monsters/ghoul.webp",
+      "bytes": 179792,
+      "ms": 80675,
+      "at": "2026-10-05T23:13:29.246Z"
+    },
+    "monster:ghost": {
+      "out": "monsters/ghost.webp",
+      "bytes": 130038,
+      "ms": 69937,
+      "at": "2026-10-05T23:14:28.509Z"
+    },
+    "monster:owlbear": {
+      "out": "monsters/owlbear.webp",
+      "bytes": 236778,
+      "ms": 70642,
+      "at": "2026-10-05T23:14:35.296Z"
+    },
+    "monster:ogre": {
+      "out": "monsters/ogre.webp",
+      "bytes": 211136,
+      "ms": 73346,
+      "at": "2026-10-05T23:14:36.963Z"
+    },
+    "monster:manticore": {
+      "out": "monsters/manticore.webp",
+      "bytes": 233164,
+      "ms": 73111,
+      "at": "2026-10-05T23:14:39.752Z"
+    },
+    "monster:minotaur": {
+      "out": "monsters/minotaur.webp",
+      "bytes": 226990,
+      "ms": 76079,
+      "at": "2026-10-05T23:14:45.326Z"
+    },
+    "monster:troll": {
+      "out": "monsters/troll.webp",
+      "bytes": 216994,
+      "ms": 83974,
+      "at": "2026-10-05T23:14:48.408Z"
+    },
+    "monster:adult-red-dragon": {
+      "out": "monsters/adult-red-dragon.webp",
+      "bytes": 240216,
+      "ms": 59662,
+      "at": "2026-10-05T23:15:34.959Z"
+    },
+    "monster:young-red-dragon": {
+      "out": "monsters/young-red-dragon.webp",
+      "bytes": 254090,
+      "ms": 70229,
+      "at": "2026-10-05T23:15:38.738Z"
+    },
+    "monster:adult-green-dragon": {
+      "out": "monsters/adult-green-dragon.webp",
+      "bytes": 208518,
+      "ms": 70793,
+      "at": "2026-10-05T23:15:47.757Z"
+    },
+    "monster:hill-giant": {
+      "out": "monsters/hill-giant.webp",
+      "bytes": 194816,
+      "ms": 64383,
+      "at": "2026-10-05T23:15:52.791Z"
+    },
+    "monster:adult-white-dragon": {
+      "out": "monsters/adult-white-dragon.webp",
+      "bytes": 213218,
+      "ms": 84382,
+      "at": "2026-10-05T23:16:04.140Z"
+    },
+    "monster:adult-gold-dragon": {
+      "out": "monsters/adult-gold-dragon.webp",
+      "bytes": 258496,
+      "ms": 78948,
+      "at": "2026-10-05T23:16:04.275Z"
+    },
+    "monster:water-elemental": {
+      "out": "monsters/water-elemental.webp",
+      "bytes": 255652,
+      "ms": 57706,
+      "at": "2026-10-05T23:16:45.464Z"
+    },
+    "monster:stone-giant": {
+      "out": "monsters/stone-giant.webp",
+      "bytes": 184814,
+      "ms": 75916,
+      "at": "2026-10-05T23:16:50.875Z"
+    },
+    "monster:fire-elemental": {
+      "out": "monsters/fire-elemental.webp",
+      "bytes": 298650,
+      "ms": 76907,
+      "at": "2026-10-05T23:16:55.645Z"
+    },
+    "monster:gelatinous-cube": {
+      "out": "monsters/gelatinous-cube.webp",
+      "bytes": 233212,
+      "ms": 51386,
+      "at": "2026-10-05T23:16:55.661Z"
+    },
+    "monster:air-elemental": {
+      "out": "monsters/air-elemental.webp",
+      "bytes": 205256,
+      "ms": 80187,
+      "at": "2026-10-05T23:17:12.978Z"
+    },
+    "monster:earth-elemental": {
+      "out": "monsters/earth-elemental.webp",
+      "bytes": 225520,
+      "ms": 78152,
+      "at": "2026-10-05T23:17:22.292Z"
+    },
+    "monster:black-pudding": {
+      "out": "monsters/black-pudding.webp",
+      "bytes": 205872,
+      "ms": 57637,
+      "at": "2026-10-05T23:17:43.101Z"
+    },
+    "monster:animated-armor": {
+      "out": "monsters/animated-armor.webp",
+      "bytes": 211162,
+      "ms": 75146,
+      "at": "2026-10-05T23:18:06.021Z"
+    },
+    "monster:hell-hound": {
+      "out": "monsters/hell-hound.webp",
+      "bytes": 237730,
+      "ms": 54954,
+      "at": "2026-10-05T23:18:07.932Z"
+    },
+    "monster:clay-golem": {
+      "out": "monsters/clay-golem.webp",
+      "bytes": 232300,
+      "ms": 75308,
+      "at": "2026-10-05T23:18:10.969Z"
+    },
+    "monster:iron-golem": {
+      "out": "monsters/iron-golem.webp",
+      "bytes": 202296,
+      "ms": 90197,
+      "at": "2026-10-05T23:18:25.842Z"
+    },
+    "monster:imp": {
+      "out": "monsters/imp.webp",
+      "bytes": 219806,
+      "ms": 73795,
+      "at": "2026-10-05T23:18:36.087Z"
+    },
+    "monster:balor": {
+      "out": "monsters/balor.webp",
+      "bytes": 258388,
+      "ms": 87389,
+      "at": "2026-10-05T23:19:10.490Z"
+    },
+    "monster:lich": {
+      "out": "monsters/lich.webp",
+      "bytes": 191450,
+      "ms": 78440,
+      "at": "2026-10-05T23:19:24.461Z"
+    },
+    "monster:basilisk": {
+      "out": "monsters/basilisk.webp",
+      "bytes": 222722,
+      "ms": 65048,
+      "at": "2026-10-05T23:19:30.890Z"
+    },
+    "monster:shambling-mound": {
+      "out": "monsters/shambling-mound.webp",
+      "bytes": 195500,
+      "ms": 81003,
+      "at": "2026-10-05T23:19:31.972Z"
+    },
+    "monster:vampire": {
+      "out": "monsters/vampire.webp",
+      "bytes": 165268,
+      "ms": 89294,
+      "at": "2026-10-05T23:19:37.226Z"
+    },
+    "monster:hydra": {
+      "out": "monsters/hydra.webp",
+      "bytes": 194452,
+      "ms": 86391,
+      "at": "2026-10-05T23:20:02.479Z"
+    },
+    "monster:chimera": {
+      "out": "monsters/chimera.webp",
+      "bytes": 266416,
+      "ms": 58571,
+      "at": "2026-10-05T23:20:09.062Z"
+    },
+    "monster:griffon": {
+      "out": "monsters/griffon.webp",
+      "bytes": 228288,
+      "ms": 75726,
+      "at": "2026-10-05T23:20:40.187Z"
+    },
+    "monster:guard": {
+      "out": "monsters/guard.webp",
+      "bytes": 185294,
+      "ms": 66500,
+      "at": "2026-10-05T23:20:43.727Z"
+    },
+    "monster:worg": {
+      "out": "monsters/worg.webp",
+      "bytes": 224244,
+      "ms": 80769,
+      "at": "2026-10-05T23:20:51.659Z"
+    },
+    "monster:cultist": {
+      "out": "monsters/cultist.webp",
+      "bytes": 201620,
+      "ms": 90877,
+      "at": "2026-10-05T23:21:02.849Z"
+    },
+    "monster:mage": {
+      "out": "monsters/mage.webp",
+      "bytes": 188848,
+      "ms": 58773,
+      "at": "2026-10-05T23:21:07.835Z"
+    },
+    "monster:knight": {
+      "out": "monsters/knight.webp",
+      "bytes": 216236,
+      "ms": 75178,
+      "at": "2026-10-05T23:21:17.657Z"
+    },
+    "monster:brown-bear": {
+      "out": "monsters/brown-bear.webp",
+      "bytes": 225456,
+      "ms": 75145,
+      "at": "2026-10-05T23:21:58.872Z"
+    },
+    "monster:giant-rat": {
+      "out": "monsters/giant-rat.webp",
+      "bytes": 220266,
+      "ms": 56487,
+      "at": "2026-10-05T23:21:59.336Z"
+    },
+    "monster:priest": {
+      "out": "monsters/priest.webp",
+      "bytes": 217132,
+      "ms": 79233,
+      "at": "2026-10-05T23:21:59.420Z"
+    },
+    "monster:giant-spider": {
+      "out": "monsters/giant-spider.webp",
+      "bytes": 241536,
+      "ms": 72184,
+      "at": "2026-10-05T23:22:03.844Z"
+    },
+    "monster:werewolf": {
+      "out": "monsters/werewolf.webp",
+      "bytes": 189662,
+      "ms": 64068,
+      "at": "2026-10-05T23:22:21.725Z"
+    },
+    "monster:wererat": {
+      "out": "monsters/wererat.webp",
+      "bytes": 211552,
+      "ms": 76635,
+      "at": "2026-10-05T23:22:24.470Z"
+    },
+    "monster:_type-aberration": {
+      "out": "monsters/_type-aberration.webp",
+      "bytes": 175284,
+      "ms": 65480,
+      "at": "2026-10-05T23:23:04.353Z"
+    },
+    "monster:_type-construct": {
+      "out": "monsters/_type-construct.webp",
+      "bytes": 227040,
+      "ms": 68029,
+      "at": "2026-10-05T23:23:11.873Z"
+    },
+    "monster:_type-beast": {
+      "out": "monsters/_type-beast.webp",
+      "bytes": 217964,
+      "ms": 75921,
+      "at": "2026-10-05T23:23:15.257Z"
+    },
+    "monster:_type-celestial": {
+      "out": "monsters/_type-celestial.webp",
+      "bytes": 279462,
+      "ms": 81052,
+      "at": "2026-10-05T23:23:20.472Z"
+    },
+    "monster:_type-dragon": {
+      "out": "monsters/_type-dragon.webp",
+      "bytes": 215394,
+      "ms": 79433,
+      "at": "2026-10-05T23:23:41.158Z"
+    },
+    "monster:_type-elemental": {
+      "out": "monsters/_type-elemental.webp",
+      "bytes": 250922,
+      "ms": 78769,
+      "at": "2026-10-05T23:23:43.240Z"
+    },
+    "monster:_type-fiend": {
+      "out": "monsters/_type-fiend.webp",
+      "bytes": 223420,
+      "ms": 72914,
+      "at": "2026-10-05T23:24:24.787Z"
+    },
+    "monster:_type-fey": {
+      "out": "monsters/_type-fey.webp",
+      "bytes": 228016,
+      "ms": 82782,
+      "at": "2026-10-05T23:24:27.136Z"
+    },
+    "monster:_type-humanoid": {
+      "out": "monsters/_type-humanoid.webp",
+      "bytes": 224054,
+      "ms": 69090,
+      "at": "2026-10-05T23:24:29.562Z"
+    },
+    "monster:_type-giant": {
+      "out": "monsters/_type-giant.webp",
+      "bytes": 220328,
+      "ms": 88017,
+      "at": "2026-10-05T23:24:43.274Z"
+    },
+    "monster:_type-monstrosity": {
+      "out": "monsters/_type-monstrosity.webp",
+      "bytes": 239222,
+      "ms": 72523,
+      "at": "2026-10-05T23:24:53.681Z"
+    },
+    "monster:_type-ooze": {
+      "out": "monsters/_type-ooze.webp",
+      "bytes": 205476,
+      "ms": 85609,
+      "at": "2026-10-05T23:25:08.849Z"
+    },
+    "monster:allosaurus": {
+      "out": "monsters/allosaurus.webp",
+      "bytes": 231454,
+      "ms": 53278,
+      "at": "2026-10-05T23:25:46.960Z"
+    },
+    "monster:_type-undead": {
+      "out": "monsters/_type-undead.webp",
+      "bytes": 200250,
+      "ms": 81120,
+      "at": "2026-10-05T23:25:48.257Z"
+    },
+    "monster:_type-plant": {
+      "out": "monsters/_type-plant.webp",
+      "bytes": 232150,
+      "ms": 87462,
+      "at": "2026-10-05T23:25:52.250Z"
+    },
+    "monster:adult-copper-dragon": {
+      "out": "monsters/adult-copper-dragon.webp",
+      "bytes": 224076,
+      "ms": 94899,
+      "at": "2026-10-05T23:26:04.461Z"
+    },
+    "monster:adult-silver-dragon": {
+      "out": "monsters/adult-silver-dragon.webp",
+      "bytes": 181272,
+      "ms": 84041,
+      "at": "2026-10-05T23:26:07.315Z"
+    },
+    "monster:ancient-black-dragon": {
+      "out": "monsters/ancient-black-dragon.webp",
+      "bytes": 221882,
+      "ms": 63882,
+      "at": "2026-10-05T23:26:12.732Z"
+    },
+    "monster:ancient-bronze-dragon": {
+      "out": "monsters/ancient-bronze-dragon.webp",
+      "bytes": 252170,
+      "ms": 65972,
+      "at": "2026-10-05T23:26:58.222Z"
+    },
+    "monster:ancient-brass-dragon": {
+      "out": "monsters/ancient-brass-dragon.webp",
+      "bytes": 233862,
+      "ms": 71663,
+      "at": "2026-10-05T23:26:59.920Z"
+    },
+    "monster:ancient-blue-dragon": {
+      "out": "monsters/ancient-blue-dragon.webp",
+      "bytes": 228840,
+      "ms": 73519,
+      "at": "2026-10-05T23:27:00.479Z"
+    },
+    "monster:ancient-copper-dragon": {
+      "out": "monsters/ancient-copper-dragon.webp",
+      "bytes": 231024,
+      "ms": 70243,
+      "at": "2026-10-05T23:27:14.705Z"
+    },
+    "monster:ancient-gold-dragon": {
+      "out": "monsters/ancient-gold-dragon.webp",
+      "bytes": 217820,
+      "ms": 76489,
+      "at": "2026-10-05T23:27:23.804Z"
+    },
+    "monster:ancient-green-dragon": {
+      "out": "monsters/ancient-green-dragon.webp",
+      "bytes": 235404,
+      "ms": 74048,
+      "at": "2026-10-05T23:27:26.781Z"
+    },
+    "monster:ancient-white-dragon": {
+      "out": "monsters/ancient-white-dragon.webp",
+      "bytes": 245874,
+      "ms": 61927,
+      "at": "2026-10-05T23:28:02.407Z"
+    },
+    "monster:ancient-red-dragon": {
+      "out": "monsters/ancient-red-dragon.webp",
+      "bytes": 231952,
+      "ms": 67720,
+      "at": "2026-10-05T23:28:05.942Z"
+    },
+    "monster:ancient-silver-dragon": {
+      "out": "monsters/ancient-silver-dragon.webp",
+      "bytes": 209058,
+      "ms": 69618,
+      "at": "2026-10-05T23:28:09.538Z"
+    },
+    "monster:androsphinx": {
+      "out": "monsters/androsphinx.webp",
+      "bytes": 201560,
+      "ms": 70030,
+      "at": "2026-10-05T23:28:24.735Z"
+    },
+    "monster:ankheg": {
+      "out": "monsters/ankheg.webp",
+      "bytes": 256034,
+      "ms": 63124,
+      "at": "2026-10-05T23:28:26.928Z"
+    },
+    "monster:ankylosaurus": {
+      "out": "monsters/ankylosaurus.webp",
+      "bytes": 216082,
+      "ms": 73207,
+      "at": "2026-10-05T23:28:39.988Z"
+    },
+    "monster:ape": {
+      "out": "monsters/ape.webp",
+      "bytes": 205542,
+      "ms": 62132,
+      "at": "2026-10-05T23:29:04.539Z"
+    },
+    "monster:archmage": {
+      "out": "monsters/archmage.webp",
+      "bytes": 217160,
+      "ms": 56438,
+      "at": "2026-10-05T23:29:05.976Z"
+    },
+    "monster:archelon": {
+      "out": "monsters/archelon.webp",
+      "bytes": 242330,
+      "ms": 62881,
+      "at": "2026-10-05T23:29:08.824Z"
+    },
+    "monster:awakened-shrub": {
+      "out": "monsters/awakened-shrub.webp",
+      "bytes": 212990,
+      "ms": 53708,
+      "at": "2026-10-05T23:29:20.636Z"
+    },
+    "monster:assassin": {
+      "out": "monsters/assassin.webp",
+      "bytes": 194602,
+      "ms": 57084,
+      "at": "2026-10-05T23:29:21.819Z"
+    },
+    "monster:awakened-tree": {
+      "out": "monsters/awakened-tree.webp",
+      "bytes": 237152,
+      "ms": 84817,
+      "at": "2026-10-05T23:30:04.805Z"
+    },
+    "monster:axe-beak": {
+      "out": "monsters/axe-beak.webp",
+      "bytes": 217300,
+      "ms": 76448,
+      "at": "2026-10-05T23:30:20.992Z"
+    },
+    "monster:baboon": {
+      "out": "monsters/baboon.webp",
+      "bytes": 199596,
+      "ms": 75258,
+      "at": "2026-10-05T23:30:24.083Z"
+    },
+    "monster:bandit-captain": {
+      "out": "monsters/bandit-captain.webp",
+      "bytes": 183194,
+      "ms": 67713,
+      "at": "2026-10-05T23:30:29.532Z"
+    },
+    "monster:azer": {
+      "out": "monsters/azer.webp",
+      "bytes": 252468,
+      "ms": 86638,
+      "at": "2026-10-05T23:30:32.614Z"
+    },
+    "monster:badger": {
+      "out": "monsters/badger.webp",
+      "bytes": 230722,
+      "ms": 86564,
+      "at": "2026-10-05T23:30:47.200Z"
+    },
+    "monster:bat": {
+      "out": "monsters/bat.webp",
+      "bytes": 202482,
+      "ms": 57105,
+      "at": "2026-10-05T23:31:18.097Z"
+    },
+    "monster:bearded-devil": {
+      "out": "monsters/bearded-devil.webp",
+      "bytes": 182352,
+      "ms": 59539,
+      "at": "2026-10-05T23:31:23.623Z"
+    },
+    "monster:barbed-devil": {
+      "out": "monsters/barbed-devil.webp",
+      "bytes": 215408,
+      "ms": 85953,
+      "at": "2026-10-05T23:31:30.759Z"
+    },
+    "monster:black-bear": {
+      "out": "monsters/black-bear.webp",
+      "bytes": 207648,
+      "ms": 55359,
+      "at": "2026-10-05T23:31:42.560Z"
+    },
+    "monster:berserker": {
+      "out": "monsters/berserker.webp",
+      "bytes": 233836,
+      "ms": 78937,
+      "at": "2026-10-05T23:31:51.552Z"
+    },
+    "monster:behir": {
+      "out": "monsters/behir.webp",
+      "bytes": 218578,
+      "ms": 83879,
+      "at": "2026-10-05T23:31:53.411Z"
+    },
+    "monster:black-dragon-wyrmling": {
+      "out": "monsters/black-dragon-wyrmling.webp",
+      "bytes": 205306,
+      "ms": 69509,
+      "at": "2026-10-05T23:32:27.607Z"
+    },
+    "monster:blood-hawk": {
+      "out": "monsters/blood-hawk.webp",
+      "bytes": 209962,
+      "ms": 68475,
+      "at": "2026-10-05T23:32:39.235Z"
+    },
+    "monster:blink-dog": {
+      "out": "monsters/blink-dog.webp",
+      "bytes": 171152,
+      "ms": 86742,
+      "at": "2026-10-05T23:32:50.365Z"
+    },
+    "monster:boar": {
+      "out": "monsters/boar.webp",
+      "bytes": 239482,
+      "ms": 66718,
+      "at": "2026-10-05T23:32:58.271Z"
+    },
+    "monster:blue-dragon-wyrmling": {
+      "out": "monsters/blue-dragon-wyrmling.webp",
+      "bytes": 188214,
+      "ms": 86086,
+      "at": "2026-10-05T23:33:08.646Z"
+    },
+    "monster:bone-devil": {
+      "out": "monsters/bone-devil.webp",
+      "bytes": 235474,
+      "ms": 76733,
+      "at": "2026-10-05T23:33:10.144Z"
+    },
+    "monster:brass-dragon-wyrmling": {
+      "out": "monsters/brass-dragon-wyrmling.webp",
+      "bytes": 208764,
+      "ms": 69204,
+      "at": "2026-10-05T23:33:36.812Z"
+    },
+    "monster:bronze-dragon-wyrmling": {
+      "out": "monsters/bronze-dragon-wyrmling.webp",
+      "bytes": 234730,
+      "ms": 67958,
+      "at": "2026-10-05T23:33:47.194Z"
+    },
+    "monster:bulette": {
+      "out": "monsters/bulette.webp",
+      "bytes": 235348,
+      "ms": 59941,
+      "at": "2026-10-05T23:33:50.307Z"
+    },
+    "monster:cat": {
+      "out": "monsters/cat.webp",
+      "bytes": 259876,
+      "ms": 56614,
+      "at": "2026-10-05T23:34:05.261Z"
+    },
+    "monster:camel": {
+      "out": "monsters/camel.webp",
+      "bytes": 222120,
+      "ms": 77105,
+      "at": "2026-10-05T23:34:15.377Z"
+    },
+    "monster:centaur": {
+      "out": "monsters/centaur.webp",
+      "bytes": 208262,
+      "ms": 79649,
+      "at": "2026-10-05T23:34:29.793Z"
+    },
+    "monster:chuul": {
+      "out": "monsters/chuul.webp",
+      "bytes": 228846,
+      "ms": 54723,
+      "at": "2026-10-05T23:34:41.917Z"
+    },
+    "monster:chain-devil": {
+      "out": "monsters/chain-devil.webp",
+      "bytes": 207376,
+      "ms": 73391,
+      "at": "2026-10-05T23:34:50.204Z"
+    },
+    "monster:cloaker": {
+      "out": "monsters/cloaker.webp",
+      "bytes": 154360,
+      "ms": 71858,
+      "at": "2026-10-05T23:35:02.166Z"
+    },
+    "monster:cockatrice": {
+      "out": "monsters/cockatrice.webp",
+      "bytes": 190360,
+      "ms": 66789,
+      "at": "2026-10-05T23:35:22.166Z"
+    },
+    "monster:cloud-giant": {
+      "out": "monsters/cloud-giant.webp",
+      "bytes": 154020,
+      "ms": 88462,
+      "at": "2026-10-05T23:35:33.723Z"
+    },
+    "monster:constrictor-snake": {
+      "out": "monsters/constrictor-snake.webp",
+      "bytes": 211756,
+      "ms": 58273,
+      "at": "2026-10-05T23:35:40.190Z"
+    },
+    "monster:commoner": {
+      "out": "monsters/commoner.webp",
+      "bytes": 189360,
+      "ms": 89220,
+      "at": "2026-10-05T23:35:59.013Z"
+    },
+    "monster:couatl": {
+      "out": "monsters/couatl.webp",
+      "bytes": 210722,
+      "ms": 75360,
+      "at": "2026-10-05T23:36:17.527Z"
+    },
+    "monster:copper-dragon-wyrmling": {
+      "out": "monsters/copper-dragon-wyrmling.webp",
+      "bytes": 229452,
+      "ms": 95951,
+      "at": "2026-10-05T23:36:26.156Z"
+    },
+    "monster:crab": {
+      "out": "monsters/crab.webp",
+      "bytes": 246954,
+      "ms": 66786,
+      "at": "2026-10-05T23:36:28.953Z"
+    },
+    "monster:crocodile": {
+      "out": "monsters/crocodile.webp",
+      "bytes": 207440,
+      "ms": 58817,
+      "at": "2026-10-05T23:36:32.540Z"
+    },
+    "monster:cult-fanatic": {
+      "out": "monsters/cult-fanatic.webp",
+      "bytes": 179580,
+      "ms": 82899,
+      "at": "2026-10-05T23:37:03.089Z"
+    },
+    "monster:darkmantle": {
+      "out": "monsters/darkmantle.webp",
+      "bytes": 223200,
+      "ms": 65279,
+      "at": "2026-10-05T23:37:04.293Z"
+    },
+    "monster:deer": {
+      "out": "monsters/deer.webp",
+      "bytes": 211554,
+      "ms": 62683,
+      "at": "2026-10-05T23:37:31.636Z"
+    },
+    "monster:death-dog": {
+      "out": "monsters/death-dog.webp",
+      "bytes": 178086,
+      "ms": 75904,
+      "at": "2026-10-05T23:37:33.432Z"
+    },
+    "monster:deva": {
+      "out": "monsters/deva.webp",
+      "bytes": 238086,
+      "ms": 66745,
+      "at": "2026-10-05T23:37:39.285Z"
+    },
+    "monster:deep-gnome-svirfneblin": {
+      "out": "monsters/deep-gnome-svirfneblin.webp",
+      "bytes": 183112,
+      "ms": 84125,
+      "at": "2026-10-05T23:37:50.281Z"
+    },
+    "monster:djinni": {
+      "out": "monsters/djinni.webp",
+      "bytes": 230628,
+      "ms": 87486,
+      "at": "2026-10-05T23:38:30.577Z"
+    },
+    "monster:doppelganger": {
+      "out": "monsters/doppelganger.webp",
+      "bytes": 147502,
+      "ms": 89075,
+      "at": "2026-10-05T23:38:33.368Z"
+    },
+    "monster:dretch": {
+      "out": "monsters/dretch.webp",
+      "bytes": 219714,
+      "ms": 66554,
+      "at": "2026-10-05T23:38:45.839Z"
+    },
+    "monster:draft-horse": {
+      "out": "monsters/draft-horse.webp",
+      "bytes": 200540,
+      "ms": 77944,
+      "at": "2026-10-05T23:38:49.580Z"
+    },
+    "monster:drider": {
+      "out": "monsters/drider.webp",
+      "bytes": 209910,
+      "ms": 59923,
+      "at": "2026-10-05T23:38:50.205Z"
+    },
+    "monster:dragon-turtle": {
+      "out": "monsters/dragon-turtle.webp",
+      "bytes": 236484,
+      "ms": 83073,
+      "at": "2026-10-05T23:38:56.505Z"
+    },
+    "monster:drow": {
+      "out": "monsters/drow.webp",
+      "bytes": 204028,
+      "ms": 73469,
+      "at": "2026-10-05T23:39:44.046Z"
+    },
+    "monster:dust-mephit": {
+      "out": "monsters/dust-mephit.webp",
+      "bytes": 217592,
+      "ms": 53994,
+      "at": "2026-10-05T23:39:44.200Z"
+    },
+    "monster:dryad": {
+      "out": "monsters/dryad.webp",
+      "bytes": 242706,
+      "ms": 68406,
+      "at": "2026-10-05T23:39:54.246Z"
+    },
+    "monster:eagle": {
+      "out": "monsters/eagle.webp",
+      "bytes": 195978,
+      "ms": 59474,
+      "at": "2026-10-05T23:39:55.979Z"
+    },
+    "monster:druid": {
+      "out": "monsters/druid.webp",
+      "bytes": 247556,
+      "ms": 86535,
+      "at": "2026-10-05T23:39:59.903Z"
+    },
+    "monster:duergar": {
+      "out": "monsters/duergar.webp",
+      "bytes": 207006,
+      "ms": 75970,
+      "at": "2026-10-05T23:40:05.551Z"
+    },
+    "monster:elk": {
+      "out": "monsters/elk.webp",
+      "bytes": 213382,
+      "ms": 50934,
+      "at": "2026-10-05T23:40:45.180Z"
+    },
+    "monster:efreeti": {
+      "out": "monsters/efreeti.webp",
+      "bytes": 260110,
+      "ms": 72890,
+      "at": "2026-10-05T23:40:56.937Z"
+    },
+    "monster:elephant": {
+      "out": "monsters/elephant.webp",
+      "bytes": 217702,
+      "ms": 74059,
+      "at": "2026-10-05T23:40:58.259Z"
+    },
+    "monster:erinyes": {
+      "out": "monsters/erinyes.webp",
+      "bytes": 200264,
+      "ms": 70206,
+      "at": "2026-10-05T23:41:06.186Z"
+    },
+    "monster:ettercap": {
+      "out": "monsters/ettercap.webp",
+      "bytes": 224182,
+      "ms": 72816,
+      "at": "2026-10-05T23:41:12.719Z"
+    },
+    "monster:ettin": {
+      "out": "monsters/ettin.webp",
+      "bytes": 223592,
+      "ms": 87253,
+      "at": "2026-10-05T23:41:32.804Z"
+    },
+    "monster:flying-snake": {
+      "out": "monsters/flying-snake.webp",
+      "bytes": 177578,
+      "ms": 68727,
+      "at": "2026-10-05T23:42:06.987Z"
+    },
+    "monster:flesh-golem": {
+      "out": "monsters/flesh-golem.webp",
+      "bytes": 213632,
+      "ms": 72265,
+      "at": "2026-10-05T23:42:09.202Z"
+    },
+    "monster:flying-sword": {
+      "out": "monsters/flying-sword.webp",
+      "bytes": 185348,
+      "ms": 77728,
+      "at": "2026-10-05T23:42:23.914Z"
+    },
+    "monster:fire-giant": {
+      "out": "monsters/fire-giant.webp",
+      "bytes": 253270,
+      "ms": 99247,
+      "at": "2026-10-05T23:42:24.427Z"
+    },
+    "monster:frog": {
+      "out": "monsters/frog.webp",
+      "bytes": 220818,
+      "ms": 85256,
+      "at": "2026-10-05T23:42:37.975Z"
+    },
+    "monster:frost-giant": {
+      "out": "monsters/frost-giant.webp",
+      "bytes": 224332,
+      "ms": 90507,
+      "at": "2026-10-05T23:43:03.311Z"
+    },
+    "monster:ghast": {
+      "out": "monsters/ghast.webp",
+      "bytes": 174992,
+      "ms": 72556,
+      "at": "2026-10-05T23:43:21.759Z"
+    },
+    "monster:gargoyle": {
+      "out": "monsters/gargoyle.webp",
+      "bytes": 256768,
+      "ms": 77552,
+      "at": "2026-10-05T23:43:24.539Z"
+    },
+    "monster:giant-badger": {
+      "out": "monsters/giant-badger.webp",
+      "bytes": 241380,
+      "ms": 67608,
+      "at": "2026-10-05T23:43:32.036Z"
+    },
+    "monster:giant-bat": {
+      "out": "monsters/giant-bat.webp",
+      "bytes": 231190,
+      "ms": 59949,
+      "at": "2026-10-05T23:43:37.924Z"
+    },
+    "monster:giant-ape": {
+      "out": "monsters/giant-ape.webp",
+      "bytes": 213046,
+      "ms": 79446,
+      "at": "2026-10-05T23:43:43.360Z"
+    },
+    "monster:giant-boar": {
+      "out": "monsters/giant-boar.webp",
+      "bytes": 237700,
+      "ms": 80453,
+      "at": "2026-10-05T23:44:23.764Z"
+    },
+    "monster:giant-constrictor-snake": {
+      "out": "monsters/giant-constrictor-snake.webp",
+      "bytes": 212190,
+      "ms": 61000,
+      "at": "2026-10-05T23:44:25.539Z"
+    },
+    "monster:giant-crocodile": {
+      "out": "monsters/giant-crocodile.webp",
+      "bytes": 229666,
+      "ms": 55939,
+      "at": "2026-10-05T23:44:33.863Z"
+    },
+    "monster:giant-centipede": {
+      "out": "monsters/giant-centipede.webp",
+      "bytes": 214758,
+      "ms": 74163,
+      "at": "2026-10-05T23:44:35.923Z"
+    },
+    "monster:giant-crab": {
+      "out": "monsters/giant-crab.webp",
+      "bytes": 235350,
+      "ms": 67341,
+      "at": "2026-10-05T23:44:39.377Z"
+    },
+    "monster:giant-eagle": {
+      "out": "monsters/giant-eagle.webp",
+      "bytes": 205882,
+      "ms": 61520,
+      "at": "2026-10-05T23:44:44.880Z"
+    },
+    "monster:giant-fire-beetle": {
+      "out": "monsters/giant-fire-beetle.webp",
+      "bytes": 233392,
+      "ms": 50232,
+      "at": "2026-10-05T23:45:15.771Z"
+    },
+    "monster:giant-hyena": {
+      "out": "monsters/giant-hyena.webp",
+      "bytes": 226662,
+      "ms": 55232,
+      "at": "2026-10-05T23:45:34.609Z"
+    },
+    "monster:giant-elk": {
+      "out": "monsters/giant-elk.webp",
+      "bytes": 177582,
+      "ms": 71159,
+      "at": "2026-10-05T23:45:34.925Z"
+    },
+    "monster:giant-frog": {
+      "out": "monsters/giant-frog.webp",
+      "bytes": 208286,
+      "ms": 67560,
+      "at": "2026-10-05T23:45:41.423Z"
+    },
+    "monster:giant-lizard": {
+      "out": "monsters/giant-lizard.webp",
+      "bytes": 223614,
+      "ms": 60349,
+      "at": "2026-10-05T23:45:45.230Z"
+    },
+    "monster:giant-goat": {
+      "out": "monsters/giant-goat.webp",
+      "bytes": 243292,
+      "ms": 71108,
+      "at": "2026-10-05T23:45:47.031Z"
+    },
+    "monster:giant-octopus": {
+      "out": "monsters/giant-octopus.webp",
+      "bytes": 175556,
+      "ms": 72805,
+      "at": "2026-10-05T23:46:28.577Z"
+    },
+    "monster:giant-poisonous-snake": {
+      "out": "monsters/giant-poisonous-snake.webp",
+      "bytes": 193430,
+      "ms": 58280,
+      "at": "2026-10-05T23:46:33.205Z"
+    },
+    "monster:giant-owl": {
+      "out": "monsters/giant-owl.webp",
+      "bytes": 222118,
+      "ms": 61380,
+      "at": "2026-10-05T23:46:35.989Z"
+    },
+    "monster:giant-sea-horse": {
+      "out": "monsters/giant-sea-horse.webp",
+      "bytes": 176396,
+      "ms": 56858,
+      "at": "2026-10-05T23:46:43.889Z"
+    },
+    "monster:giant-rat-diseased": {
+      "out": "monsters/giant-rat-diseased.webp",
+      "bytes": 225748,
+      "ms": 77160,
+      "at": "2026-10-05T23:46:58.583Z"
+    },
+    "monster:giant-scorpion": {
+      "out": "monsters/giant-scorpion.webp",
+      "bytes": 225262,
+      "ms": 85809,
+      "at": "2026-10-05T23:47:11.040Z"
+    },
+    "monster:giant-toad": {
+      "out": "monsters/giant-toad.webp",
+      "bytes": 232860,
+      "ms": 54658,
+      "at": "2026-10-05T23:47:27.864Z"
+    },
+    "monster:giant-shark": {
+      "out": "monsters/giant-shark.webp",
+      "bytes": 209720,
+      "ms": 79046,
+      "at": "2026-10-05T23:47:47.623Z"
+    },
+    "monster:giant-vulture": {
+      "out": "monsters/giant-vulture.webp",
+      "bytes": 188096,
+      "ms": 74259,
+      "at": "2026-10-05T23:47:50.248Z"
+    },
+    "monster:giant-wasp": {
+      "out": "monsters/giant-wasp.webp",
+      "bytes": 235266,
+      "ms": 74055,
+      "at": "2026-10-05T23:47:57.945Z"
+    },
+    "monster:giant-weasel": {
+      "out": "monsters/giant-weasel.webp",
+      "bytes": 222602,
+      "ms": 62185,
+      "at": "2026-10-05T23:48:00.768Z"
+    },
+    "monster:giant-wolf-spider": {
+      "out": "monsters/giant-wolf-spider.webp",
+      "bytes": 264532,
+      "ms": 60820,
+      "at": "2026-10-05T23:48:11.860Z"
+    },
+    "monster:gibbering-mouther": {
+      "out": "monsters/gibbering-mouther.webp",
+      "bytes": 186974,
+      "ms": 75848,
+      "at": "2026-10-05T23:48:43.712Z"
+    },
+    "monster:glabrezu": {
+      "out": "monsters/glabrezu.webp",
+      "bytes": 206990,
+      "ms": 78513,
+      "at": "2026-10-05T23:49:06.136Z"
+    },
+    "monster:gladiator": {
+      "out": "monsters/gladiator.webp",
+      "bytes": 207356,
+      "ms": 76759,
+      "at": "2026-10-05T23:49:07.008Z"
+    },
+    "monster:gorgon": {
+      "out": "monsters/gorgon.webp",
+      "bytes": 225614,
+      "ms": 56276,
+      "at": "2026-10-05T23:49:08.137Z"
+    },
+    "monster:goat": {
+      "out": "monsters/goat.webp",
+      "bytes": 237158,
+      "ms": 72131,
+      "at": "2026-10-05T23:49:10.076Z"
+    },
+    "monster:gold-dragon-wyrmling": {
+      "out": "monsters/gold-dragon-wyrmling.webp",
+      "bytes": 266968,
+      "ms": 80040,
+      "at": "2026-10-05T23:49:20.809Z"
+    },
+    "monster:gray-ooze": {
+      "out": "monsters/gray-ooze.webp",
+      "bytes": 179652,
+      "ms": 71357,
+      "at": "2026-10-05T23:49:55.070Z"
+    },
+    "monster:grick": {
+      "out": "monsters/grick.webp",
+      "bytes": 202570,
+      "ms": 64134,
+      "at": "2026-10-05T23:50:12.271Z"
+    },
+    "monster:green-hag": {
+      "out": "monsters/green-hag.webp",
+      "bytes": 204108,
+      "ms": 78332,
+      "at": "2026-10-05T23:50:25.340Z"
+    },
+    "monster:grimlock": {
+      "out": "monsters/grimlock.webp",
+      "bytes": 207414,
+      "ms": 95405,
+      "at": "2026-10-05T23:50:45.481Z"
+    },
+    "monster:guard-captain": {
+      "out": "monsters/guard-captain.webp",
+      "bytes": 204862,
+      "ms": 86002,
+      "at": "2026-10-05T23:50:46.811Z"
+    },
+    "monster:guardian-naga": {
+      "out": "monsters/guardian-naga.webp",
+      "bytes": 225242,
+      "ms": 55387,
+      "at": "2026-10-05T23:50:50.458Z"
+    },
+    "monster:green-dragon-wyrmling": {
+      "out": "monsters/green-dragon-wyrmling.webp",
+      "bytes": 214432,
+      "ms": 113029,
+      "at": "2026-10-05T23:50:59.166Z"
+    },
+    "monster:gynosphinx": {
+      "out": "monsters/gynosphinx.webp",
+      "bytes": 192784,
+      "ms": 78064,
+      "at": "2026-10-05T23:51:30.335Z"
+    },
+    "monster:hawk": {
+      "out": "monsters/hawk.webp",
+      "bytes": 210936,
+      "ms": 54722,
+      "at": "2026-10-05T23:51:41.533Z"
+    },
+    "monster:half-red-dragon-veteran": {
+      "out": "monsters/half-red-dragon-veteran.webp",
+      "bytes": 232540,
+      "ms": 84598,
+      "at": "2026-10-05T23:51:49.939Z"
+    },
+    "monster:harpy": {
+      "out": "monsters/harpy.webp",
+      "bytes": 201376,
+      "ms": 65378,
+      "at": "2026-10-05T23:51:50.859Z"
+    },
+    "monster:hezrou": {
+      "out": "monsters/hezrou.webp",
+      "bytes": 229740,
+      "ms": 70745,
+      "at": "2026-10-05T23:52:01.204Z"
+    },
+    "monster:hippogriff": {
+      "out": "monsters/hippogriff.webp",
+      "bytes": 213814,
+      "ms": 69140,
+      "at": "2026-10-05T23:52:08.306Z"
+    },
+    "monster:hippopotamus": {
+      "out": "monsters/hippopotamus.webp",
+      "bytes": 231588,
+      "ms": 74107,
+      "at": "2026-10-05T23:52:44.442Z"
+    },
+    "monster:homunculus": {
+      "out": "monsters/homunculus.webp",
+      "bytes": 198704,
+      "ms": 74497,
+      "at": "2026-10-05T23:52:56.031Z"
+    },
+    "monster:horned-devil": {
+      "out": "monsters/horned-devil.webp",
+      "bytes": 193144,
+      "ms": 71988,
+      "at": "2026-10-05T23:53:01.927Z"
+    },
+    "monster:hunter-shark": {
+      "out": "monsters/hunter-shark.webp",
+      "bytes": 158616,
+      "ms": 73539,
+      "at": "2026-10-05T23:53:04.399Z"
+    },
+    "monster:hyena": {
+      "out": "monsters/hyena.webp",
+      "bytes": 241242,
+      "ms": 72565,
+      "at": "2026-10-05T23:53:13.769Z"
+    },
+    "monster:ice-devil": {
+      "out": "monsters/ice-devil.webp",
+      "bytes": 241480,
+      "ms": 74270,
+      "at": "2026-10-05T23:53:22.576Z"
+    },
+    "monster:ice-mephit": {
+      "out": "monsters/ice-mephit.webp",
+      "bytes": 241740,
+      "ms": 69940,
+      "at": "2026-10-05T23:53:54.382Z"
+    },
+    "monster:jackal": {
+      "out": "monsters/jackal.webp",
+      "bytes": 205822,
+      "ms": 71224,
+      "at": "2026-10-05T23:54:13.152Z"
+    },
+    "monster:invisible-stalker": {
+      "out": "monsters/invisible-stalker.webp",
+      "bytes": 171760,
+      "ms": 79899,
+      "at": "2026-10-05T23:54:15.930Z"
+    },
+    "monster:killer-whale": {
+      "out": "monsters/killer-whale.webp",
+      "bytes": 215722,
+      "ms": 88816,
+      "at": "2026-10-05T23:54:33.215Z"
+    },
+    "monster:kraken": {
+      "out": "monsters/kraken.webp",
+      "bytes": 218130,
+      "ms": 85588,
+      "at": "2026-10-05T23:54:39.357Z"
+    },
+    "monster:lamia": {
+      "out": "monsters/lamia.webp",
+      "bytes": 190122,
+      "ms": 86971,
+      "at": "2026-10-05T23:54:49.547Z"
+    },
+    "monster:lion": {
+      "out": "monsters/lion.webp",
+      "bytes": 235586,
+      "ms": 78329,
+      "at": "2026-10-05T23:55:31.482Z"
+    },
+    "monster:lemure": {
+      "out": "monsters/lemure.webp",
+      "bytes": 216208,
+      "ms": 103183,
+      "at": "2026-10-05T23:55:37.565Z"
+    },
+    "monster:lizard": {
+      "out": "monsters/lizard.webp",
+      "bytes": 189278,
+      "ms": 83821,
+      "at": "2026-10-05T23:55:39.751Z"
+    },
+    "monster:magmin": {
+      "out": "monsters/magmin.webp",
+      "bytes": 262498,
+      "ms": 65160,
+      "at": "2026-10-05T23:55:44.518Z"
+    },
+    "monster:mammoth": {
+      "out": "monsters/mammoth.webp",
+      "bytes": 204300,
+      "ms": 59314,
+      "at": "2026-10-05T23:55:48.861Z"
+    },
+    "monster:magma-mephit": {
+      "out": "monsters/magma-mephit.webp",
+      "bytes": 241866,
+      "ms": 100014,
+      "at": "2026-10-05T23:56:13.229Z"
+    },
+    "monster:medusa": {
+      "out": "monsters/medusa.webp",
+      "bytes": 189362,
+      "ms": 76733,
+      "at": "2026-10-05T23:56:56.485Z"
+    },
+    "monster:marilith": {
+      "out": "monsters/marilith.webp",
+      "bytes": 196806,
+      "ms": 89333,
+      "at": "2026-10-05T23:57:00.817Z"
+    },
+    "monster:mastiff": {
+      "out": "monsters/mastiff.webp",
+      "bytes": 214202,
+      "ms": 84699,
+      "at": "2026-10-05T23:57:02.264Z"
+    },
+    "monster:merfolk": {
+      "out": "monsters/merfolk.webp",
+      "bytes": 210152,
+      "ms": 89027,
+      "at": "2026-10-05T23:57:13.545Z"
+    },
+    "monster:merrow": {
+      "out": "monsters/merrow.webp",
+      "bytes": 172626,
+      "ms": 85254,
+      "at": "2026-10-05T23:57:14.115Z"
+    },
+    "monster:mimic": {
+      "out": "monsters/mimic.webp",
+      "bytes": 237280,
+      "ms": 90401,
+      "at": "2026-10-05T23:57:43.631Z"
+    },
+    "monster:mule": {
+      "out": "monsters/mule.webp",
+      "bytes": 212886,
+      "ms": 68364,
+      "at": "2026-10-05T23:58:09.181Z"
+    },
+    "monster:mummy": {
+      "out": "monsters/mummy.webp",
+      "bytes": 212848,
+      "ms": 99570,
+      "at": "2026-10-05T23:58:41.834Z"
+    },
+    "monster:nalfeshnee": {
+      "out": "monsters/nalfeshnee.webp",
+      "bytes": 203568,
+      "ms": 90068,
+      "at": "2026-10-05T23:58:44.184Z"
+    },
+    "monster:minotaur-skeleton": {
+      "out": "monsters/minotaur-skeleton.webp",
+      "bytes": 196480,
+      "ms": 118305,
+      "at": "2026-10-05T23:58:54.791Z"
+    },
+    "monster:mummy-lord": {
+      "out": "monsters/mummy-lord.webp",
+      "bytes": 234160,
+      "ms": 102046,
+      "at": "2026-10-05T23:58:55.591Z"
+    },
+    "monster:night-hag": {
+      "out": "monsters/night-hag.webp",
+      "bytes": 221732,
+      "ms": 77006,
+      "at": "2026-10-05T23:59:00.638Z"
+    },
+    "monster:nightmare": {
+      "out": "monsters/nightmare.webp",
+      "bytes": 230766,
+      "ms": 75698,
+      "at": "2026-10-05T23:59:24.879Z"
+    },
+    "monster:ochre-jelly": {
+      "out": "monsters/ochre-jelly.webp",
+      "bytes": 189336,
+      "ms": 50069,
+      "at": "2026-10-05T23:59:34.253Z"
+    },
+    "monster:octopus": {
+      "out": "monsters/octopus.webp",
+      "bytes": 236604,
+      "ms": 45438,
+      "at": "2026-10-05T23:59:40.230Z"
+    },
+    "monster:noble": {
+      "out": "monsters/noble.webp",
+      "bytes": 199294,
+      "ms": 74950,
+      "at": "2026-10-05T23:59:56.784Z"
+    },
+    "monster:ogre-zombie": {
+      "out": "monsters/ogre-zombie.webp",
+      "bytes": 163034,
+      "ms": 83323,
+      "at": "2026-10-06T00:00:18.914Z"
+    },
+    "monster:oni": {
+      "out": "monsters/oni.webp",
+      "bytes": 198514,
+      "ms": 80811,
+      "at": "2026-10-06T00:00:21.449Z"
+    },
+    "monster:otyugh": {
+      "out": "monsters/otyugh.webp",
+      "bytes": 215642,
+      "ms": 65162,
+      "at": "2026-10-06T00:00:30.041Z"
+    },
+    "monster:owl": {
+      "out": "monsters/owl.webp",
+      "bytes": 224424,
+      "ms": 65664,
+      "at": "2026-10-06T00:00:39.917Z"
+    },
+    "monster:panther": {
+      "out": "monsters/panther.webp",
+      "bytes": 183504,
+      "ms": 83110,
+      "at": "2026-10-06T00:01:03.342Z"
+    },
+    "monster:phase-spider": {
+      "out": "monsters/phase-spider.webp",
+      "bytes": 197028,
+      "ms": 71164,
+      "at": "2026-10-06T00:01:30.078Z"
+    },
+    "monster:piranha": {
+      "out": "monsters/piranha.webp",
+      "bytes": 216064,
+      "ms": 80656,
+      "at": "2026-10-06T00:01:42.105Z"
+    },
+    "monster:pegasus": {
+      "out": "monsters/pegasus.webp",
+      "bytes": 259030,
+      "ms": 117447,
+      "at": "2026-10-06T00:01:54.231Z"
+    },
+    "monster:pirate-captain": {
+      "out": "monsters/pirate-captain.webp",
+      "bytes": 231400,
+      "ms": 84414,
+      "at": "2026-10-06T00:02:04.332Z"
+    },
+    "monster:pirate": {
+      "out": "monsters/pirate.webp",
+      "bytes": 212626,
+      "ms": 109002,
+      "at": "2026-10-06T00:02:19.043Z"
+    },
+    "monster:pit-fiend": {
+      "out": "monsters/pit-fiend.webp",
+      "bytes": 260250,
+      "ms": 80783,
+      "at": "2026-10-06T00:02:24.125Z"
+    },
+    "monster:planetar": {
+      "out": "monsters/planetar.webp",
+      "bytes": 221406,
+      "ms": 67638,
+      "at": "2026-10-06T00:02:37.716Z"
+    },
+    "monster:plesiosaurus": {
+      "out": "monsters/plesiosaurus.webp",
+      "bytes": 214570,
+      "ms": 56384,
+      "at": "2026-10-06T00:02:38.489Z"
+    },
+    "monster:polar-bear": {
+      "out": "monsters/polar-bear.webp",
+      "bytes": 230250,
+      "ms": 69849,
+      "at": "2026-10-06T00:03:14.182Z"
+    },
+    "monster:poisonous-snake": {
+      "out": "monsters/poisonous-snake.webp",
+      "bytes": 234134,
+      "ms": 87775,
+      "at": "2026-10-06T00:03:22.006Z"
+    },
+    "monster:pony": {
+      "out": "monsters/pony.webp",
+      "bytes": 204076,
+      "ms": 69990,
+      "at": "2026-10-06T00:03:29.033Z"
+    },
+    "monster:pseudodragon": {
+      "out": "monsters/pseudodragon.webp",
+      "bytes": 183808,
+      "ms": 65821,
+      "at": "2026-10-06T00:03:29.947Z"
+    },
+    "monster:pteranodon": {
+      "out": "monsters/pteranodon.webp",
+      "bytes": 188598,
+      "ms": 61590,
+      "at": "2026-10-06T00:03:39.306Z"
+    },
+    "monster:purple-worm": {
+      "out": "monsters/purple-worm.webp",
+      "bytes": 203390,
+      "ms": 80037,
+      "at": "2026-10-06T00:03:58.526Z"
+    },
+    "monster:quasit": {
+      "out": "monsters/quasit.webp",
+      "bytes": 222498,
+      "ms": 65107,
+      "at": "2026-10-06T00:04:19.290Z"
+    },
+    "monster:quipper": {
+      "out": "monsters/quipper.webp",
+      "bytes": 208654,
+      "ms": 67869,
+      "at": "2026-10-06T00:04:29.875Z"
+    },
+    "monster:rakshasa": {
+      "out": "monsters/rakshasa.webp",
+      "bytes": 265718,
+      "ms": 77136,
+      "at": "2026-10-06T00:04:46.169Z"
+    },
+    "monster:raven": {
+      "out": "monsters/raven.webp",
+      "bytes": 175792,
+      "ms": 72980,
+      "at": "2026-10-06T00:04:52.286Z"
+    },
+    "monster:rat": {
+      "out": "monsters/rat.webp",
+      "bytes": 248210,
+      "ms": 85169,
+      "at": "2026-10-06T00:04:55.117Z"
+    },
+    "monster:red-dragon-wyrmling": {
+      "out": "monsters/red-dragon-wyrmling.webp",
+      "bytes": 217046,
+      "ms": 82266,
+      "at": "2026-10-06T00:05:20.793Z"
+    },
+    "monster:reef-shark": {
+      "out": "monsters/reef-shark.webp",
+      "bytes": 193606,
+      "ms": 74715,
+      "at": "2026-10-06T00:05:34.005Z"
+    },
+    "monster:remorhaz": {
+      "out": "monsters/remorhaz.webp",
+      "bytes": 277628,
+      "ms": 69605,
+      "at": "2026-10-06T00:05:39.480Z"
+    },
+    "monster:rhinoceros": {
+      "out": "monsters/rhinoceros.webp",
+      "bytes": 222314,
+      "ms": 72940,
+      "at": "2026-10-06T00:05:59.109Z"
+    },
+    "monster:roc": {
+      "out": "monsters/roc.webp",
+      "bytes": 213322,
+      "ms": 82407,
+      "at": "2026-10-06T00:06:17.525Z"
+    },
+    "monster:riding-horse": {
+      "out": "monsters/riding-horse.webp",
+      "bytes": 149990,
+      "ms": 85630,
+      "at": "2026-10-06T00:06:17.917Z"
+    },
+    "monster:roper": {
+      "out": "monsters/roper.webp",
+      "bytes": 227302,
+      "ms": 58459,
+      "at": "2026-10-06T00:06:19.252Z"
+    },
+    "monster:saber-toothed-tiger": {
+      "out": "monsters/saber-toothed-tiger.webp",
+      "bytes": 226426,
+      "ms": 49814,
+      "at": "2026-10-06T00:06:48.923Z"
+    },
+    "monster:rug-of-smothering": {
+      "out": "monsters/rug-of-smothering.webp",
+      "bytes": 275954,
+      "ms": 75775,
+      "at": "2026-10-06T00:06:49.780Z"
+    },
+    "monster:rust-monster": {
+      "out": "monsters/rust-monster.webp",
+      "bytes": 252426,
+      "ms": 77742,
+      "at": "2026-10-06T00:06:57.222Z"
+    },
+    "monster:sahuagin": {
+      "out": "monsters/sahuagin.webp",
+      "bytes": 212138,
+      "ms": 68972,
+      "at": "2026-10-06T00:07:26.499Z"
+    },
+    "monster:salamander": {
+      "out": "monsters/salamander.webp",
+      "bytes": 250006,
+      "ms": 74751,
+      "at": "2026-10-06T00:07:34.003Z"
+    },
+    "monster:sahuagin-warrior": {
+      "out": "monsters/sahuagin-warrior.webp",
+      "bytes": 200296,
+      "ms": 89527,
+      "at": "2026-10-06T00:07:47.444Z"
+    },
+    "monster:scout": {
+      "out": "monsters/scout.webp",
+      "bytes": 180256,
+      "ms": 73786,
+      "at": "2026-10-06T00:08:11.009Z"
+    },
+    "monster:satyr": {
+      "out": "monsters/satyr.webp",
+      "bytes": 215492,
+      "ms": 86312,
+      "at": "2026-10-06T00:08:15.235Z"
+    },
+    "monster:scorpion": {
+      "out": "monsters/scorpion.webp",
+      "bytes": 231326,
+      "ms": 90229,
+      "at": "2026-10-06T00:08:20.009Z"
+    },
+    "monster:seahorse": {
+      "out": "monsters/seahorse.webp",
+      "bytes": 230866,
+      "ms": 49092,
+      "at": "2026-10-06T00:08:36.537Z"
+    },
+    "monster:sea-horse": {
+      "out": "monsters/sea-horse.webp",
+      "bytes": 211136,
+      "ms": 65128,
+      "at": "2026-10-06T00:08:39.131Z"
+    },
+    "monster:sea-hag": {
+      "out": "monsters/sea-hag.webp",
+      "bytes": 223744,
+      "ms": 76428,
+      "at": "2026-10-06T00:08:42.927Z"
+    },
+    "monster:shadow": {
+      "out": "monsters/shadow.webp",
+      "bytes": 146848,
+      "ms": 65523,
+      "at": "2026-10-06T00:09:16.533Z"
+    },
+    "monster:shield-guardian": {
+      "out": "monsters/shield-guardian.webp",
+      "bytes": 221938,
+      "ms": 77640,
+      "at": "2026-10-06T00:09:32.876Z"
+    },
+    "monster:solar": {
+      "out": "monsters/solar.webp",
+      "bytes": 232840,
+      "ms": 64548,
+      "at": "2026-10-06T00:09:47.476Z"
+    },
+    "monster:shrieker": {
+      "out": "monsters/shrieker.webp",
+      "bytes": 211084,
+      "ms": 93254,
+      "at": "2026-10-06T00:09:53.263Z"
+    },
+    "monster:silver-dragon-wyrmling": {
+      "out": "monsters/silver-dragon-wyrmling.webp",
+      "bytes": 222986,
+      "ms": 79270,
+      "at": "2026-10-06T00:09:58.401Z"
+    },
+    "monster:shrieker-fungus": {
+      "out": "monsters/shrieker-fungus.webp",
+      "bytes": 213744,
+      "ms": 86106,
+      "at": "2026-10-06T00:10:02.643Z"
+    },
+    "monster:specter": {
+      "out": "monsters/specter.webp",
+      "bytes": 176048,
+      "ms": 61917,
+      "at": "2026-10-06T00:10:18.451Z"
+    },
+    "monster:sphinx-of-lore": {
+      "out": "monsters/sphinx-of-lore.webp",
+      "bytes": 208784,
+      "ms": 89708,
+      "at": "2026-10-06T00:11:02.584Z"
+    },
+    "monster:sphinx-of-valor": {
+      "out": "monsters/sphinx-of-valor.webp",
+      "bytes": 243794,
+      "ms": 75291,
+      "at": "2026-10-06T00:11:02.768Z"
+    },
+    "monster:spider": {
+      "out": "monsters/spider.webp",
+      "bytes": 229136,
+      "ms": 66136,
+      "at": "2026-10-06T00:11:04.537Z"
+    },
+    "monster:sphinx-of-wonder": {
+      "out": "monsters/sphinx-of-wonder.webp",
+      "bytes": 207608,
+      "ms": 72701,
+      "at": "2026-10-06T00:11:05.964Z"
+    },
+    "monster:sprite": {
+      "out": "monsters/sprite.webp",
+      "bytes": 231530,
+      "ms": 73630,
+      "at": "2026-10-06T00:11:32.081Z"
+    },
+    "monster:spirit-naga": {
+      "out": "monsters/spirit-naga.webp",
+      "bytes": 250500,
+      "ms": 92419,
+      "at": "2026-10-06T00:11:35.063Z"
+    },
+    "monster:steam-mephit": {
+      "out": "monsters/steam-mephit.webp",
+      "bytes": 230976,
+      "ms": 78749,
+      "at": "2026-10-06T00:12:21.517Z"
+    },
+    "monster:spy": {
+      "out": "monsters/spy.webp",
+      "bytes": 175658,
+      "ms": 85474,
+      "at": "2026-10-06T00:12:28.058Z"
+    },
+    "monster:stone-golem": {
+      "out": "monsters/stone-golem.webp",
+      "bytes": 231740,
+      "ms": 82382,
+      "at": "2026-10-06T00:12:28.347Z"
+    },
+    "monster:stirge": {
+      "out": "monsters/stirge.webp",
+      "bytes": 162490,
+      "ms": 90471,
+      "at": "2026-10-06T00:12:35.008Z"
+    },
+    "monster:storm-giant": {
+      "out": "monsters/storm-giant.webp",
+      "bytes": 196414,
+      "ms": 80396,
+      "at": "2026-10-06T00:12:52.478Z"
+    },
+    "monster:succubus-incubus": {
+      "out": "monsters/succubus-incubus.webp",
+      "bytes": 181702,
+      "ms": 91130,
+      "at": "2026-10-06T00:13:06.193Z"
+    },
+    "monster:swarm-of-crawling-claws": {
+      "out": "monsters/swarm-of-crawling-claws.webp",
+      "bytes": 202378,
+      "ms": 58856,
+      "at": "2026-10-06T00:13:33.864Z"
+    },
+    "monster:swarm-of-beetles": {
+      "out": "monsters/swarm-of-beetles.webp",
+      "bytes": 230464,
+      "ms": 72202,
+      "at": "2026-10-06T00:13:40.260Z"
+    },
+    "monster:swarm-of-centipedes": {
+      "out": "monsters/swarm-of-centipedes.webp",
+      "bytes": 227334,
+      "ms": 85305,
+      "at": "2026-10-06T00:13:53.653Z"
+    },
+    "monster:swarm-of-bats": {
+      "out": "monsters/swarm-of-bats.webp",
+      "bytes": 219406,
+      "ms": 94128,
+      "at": "2026-10-06T00:13:55.645Z"
+    },
+    "monster:swarm-of-insects": {
+      "out": "monsters/swarm-of-insects.webp",
+      "bytes": 263808,
+      "ms": 82871,
+      "at": "2026-10-06T00:14:15.349Z"
+    },
+    "monster:swarm-of-piranhas": {
+      "out": "monsters/swarm-of-piranhas.webp",
+      "bytes": 226412,
+      "ms": 84867,
+      "at": "2026-10-06T00:14:31.060Z"
+    },
+    "monster:swarm-of-poisonous-snakes": {
+      "out": "monsters/swarm-of-poisonous-snakes.webp",
+      "bytes": 246902,
+      "ms": 94640,
+      "at": "2026-10-06T00:15:08.505Z"
+    },
+    "monster:swarm-of-quippers": {
+      "out": "monsters/swarm-of-quippers.webp",
+      "bytes": 221662,
+      "ms": 88403,
+      "at": "2026-10-06T00:15:08.665Z"
+    },
+    "monster:swarm-of-rats": {
+      "out": "monsters/swarm-of-rats.webp",
+      "bytes": 230542,
+      "ms": 75800,
+      "at": "2026-10-06T00:15:09.454Z"
+    },
+    "monster:swarm-of-ravens": {
+      "out": "monsters/swarm-of-ravens.webp",
+      "bytes": 202072,
+      "ms": 77235,
+      "at": "2026-10-06T00:15:12.880Z"
+    },
+    "monster:swarm-of-spiders": {
+      "out": "monsters/swarm-of-spiders.webp",
+      "bytes": 259848,
+      "ms": 85895,
+      "at": "2026-10-06T00:15:41.245Z"
+    },
+    "monster:swarm-of-venomous-snakes": {
+      "out": "monsters/swarm-of-venomous-snakes.webp",
+      "bytes": 218710,
+      "ms": 84943,
+      "at": "2026-10-06T00:15:56.003Z"
+    },
+    "monster:swarm-of-wasps": {
+      "out": "monsters/swarm-of-wasps.webp",
+      "bytes": 268546,
+      "ms": 74975,
+      "at": "2026-10-06T00:16:23.482Z"
+    },
+    "monster:tarrasque": {
+      "out": "monsters/tarrasque.webp",
+      "bytes": 267952,
+      "ms": 77127,
+      "at": "2026-10-06T00:16:25.792Z"
+    },
+    "monster:tiger": {
+      "out": "monsters/tiger.webp",
+      "bytes": 235176,
+      "ms": 77465,
+      "at": "2026-10-06T00:16:30.345Z"
+    },
+    "monster:thug": {
+      "out": "monsters/thug.webp",
+      "bytes": 202718,
+      "ms": 84324,
+      "at": "2026-10-06T00:16:33.778Z"
+    },
+    "monster:tough": {
+      "out": "monsters/tough.webp",
+      "bytes": 192752,
+      "ms": 75857,
+      "at": "2026-10-06T00:16:57.102Z"
+    },
+    "monster:tough-boss": {
+      "out": "monsters/tough-boss.webp",
+      "bytes": 196768,
+      "ms": 79483,
+      "at": "2026-10-06T00:17:15.488Z"
+    },
+    "monster:treant": {
+      "out": "monsters/treant.webp",
+      "bytes": 260952,
+      "ms": 57049,
+      "at": "2026-10-06T00:17:20.532Z"
+    },
+    "monster:tribal-warrior": {
+      "out": "monsters/tribal-warrior.webp",
+      "bytes": 220470,
+      "ms": 63444,
+      "at": "2026-10-06T00:17:29.236Z"
+    },
+    "monster:triceratops": {
+      "out": "monsters/triceratops.webp",
+      "bytes": 205372,
+      "ms": 81281,
+      "at": "2026-10-06T00:17:51.627Z"
+    },
+    "monster:tyrannosaurus-rex": {
+      "out": "monsters/tyrannosaurus-rex.webp",
+      "bytes": 202632,
+      "ms": 62311,
+      "at": "2026-10-06T00:17:59.414Z"
+    },
+    "monster:troll-limb": {
+      "out": "monsters/troll-limb.webp",
+      "bytes": 204618,
+      "ms": 93173,
+      "at": "2026-10-06T00:18:06.951Z"
+    },
+    "monster:unicorn": {
+      "out": "monsters/unicorn.webp",
+      "bytes": 163368,
+      "ms": 71424,
+      "at": "2026-10-06T00:18:26.912Z"
+    },
+    "monster:vampire-bat": {
+      "out": "monsters/vampire-bat.webp",
+      "bytes": 217930,
+      "ms": 67781,
+      "at": "2026-10-06T00:18:28.313Z"
+    },
+    "monster:vampire-familiar": {
+      "out": "monsters/vampire-familiar.webp",
+      "bytes": 159866,
+      "ms": 64088,
+      "at": "2026-10-06T00:18:33.324Z"
+    },
+    "monster:vampire-mist": {
+      "out": "monsters/vampire-mist.webp",
+      "bytes": 170062,
+      "ms": 71875,
+      "at": "2026-10-06T00:19:03.502Z"
+    },
+    "monster:vampire-vampire": {
+      "out": "monsters/vampire-vampire.webp",
+      "bytes": 170808,
+      "ms": 60920,
+      "at": "2026-10-06T00:19:07.871Z"
+    },
+    "monster:vampire-spawn": {
+      "out": "monsters/vampire-spawn.webp",
+      "bytes": 194116,
+      "ms": 69084,
+      "at": "2026-10-06T00:19:08.500Z"
+    },
+    "monster:venomous-snake": {
+      "out": "monsters/venomous-snake.webp",
+      "bytes": 225110,
+      "ms": 66699,
+      "at": "2026-10-06T00:19:33.611Z"
+    },
+    "monster:violet-fungus": {
+      "out": "monsters/violet-fungus.webp",
+      "bytes": 194036,
+      "ms": 66239,
+      "at": "2026-10-06T00:19:39.563Z"
+    },
+    "monster:veteran": {
+      "out": "monsters/veteran.webp",
+      "bytes": 206174,
+      "ms": 73500,
+      "at": "2026-10-06T00:19:41.813Z"
+    },
+    "monster:vulture": {
+      "out": "monsters/vulture.webp",
+      "bytes": 209996,
+      "ms": 70205,
+      "at": "2026-10-06T00:20:18.076Z"
+    },
+    "monster:vrock": {
+      "out": "monsters/vrock.webp",
+      "bytes": 238278,
+      "ms": 76518,
+      "at": "2026-10-06T00:20:20.021Z"
+    },
+    "monster:warhorse": {
+      "out": "monsters/warhorse.webp",
+      "bytes": 223104,
+      "ms": 89137,
+      "at": "2026-10-06T00:20:37.638Z"
+    },
+    "monster:warrior-infantry": {
+      "out": "monsters/warrior-infantry.webp",
+      "bytes": 181740,
+      "ms": 77297,
+      "at": "2026-10-06T00:20:56.861Z"
+    },
+    "monster:warhorse-skeleton": {
+      "out": "monsters/warhorse-skeleton.webp",
+      "bytes": 169684,
+      "ms": 92823,
+      "at": "2026-10-06T00:21:06.434Z"
+    },
+    "monster:weasel": {
+      "out": "monsters/weasel.webp",
+      "bytes": 207138,
+      "ms": 65149,
+      "at": "2026-10-06T00:21:23.225Z"
+    },
+    "monster:warrior-veteran": {
+      "out": "monsters/warrior-veteran.webp",
+      "bytes": 207820,
+      "ms": 102013,
+      "at": "2026-10-06T00:21:23.828Z"
+    },
+    "monster:werebear": {
+      "out": "monsters/werebear.webp",
+      "bytes": 196824,
+      "ms": 80062,
+      "at": "2026-10-06T00:21:40.084Z"
+    },
+    "monster:werebear-hybrid": {
+      "out": "monsters/werebear-hybrid.webp",
+      "bytes": 191718,
+      "ms": 63575,
+      "at": "2026-10-06T00:22:10.011Z"
+    },
+    "monster:werebear-bear": {
+      "out": "monsters/werebear-bear.webp",
+      "bytes": 164846,
+      "ms": 97121,
+      "at": "2026-10-06T00:22:14.759Z"
+    },
+    "monster:werebear-human": {
+      "out": "monsters/werebear-human.webp",
+      "bytes": 167022,
+      "ms": 92154,
+      "at": "2026-10-06T00:22:29.015Z"
+    },
+    "monster:wereboar-boar": {
+      "out": "monsters/wereboar-boar.webp",
+      "bytes": 205310,
+      "ms": 69117,
+      "at": "2026-10-06T00:22:32.945Z"
+    },
+    "monster:wereboar-human": {
+      "out": "monsters/wereboar-human.webp",
+      "bytes": 169534,
+      "ms": 56735,
+      "at": "2026-10-06T00:22:36.820Z"
+    },
+    "monster:wereboar": {
+      "out": "monsters/wereboar.webp",
+      "bytes": 222978,
+      "ms": 84926,
+      "at": "2026-10-06T00:22:48.151Z"
+    },
+    "monster:wererat-human": {
+      "out": "monsters/wererat-human.webp",
+      "bytes": 203290,
+      "ms": 58465,
+      "at": "2026-10-06T00:23:13.226Z"
+    },
+    "monster:weretiger": {
+      "out": "monsters/weretiger.webp",
+      "bytes": 220478,
+      "ms": 67780,
+      "at": "2026-10-06T00:23:44.600Z"
+    },
+    "monster:wereboar-hybrid": {
+      "out": "monsters/wereboar-hybrid.webp",
+      "bytes": 206688,
+      "ms": 96009,
+      "at": "2026-10-06T00:23:46.021Z"
+    },
+    "monster:wererat-rat": {
+      "out": "monsters/wererat-rat.webp",
+      "bytes": 195836,
+      "ms": 73742,
+      "at": "2026-10-06T00:23:46.687Z"
+    },
+    "monster:weretiger-human": {
+      "out": "monsters/weretiger-human.webp",
+      "bytes": 195384,
+      "ms": 73666,
+      "at": "2026-10-06T00:24:01.818Z"
+    },
+    "monster:wererat-hybrid": {
+      "out": "monsters/wererat-hybrid.webp",
+      "bytes": 206694,
+      "ms": 95020,
+      "at": "2026-10-06T00:24:04.035Z"
+    },
+    "monster:weretiger-hybrid": {
+      "out": "monsters/weretiger-hybrid.webp",
+      "bytes": 232722,
+      "ms": 70949,
+      "at": "2026-10-06T00:24:24.176Z"
+    },
+    "monster:weretiger-tiger": {
+      "out": "monsters/weretiger-tiger.webp",
+      "bytes": 242962,
+      "ms": 73394,
+      "at": "2026-10-06T00:24:57.994Z"
+    },
+    "monster:werewolf-human": {
+      "out": "monsters/werewolf-human.webp",
+      "bytes": 180236,
+      "ms": 77259,
+      "at": "2026-10-06T00:25:03.280Z"
+    },
+    "monster:werewolf-hybrid": {
+      "out": "monsters/werewolf-hybrid.webp",
+      "bytes": 196838,
+      "ms": 82904,
+      "at": "2026-10-06T00:25:09.591Z"
+    },
+    "monster:white-dragon-wyrmling": {
+      "out": "monsters/white-dragon-wyrmling.webp",
+      "bytes": 230428,
+      "ms": 87068,
+      "at": "2026-10-06T00:25:31.105Z"
+    },
+    "monster:will-o-wisp": {
+      "out": "monsters/will-o-wisp.webp",
+      "bytes": 150186,
+      "ms": 67957,
+      "at": "2026-10-06T00:25:32.133Z"
+    },
+    "monster:werewolf-wolf": {
+      "out": "monsters/werewolf-wolf.webp",
+      "bytes": 212012,
+      "ms": 95086,
+      "at": "2026-10-06T00:25:36.905Z"
+    },
+    "monster:winter-wolf": {
+      "out": "monsters/winter-wolf.webp",
+      "bytes": 213368,
+      "ms": 78650,
+      "at": "2026-10-06T00:26:16.644Z"
+    },
+    "monster:wyvern": {
+      "out": "monsters/wyvern.webp",
+      "bytes": 228142,
+      "ms": 87844,
+      "at": "2026-10-06T00:26:37.435Z"
+    },
+    "monster:young-blue-dragon": {
+      "out": "monsters/young-blue-dragon.webp",
+      "bytes": 209700,
+      "ms": 73038,
+      "at": "2026-10-06T00:26:49.943Z"
+    },
+    "monster:wraith": {
+      "out": "monsters/wraith.webp",
+      "bytes": 186280,
+      "ms": 108533,
+      "at": "2026-10-06T00:26:51.813Z"
+    },
+    "monster:xorn": {
+      "out": "monsters/xorn.webp",
+      "bytes": 251978,
+      "ms": 87284,
+      "at": "2026-10-06T00:26:58.390Z"
+    },
+    "monster:young-black-dragon": {
+      "out": "monsters/young-black-dragon.webp",
+      "bytes": 269348,
+      "ms": 87552,
+      "at": "2026-10-06T00:26:59.685Z"
+    },
+    "monster:young-brass-dragon": {
+      "out": "monsters/young-brass-dragon.webp",
+      "bytes": 228606,
+      "ms": 76805,
+      "at": "2026-10-06T00:27:33.449Z"
+    },
+    "monster:young-bronze-dragon": {
+      "out": "monsters/young-bronze-dragon.webp",
+      "bytes": 207016,
+      "ms": 75236,
+      "at": "2026-10-06T00:27:52.672Z"
+    },
+    "monster:young-copper-dragon": {
+      "out": "monsters/young-copper-dragon.webp",
+      "bytes": 245392,
+      "ms": 74175,
+      "at": "2026-10-06T00:28:04.119Z"
+    },
+    "monster:young-gold-dragon": {
+      "out": "monsters/young-gold-dragon.webp",
+      "bytes": 237478,
+      "ms": 77538,
+      "at": "2026-10-06T00:28:09.351Z"
+    },
+    "monster:young-green-dragon": {
+      "out": "monsters/young-green-dragon.webp",
+      "bytes": 233660,
+      "ms": 76982,
+      "at": "2026-10-06T00:28:15.372Z"
+    },
+    "monster:young-silver-dragon": {
+      "out": "monsters/young-silver-dragon.webp",
+      "bytes": 198552,
+      "ms": 78142,
+      "at": "2026-10-06T00:28:17.827Z"
+    },
+    "monster:young-white-dragon": {
+      "out": "monsters/young-white-dragon.webp",
+      "bytes": 246994,
+      "ms": 64717,
+      "at": "2026-10-06T00:28:38.166Z"
+    }
+  },
+  "failed": {},
+  "startedAt": "2026-10-05T22:42:38.900Z",
+  "updatedAt": "2026-10-06T00:28:38.168Z"
+}

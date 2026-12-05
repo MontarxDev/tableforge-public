@@ -1,0 +1,30 @@
+.companion { border: 1px solid var(--border, #444); border-radius: 10px; padding: 8px; }
+.companion-head { display: flex; justify-content: space-between; align-items: center; }
+.companion-badge { background: #c0392b; color: #fff; border-radius: 9px; padding: 0 6px; font-size: 0.75rem; margin-left: 4px; }
+.rec-dot { color: #ff4d4d; font-weight: 700; animation: rec-pulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
+@keyframes rec-pulse { 50% { opacity: 0.45; } }
+.nudge { border-left: 4px solid #888; background: rgba(0, 0, 0, 0.25); padding: 6px 8px; margin: 6px 0; border-radius: 6px; }
+.nudge-secret { border-color: #9b59b6; }
+.nudge-contradiction { border-color: #e67e22; }
+.nudge-rule { border-color: #3498db; }
+.nudge-combat { border-color: #e74c3c; }
+.nudge-detail { font-size: 0.9rem; }
+.nudge-canon { margin: 4px 0; font-size: 0.8rem; opacity: 0.85; }
+.nudge-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.nudge-actions button { font-size: 0.8rem; }
+.companion-transcript { max-height: 220px; overflow: auto; font-size: 0.85rem; }
+.companion-recap { white-space: pre-wrap; font-size: 0.85rem; }
+.companion-player { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.3); color: #f2f2f2; }
+.companion-player.is-rec { outline: 2px solid #ff4d4d; }
+.pill { font-size: 0.7rem; border: 1px solid currentColor; border-radius: 8px; padding: 0 5px; }
+.playtest-bar { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+.playtest-bar.is-on { position: sticky; top: 0; z-index: 60; background: #3a2a00; color: #fff3c4; padding: 6px 8px; border: 2px solid #ffb300; border-radius: 8px; }
+.playtest-banner { letter-spacing: 0.02em; }
+.playtest-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.playtest-mark { background: #ffb300; color: #1b1300; font-weight: 700; }
+
+.playtest-arm { margin: 0 0 0.4rem; font-size: 0.8rem; color: var(--tf-muted, #a89880); }
+.playtest-arm > summary { cursor: pointer; list-style: none; color: inherit; }
+.playtest-arm > summary::-webkit-details-marker { display: none; }
+.playtest-arm[open] { padding: 0.35rem 0.5rem 0.5rem; border: 1px solid color-mix(in srgb, var(--tf-ink, #ccc) 15%, transparent); border-radius: 8px; }

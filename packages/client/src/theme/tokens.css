@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Tableforge "Gilded Tome" tokens: drop-in for packages/client/src/theme/tokens.css
+   tactical-RPG-faithful look (dark ornate gilt, leather, parchment), all assets original/OFL.
+   Import FIRST in main.tsx, before styles.css. Legacy --tf-* names are re-pointed at
+   the bottom so all 34 existing stylesheets pick the new palette up with no edits.
+   ========================================================================== */
+
+/* ---- Fonts (self-hosted, OFL-1.1, files in public/fonts/<family>/) ---- */
+@font-face { font-family: "Cinzel"; font-weight: 500; font-display: swap; src: url("/fonts/cinzel/cinzel-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 600; font-display: swap; src: url("/fonts/cinzel/cinzel-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 700; font-display: swap; src: url("/fonts/cinzel/cinzel-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-weight: 400; font-display: swap; src: url("/fonts/alegreya/alegreya-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-weight: 400; font-style: italic; font-display: swap; src: url("/fonts/alegreya/alegreya-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-weight: 500; font-display: swap; src: url("/fonts/alegreya/alegreya-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-weight: 700; font-display: swap; src: url("/fonts/alegreya/alegreya-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("/fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url("/fonts/alegreya-sans/alegreya-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("/fonts/alegreya-sans/alegreya-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; font-display: swap; src: url("/fonts/alegreya-sans/alegreya-sans-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya SC"; font-weight: 500; font-display: swap; src: url("/fonts/alegreya-sc/alegreya-sc-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya SC"; font-weight: 700; font-display: swap; src: url("/fonts/alegreya-sc/alegreya-sc-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Color primitives (named, warm near-black + gilt) ---- */
+  --tf-c-abyss:        #0B0907;  /* page / letterbox behind the stage */
+  --tf-c-ebon:         #15110D;  /* base panel fill */
+  --tf-c-umber:        #221A13;  /* raised panel, hotbar slot well */
+  --tf-c-leather:      #3A2A1D;  /* leather tone under texture */
+  --tf-c-leather-hi:   #4E3826;
+  --tf-c-gilt-deep:    #7A5A28;  /* frame shadow rail */
+  --tf-c-gilt:         #C9A25A;  /* primary gold: frames, active, key numbers */
+  --tf-c-gilt-bright:  #E8CB86;  /* headings, hover, selected glow */
+  --tf-c-vellum:       #ECE0C4;  /* primary text on dark */
+  --tf-c-vellum-dim:   #E4D4B0;  /* secondary text on dark, at least 4.5:1 on leather */
+  --tf-c-vellum-faint: #85775E;  /* disabled / tertiary (never body text) */
+  --tf-c-parchment:    #DCCAA3;  /* parchment card fill under texture */
+  --tf-c-ink:          #2A1E12;  /* text on parchment & on gilt fills */
+  --tf-c-ink-soft:     #5A4630;
+
+  /* ---- Semantic game colors (always paired with a shape, never color alone) ---- */
+  --tf-c-action:       #5DB26A;  /* Action pip: circle */
+  --tf-c-bonus:        #E0A23A;  /* Bonus action pip: triangle */
+  --tf-c-move:         #E9C85A;  /* Movement bar */
+  --tf-c-reaction:     #B07FD8;  /* Reaction pip: diamond */
+  --tf-c-slot:         #7FA2E0;  /* Spell slot pip: square */
+  --tf-c-hp:           #B8392B;  /* HP bar fill */
+  --tf-c-hp-text:      #F08A74;  /* HP / damage text on dark (AA) */
+  --tf-c-heal:         #6FC08A;
+  --tf-c-foe:          #C9483A;  /* enemy ring / hostile highlight */
+  --tf-c-ally:         #5DB26A;
+  --tf-c-neutral:      #D9B45A;
+  --tf-c-success:      #7CCB8A;
+  --tf-c-fail:         #E0705E;
+  --tf-c-crit:         #FFD978;
+  --tf-c-focus:        #F6DFA0;  /* focus ring, always visible on all fills */
+  /* damage types (tooltip dice + aim preview) */
+  --tf-dmg-fire: #F08A3C; --tf-dmg-cold: #8FC8F0; --tf-dmg-lightning: #A9B8FF; --tf-dmg-thunder: #9C9CF0;
+  --tf-dmg-acid: #9BD24A; --tf-dmg-poison: #6FBF5A; --tf-dmg-necrotic: #9FAF7A; --tf-dmg-radiant: #FFE08A;
+  --tf-dmg-force: #D08AF0; --tf-dmg-psychic: #F08AC8; --tf-dmg-physical: #D8CBB0;
+
+  /* ---- Surfaces ---- */
+  --tf-surface-page:    var(--tf-c-abyss);
+  --tf-surface-panel:   linear-gradient(180deg, #1C1610 0%, var(--tf-c-ebon) 100%);
+  --tf-surface-raised:  linear-gradient(180deg, #2A2017 0%, var(--tf-c-umber) 100%);
+  --tf-surface-leather: linear-gradient(180deg, rgba(78,56,38,.55), rgba(30,22,15,.85)), url("/api/art/textures/leather-panel.webp") center / 512px repeat, var(--tf-c-leather);
+  --tf-surface-parchment: linear-gradient(180deg, rgba(255,246,220,.10), rgba(90,60,25,.18)), url("/api/art/textures/parchment.webp") center / 640px repeat, var(--tf-c-parchment);
+  --tf-surface-scrim:   rgba(8,6,4,.72);
+  --tf-vignette: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%);
+
+  /* ---- Typography ---- */
+  --tf-font-display: "Cinzel", "Trajan Pro", "Times New Roman", serif;        /* titles, names, section heads, buttons */
+  --tf-font-prose:   "Alegreya", "Iowan Old Style", Georgia, serif;           /* narration, tooltips, descriptions */
+  --tf-font-ui:      "Alegreya Sans", "Segoe UI", system-ui, sans-serif;      /* labels, numbers, controls */
+  --tf-font-caps:    "Alegreya SC", "Alegreya", Georgia, serif;               /* small-cap labels (instead of tracked ALL CAPS) */
+  --tf-font-mono:    "JetBrains Mono", ui-monospace, monospace;               /* join codes only */
+  /* Type scale: 1.2 minor third, 16px base. 8 steps only; nothing off-scale. */
+  --tf-fs-2xs: 0.75rem;   /* 12  pip counts, badge micro (min size anywhere) */
+  --tf-fs-xs:  0.8125rem; /* 13  meta, keyboard hints */
+  --tf-fs-sm:  0.875rem;  /* 14  labels, slot captions */
+  --tf-fs-md:  1rem;      /* 16  UI body */
+  --tf-fs-lg:  1.1875rem; /* 19  narration body, tooltip title */
+  --tf-fs-xl:  1.4375rem; /* 23  panel titles */
+  --tf-fs-2xl: 1.75rem;   /* 28  screen titles, big stat values */
+  --tf-fs-3xl: 2.5rem;    /* 40  dice result, level-up header */
+  --tf-fs-hero: 4rem;     /* 64  d20 number in the dice moment */
+  --tf-lh-tight: 1.1; --tf-lh-ui: 1.35; --tf-lh-prose: 1.55;
+  --tf-track-display: 0.06em; /* Cinzel only */
+  --tf-numeric: tabular-nums lining-nums;
+
+  /* ---- Spacing (4px grid) ---- */
+  --tf-sp-1: 4px; --tf-sp-2: 8px; --tf-sp-3: 12px; --tf-sp-4: 16px; --tf-sp-5: 24px; --tf-sp-6: 32px; --tf-sp-7: 48px; --tf-sp-8: 64px;
+
+  /* ---- Radius: tactical-mode is mostly square-cut; round is reserved for portraits & pips ---- */
+  --tf-r-0: 0; --tf-r-1: 2px; --tf-r-2: 4px; --tf-r-3: 8px; --tf-r-round: 999px;
+
+  /* ---- Borders & ornament ---- */
+  --tf-bw-hair: 1px; --tf-bw-rail: 2px;
+  --tf-border-gilt: 1px solid var(--tf-c-gilt-deep);
+  --tf-border-gilt-bright: 1px solid var(--tf-c-gilt);
+  --tf-border-inset: inset 0 0 0 1px rgba(232,203,134,.10);
+  --tf-frame-ornate: url("/ui/frame-gilt.svg") 40 / 40px / 0 stretch;  /* use with border: 40px solid transparent; border-image: var(--tf-frame-ornate) */
+  --tf-frame-thin:   url("/ui/frame-thin.svg") 12 / 12px / 0 stretch;
+  --tf-rule: linear-gradient(90deg, transparent, var(--tf-c-gilt) 20%, var(--tf-c-gilt-bright) 50%, var(--tf-c-gilt) 80%, transparent); /* 1px divider */
+  --tf-gilt-text: linear-gradient(180deg, #F7E2A8 0%, #D8B26A 55%, #A47E3C 100%); /* ONLY for screen titles via background-clip:text */
+
+  /* ---- Elevation (warm, low-spread; no grey SaaS shadows) ---- */
+  --tf-e-1: 0 1px 0 rgba(255,236,190,.06) inset, 0 2px 4px rgba(0,0,0,.5);
+  --tf-e-2: 0 1px 0 rgba(255,236,190,.07) inset, 0 6px 16px rgba(0,0,0,.6);
+  --tf-e-3: 0 1px 0 rgba(255,236,190,.08) inset, 0 16px 40px rgba(0,0,0,.7);
+  --tf-glow-gilt: 0 0 0 1px var(--tf-c-gilt), 0 0 14px rgba(232,203,134,.45);
+  --tf-glow-foe:  0 0 0 2px var(--tf-c-foe), 0 0 16px rgba(201,72,58,.55);
+  --tf-glow-ally: 0 0 0 2px var(--tf-c-ally), 0 0 14px rgba(93,178,106,.45);
+
+  /* ---- Motion ---- */
+  --tf-dur-fast: 120ms; --tf-dur-base: 220ms; --tf-dur-slow: 420ms; --tf-dur-hero: 800ms;
+  --tf-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --tf-ease-enter:    cubic-bezier(0.22, 1, 0.36, 1);
+  --tf-ease-exit:     cubic-bezier(0.4, 0, 1, 1);
+  --tf-ease-dice:     cubic-bezier(0.18, 0.89, 0.32, 1.12); /* the ONE overshoot, dice landing only */
+
+  /* ---- Layers ---- */
+  --tf-z-map: 0; --tf-z-hud: 20; --tf-z-hotbar: 30; --tf-z-tooltip: 60; --tf-z-modal: 80; --tf-z-dice: 90; --tf-z-toast: 100;
+
+  /* ---- HUD metrics ---- */
+  --tf-slot: 56px;             /* hotbar slot (desktop) */
+  --tf-slot-touch: 52px;       /* phone/iPad slot, >= 44px target */
+  --tf-portrait-party: 72px;   /* left rail medallion */
+  --tf-portrait-active: 112px; /* hotbar portrait */
+  --tf-portrait-init: 52px;    /* initiative ribbon */
+  --tf-rail-w: 96px;
+  --tf-log-w: 360px;
+
+  /* ======================================================================
+     Legacy aliases: keeps all existing CSS working on the new palette.
+     Remove each alias once its last consumer migrates (Phase 5).
+     ====================================================================== */
+  --tf-bg: var(--tf-c-abyss);
+  --tf-ink: var(--tf-c-vellum);
+  --tf-muted: var(--tf-c-vellum-dim);
+  --tf-panel: var(--tf-c-ebon);
+  --tf-accent: var(--tf-c-gilt);
+  --tf-on-accent: var(--tf-c-ink);
+  --tf-accent-text: var(--tf-c-gilt-bright);
+  --tf-panel-border: color-mix(in srgb, var(--tf-c-gilt) 28%, transparent);
+  --tf-panel-elevated: var(--tf-c-umber);
+  --tf-glow: rgba(232,203,134,.30);
+  --tf-danger: var(--tf-c-hp-text);
+  --tf-success: var(--tf-c-success);
+  --tf-dm-bubble: var(--tf-c-ebon);
+  --tf-player-bubble: color-mix(in srgb, var(--tf-c-gilt) 12%, var(--tf-c-ebon));
+  --tf-radius: var(--tf-r-2);
+  --tf-radius-sm: var(--tf-r-1);
+  --tf-shadow: var(--tf-e-2);
+  --tf-font-literary: var(--tf-font-prose);
+}
+
+/* ---- Global quality floor ---- */
+:focus-visible { outline: 2px solid var(--tf-c-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --tf-c-vellum-dim: #D6C8A8; --tf-panel-border: var(--tf-c-gilt); }
+}

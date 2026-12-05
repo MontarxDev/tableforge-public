@@ -1,0 +1,1 @@
+{ "name": "tableforge-app", "version": "0.2.0", "private": true, "main": "main.js", "description": "Tableforge one-app shell: starts the local table, shows status, stops it on close." }

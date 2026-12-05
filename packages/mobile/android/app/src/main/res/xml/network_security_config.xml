@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Remote play uses HTTPS tunnels. Plain http:// is needed for in-room LAN play and the Android
+  emulator (http://10.0.2.2:8787). Android's config can't express "private IPs only" (no CIDR),
+  so cleartext is permitted at the OS level and gated in the app: Connect only builds an http://
+  URL for private / local hosts, or when the player turns on "Local network".
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,113 @@
+/* Handouts: physical props. Alegreya italic stands in for handwriting. */
+
+/* Letter on parchment */
+.ho-letter {
+  position: relative; color: #3a2512; padding: 1.6rem 1.5rem 1.4rem; border-radius: 4px;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 40%, rgba(255, 248, 225, 0.55), transparent 70%),
+    radial-gradient(ellipse 140% 120% at 50% 50%, transparent 55%, rgba(110, 70, 25, 0.38)),
+    url(/api/art/textures/parchment.webp) center / cover, #ead7ad;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(120, 80, 30, 0.3);
+  font-family: var(--tf-font-prose, Alegreya, Georgia, serif); font-style: italic;
+  clip-path: polygon(0% 1%, 6% 0%, 14% 1.2%, 25% 0.2%, 38% 1%, 50% 0%, 63% 1.1%, 76% 0.2%, 88% 1%, 100% 0%, 99.4% 20%, 100% 45%, 99.2% 70%, 100% 100%, 88% 99%, 74% 100%, 60% 98.9%, 47% 100%, 33% 99.1%, 20% 100%, 8% 99%, 0% 100%, 0.7% 75%, 0% 50%, 0.8% 25%);
+}
+.ho-letter-title { margin: 0 0 0.6rem; font-family: var(--tf-font-literary); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.04em; color: #6a4520; text-transform: uppercase; text-align: center; }
+.ho-letter-body p { margin: 0 0 0.65rem; font-size: 1.55rem; line-height: 1.22; font-weight: 500; }
+.ho-letter-sig { margin: 0.6rem 0 0; text-align: right; font-size: 1.7rem; font-weight: 700; color: #2a1608; }
+.ho-letter-img { display: block; max-width: 70%; margin: 0 auto 0.6rem; border-radius: 4px; mix-blend-mode: multiply; }
+.ho-letter.mini { padding: 0.8rem 0.9rem; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+.ho-letter.mini .ho-letter-body p { font-size: 1.1rem; margin: 0; }
+.ho-letter.mini .ho-letter-sig { font-size: 1.15rem; margin-top: 0.2rem; }
+.ho-letter.mini .ho-letter-title { font-size: 0.75rem; margin-bottom: 0.25rem; }
+.ho-seal-mark {
+  position: absolute; left: 1.1rem; bottom: 1rem; width: 46px; height: 46px; border-radius: 50%; opacity: 0.9;
+  background: radial-gradient(circle at 35% 30%, #d0463c, #8e1c16 60%, #5c0d0a); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+}
+.ho-seal-mark::after { content: "❦"; position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 210, 190, 0.55); font-size: 1.4rem; font-family: serif; }
+
+/* Picture + map */
+.ho-pic { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.ho-pic img { display: block; width: 100%; max-height: 62vh; object-fit: contain; }
+.ho-frame img { border: 10px solid #3b2611; outline: 2px solid #b8862f; outline-offset: -6px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5); background: #1b130a; }
+.ho-map { position: relative; padding: 0.9rem; background: url(/api/art/textures/parchment.webp) center / cover, #e3cd9b; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 50px rgba(110, 70, 25, 0.5); clip-path: polygon(0 2%, 8% 0, 22% 2%, 40% 0.5%, 58% 2%, 76% 0, 92% 1.5%, 100% 0, 98.5% 30%, 100% 62%, 98.8% 100%, 80% 98%, 60% 100%, 40% 98.5%, 20% 100%, 0 98%, 1.4% 66%, 0 33%); }
+.ho-map img { filter: sepia(0.35) contrast(1.05); mix-blend-mode: multiply; border-radius: 2px; }
+.ho-compass { position: absolute; right: 1.4rem; top: 1.2rem; font-size: 2.2rem; color: #6a4520; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6); }
+.ho-pic figcaption { display: flex; flex-direction: column; gap: 0.15rem; text-align: center; color: inherit; }
+.ho-pic figcaption strong { font-family: var(--tf-font-literary); font-size: 1.2rem; font-weight: 600; }
+.ho-map figcaption { color: #3a2512; font-family: "Tableforge Hand", cursive; }
+.ho-map figcaption strong { font-family: "Tableforge Hand", cursive; font-size: 1.5rem; }
+.ho-pic.mini img { max-height: 140px; object-fit: cover; }
+.ho-pic.mini.ho-frame img { border-width: 5px; }
+.ho-pic-missing { padding: 2rem; text-align: center; color: var(--tf-muted); }
+
+/* Item card */
+.ho-item { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: 1rem; padding: 1rem; border-radius: 14px; border: 1px solid #c9a35b; background: linear-gradient(180deg, #f6ead0, #e7d3a6); color: #2a1a0c; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(255, 246, 220, 0.6), inset 0 0 0 5px rgba(184, 134, 47, 0.45); }
+.ho-item[class*=" r-"] { border-color: var(--eco-r, #c9a35b); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 30px color-mix(in srgb, var(--eco-r, #c9a35b) 40%, transparent), inset 0 0 0 4px rgba(255, 246, 220, 0.6); }
+.ho-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+.ho-item h4 { margin: 0.1rem 0 0.4rem; font-family: var(--tf-font-literary); font-size: 1.6rem; font-weight: 600; line-height: 1.05; }
+.ho-kicker { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--eco-r, #8a5e18); font-weight: 700; }
+.ho-item-text { margin: 0; font-size: 0.9rem; line-height: 1.4; white-space: pre-line; max-height: 42vh; overflow: auto; }
+.ho-item.mini { grid-template-columns: 64px 1fr; gap: 0.6rem; padding: 0.55rem; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
+.ho-item.mini h4 { font-size: 1.1rem; margin: 0; }
+@media (max-width: 520px) { .ho-item:not(.mini) { grid-template-columns: 1fr; } .ho-item:not(.mini) img { max-width: 220px; margin: 0 auto; } }
+
+/* Reveal overlay */
+.ho-reveal {
+  position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 1.2rem;
+  background: radial-gradient(ellipse at 50% 40%, rgba(60, 38, 14, 0.82), rgba(5, 3, 2, 0.94)); backdrop-filter: blur(4px); animation: ho-fade 0.35s ease-out;
+}
+.ho-reveal-kicker { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: #e9c983; font-weight: 700; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+.ho-reveal-card { width: min(560px, 100%); max-height: calc(100dvh - 6rem); overflow-y: auto; transform-origin: 50% 0%; }
+.ho-reveal.table .ho-reveal-card { width: min(900px, 92vw); }
+.ho-reveal.table .ho-letter-body p { font-size: 2.3rem; }
+.ho-reveal-actions { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-top: 0.8rem; color: #e8d6b0; font-size: 0.8rem; }
+.ho-reveal-actions .muted { color: #cdb68a; }
+.ho-reveal.table .ho-reveal-actions .muted { display: none; }
+/* sealed: letter folded behind a wax seal */
+.ho-envelope { position: absolute; display: grid; place-items: center; pointer-events: none; }
+.ho-seal { position: relative; width: 108px; height: 108px; display: block; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6)); }
+.ho-seal-half { position: absolute; top: 0; width: 54px; height: 108px; overflow: hidden; transition: transform 0.6s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.6s; }
+.ho-seal-half::before { content: ""; position: absolute; top: 0; width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #db5246, #9a1f18 58%, #5c0d0a); box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.4), inset 0 4px 8px rgba(255, 180, 160, 0.3); }
+.ho-seal-half::after { content: "❦"; position: absolute; top: 0; width: 108px; height: 108px; display: grid; place-items: center; font-size: 3rem; color: rgba(255, 205, 185, 0.6); font-family: serif; }
+.ho-seal-half.l { left: 0; }
+.ho-seal-half.r { right: 0; }
+.ho-seal-half.r::before, .ho-seal-half.r::after { right: 0; }
+.ho-reveal.k-letter.sealed .ho-reveal-card { transform: scaleY(0.08); opacity: 0; }
+.ho-reveal.k-letter.sealed .ho-seal { animation: ho-seal-in 0.5s var(--tf-ease-standard, ease) both, ho-seal-shake 0.18s 0.6s 3 both; }
+.ho-reveal.k-letter.open .ho-seal-half.l { transform: translate(-70px, 40px) rotate(-35deg); opacity: 0; }
+.ho-reveal.k-letter.open .ho-seal-half.r { transform: translate(70px, 50px) rotate(40deg); opacity: 0; }
+.ho-reveal.k-letter.open .ho-reveal-card { animation: ho-unfold 0.85s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.ho-reveal.k-map.open .ho-reveal-card { animation: ho-unroll 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.ho-reveal.k-image.open .ho-reveal-card, .ho-reveal.k-item.open .ho-reveal-card { animation: ho-turn 0.75s cubic-bezier(0.2, 0.9, 0.25, 1.1) both; }
+.ho-reveal.sealed:not(.k-letter) .ho-reveal-card { opacity: 0; }
+@keyframes ho-fade { from { opacity: 0; } }
+@keyframes ho-seal-in { from { transform: scale(2.2); opacity: 0; } }
+@keyframes ho-seal-shake { 50% { transform: rotate(-6deg); } }
+@keyframes ho-unfold { 0% { transform: scaleY(0.06); opacity: 0.2; } 45% { transform: scaleY(0.55) ; opacity: 1; } 100% { transform: none; } }
+@keyframes ho-unroll { from { clip-path: inset(0 50% 0 50%); transform: scale(0.96); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ho-turn { from { transform: perspective(900px) rotateY(-90deg) scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ho-reveal *, .ho-reveal { animation: none !important; transition: none !important; } }
+
+/* Journal shelf */
+.ho-shelf { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.8rem; }
+.ho-shelf li { display: flex; flex-direction: column; gap: 0.35rem; }
+.ho-shelf-card { all: unset; cursor: pointer; display: block; border-radius: 6px; transition: transform 0.15s ease; }
+.ho-shelf-card:hover { transform: translateY(-2px) rotate(-0.4deg); }
+.ho-shelf-card:focus-visible { outline: 2px solid var(--tf-accent); outline-offset: 3px; }
+.ho-shelf li.unseen .ho-shelf-card { box-shadow: 0 0 0 2px #e2a94b, 0 0 22px rgba(226, 169, 75, 0.5); }
+.ho-shelf-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem; }
+.ho-shelf-actions { display: inline-flex; gap: 0.25rem; }
+.ho-shelf-actions button { padding: 0.1rem 0.5rem; font-size: 0.75rem; min-height: 28px; }
+
+/* DM composer */
+.ho-compose { display: flex; flex-direction: column; gap: 0.45rem; }
+.ho-compose textarea { font-family: "Tableforge Hand", cursive; font-size: 1.25rem; line-height: 1.2; }
+.ho-to { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.ho-to button { background: transparent; color: inherit; box-shadow: none; border: 1px solid var(--tf-panel-border); border-radius: 999px; padding: 0.2rem 0.75rem; min-height: 32px; font-size: 0.85rem; }
+.ho-to button[aria-pressed="true"] { background: var(--tf-accent); color: var(--tf-on-accent, #fff8f0); border-color: var(--tf-accent); }
+.ho-upload { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.8rem; border: 1px dashed var(--tf-panel-border); border-radius: 10px; cursor: pointer; }
+.ho-upload input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ho-preview { max-width: 320px; }
+.jr-kind.ho-kind { border-style: dashed; }
+.ho-compose .eco-tabs { flex-wrap: wrap; }
+.ho-compose .eco-tabs button { padding: 0.2rem 0.65rem; font-size: 0.82rem; white-space: nowrap; min-height: 32px; }

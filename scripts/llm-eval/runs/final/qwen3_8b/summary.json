@@ -1,0 +1,72 @@
+{
+ "model": "qwen3:8b",
+ "mem": {
+  "loadS": 1.7,
+  "sizeMiB": 7172,
+  "vramMiB": 7172,
+  "gpuPct": 100,
+  "context": 16384,
+  "gpuBefore": {
+   "used": 5,
+   "total": 12227
+  },
+  "gpuAfter": {
+   "used": 7404,
+   "total": 12227
+  },
+  "memAvailBefore": 21957,
+  "memAvailAfter": 21468,
+  "runnerRssMiB": 968,
+  "gpuPeak": {
+   "used": 7416,
+   "total": 12227
+  }
+ },
+ "tools": {
+  "hit": 3,
+  "of": 14,
+  "calls": 3,
+  "valid": 3,
+  "validPct": 100,
+  "leaked": 0
+ },
+ "rules": {
+  "correct": 14,
+  "cited": 15,
+  "of": 15
+ },
+ "freeform": {
+  "valid": 10,
+  "firstTry": 10,
+  "rawSchemaOk": 8,
+  "of": 10,
+  "sensePct": 68
+ },
+ "turn": {
+  "medianS": 2.7,
+  "p90S": 3.5,
+  "firstTokenMedianS": 0.1,
+  "rulesMedianS": 0.9,
+  "refereeMedianS": 3.7
+ },
+ "latency16k": {
+  "promptTokens": 15724,
+  "ttftS": 7.8,
+  "totalS": 10,
+  "completionTokens": 84,
+  "tokPerS": 54.3
+ },
+ "voice": {
+  "piper": 2.3,
+  "whisper": 0.4,
+  "concurrentTurnS": 2.7,
+  "ok": true,
+  "note": "",
+  "heard": "The goblin drops its lantern and the alley floods with shadow. Roll for initiative.",
+  "gpu": {
+   "used": 7416,
+   "total": 12227
+  },
+  "memAvail": 17959
+ }
+}

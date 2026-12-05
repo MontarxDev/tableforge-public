@@ -1,0 +1,8 @@
+{
+ "A": "qwen3:8b",
+ "B": "qwen3:30b-a3b",
+ "C": "qwen3.5:9b",
+ "D": "qwen3:14b",
+ "E": "gemma4:12b",
+ "F": "mistral-nemo:12b"
+}

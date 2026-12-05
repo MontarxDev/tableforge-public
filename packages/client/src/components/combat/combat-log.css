@@ -1,0 +1,33 @@
+.clog { display: flex; flex-direction: column; gap: 0.55rem; min-height: 0; }
+.clog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.clog-head h3 { margin: 0; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--tf-c-gold, var(--tf-accent)); }
+.clog-dm {
+  font: 700 0.62rem var(--tf-font-ui, inherit); letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.1rem 0.45rem; border-radius: 0; border: 1px solid color-mix(in srgb, var(--tf-accent) 50%, transparent);
+  color: color-mix(in srgb, var(--tf-accent) 85%, var(--tf-ink));
+}
+.clog-filters { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.clog-filters button { font-size: 0.75rem; padding: 0.28rem 0.65rem; min-height: 0; display: inline-flex; align-items: center; gap: 0.3rem; }
+.clog-filters small {
+  font-size: 0.66rem; min-width: 1.1rem; text-align: center; padding: 0 0.25rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--tf-accent) 25%, transparent);
+}
+.clog-empty { margin: 0.2rem 0 0; font-style: italic; }
+.clog-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; max-height: 22rem; overflow: auto; }
+.clog.phone .clog-list { max-height: 16rem; }
+.clog-row { border: 1px solid var(--tf-panel-border); border-radius: 2px; background: color-mix(in srgb, var(--tf-c-abyss, #07070c) 88%, #1a140c); }
+.clog-row.ok { border-color: color-mix(in srgb, #8fbf6a 45%, var(--tf-panel-border)); }
+.clog-row.fail { border-color: color-mix(in srgb, #e0644f 45%, var(--tf-panel-border)); }
+.clog-summary {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "who total tag" "title total tag";
+  gap: 0.05rem 0.6rem; align-items: center; text-align: left; padding: 0.4rem 0.55rem; background: transparent; border: 0; color: inherit; font: inherit;
+}
+.clog-who { grid-area: who; font-size: 0.72rem; color: var(--tf-muted); }
+.clog-title { grid-area: title; font-size: 0.86rem; }
+.clog-total { grid-area: total; font-size: 1.15rem; font-weight: 800; font-variant-numeric: lining-nums; }
+.clog-tag { grid-area: tag; font: 700 0.62rem var(--tf-font-ui, inherit); letter-spacing: 0.08em; text-transform: uppercase; }
+.clog-tag.hit, .clog-tag.success, .clog-tag.crit { color: #8fbf6a; }
+.clog-tag.miss, .clog-tag.fail { color: #e0644f; font-style: italic; }
+.clog-detail { padding: 0 0.55rem 0.5rem; font-size: 0.8rem; color: color-mix(in srgb, var(--tf-ink) 88%, var(--tf-muted)); }
+.clog-detail p { margin: 0.2rem 0 0; }
+.clog-dm-note { color: color-mix(in srgb, var(--tf-accent) 80%, var(--tf-ink)); font-style: italic; }
