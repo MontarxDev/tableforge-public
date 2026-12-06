@@ -1,6 +1,6 @@
 import { surpriseFor, shove, jumpDistance, shortRestSpend, longRestCheck, carryState, identifyItem, highGroundMod, advantageSummary, helpDowned, DEFAULT_HOUSE_RULES } from "@tableforge/shared";
 import { getTableSettings } from "../services/table-settings.js";
-const TACTICAL = { surpriseFor, shove, jumpDistance, shortRestSpend, longRestCheck, carryState, identifyItem, highGroundMod, advantageSummary, helpDowned, DEFAULT_HOUSE_RULES };
+const tactical-mode = { surpriseFor, shove, jumpDistance, shortRestSpend, longRestCheck, carryState, identifyItem, highGroundMod, advantageSummary, helpDowned, DEFAULT_HOUSE_RULES };
 import { findEntities, spellResolution, spellTargetError, spellTargeting } from "@tableforge/shared";
 import { resolveSpellTargets } from "../services/simultaneous.js";
 import { applyDisposition } from "../services/hostility.js";
@@ -35,7 +35,7 @@ import { CODEX_TOOLS, CODEX_TOOL_NAMES, executeCodexTool } from "./codex-tools.j
 import { TABLE_TOOLS, TABLE_TOOL_NAMES, executeTableTool } from "./table-tools.js";
 import { ADVENTURE_TOOL_NAMES, executeAdventureTool } from "./adventure-tools.js";
 import { CONSEQUENCE_TOOLS, CONSEQUENCE_TOOL_NAMES, executeConsequenceTool } from "./consequence-tools.js";
-import { ART_TOOLS, ART_TOOL_NAMES, executeArtTool } from "./art-tools.js";
+import { ART_TOOLS, executeArtTool } from "./art-tools.js";
 import type { ArtLibrary } from "../services/art-library.js";
 import type { LookaheadService } from "../services/lookahead.js";
 import { REQUEST_CHECK, requestCheckTool, guardPcRoll } from "./check-tools.js";
@@ -882,7 +882,7 @@ export async function executeTool(
 /** tactical-RPG-style rule cards: deterministic 5e 2014 math (house rules from table settings). */
 function tableRuleTool(args: unknown, ctx: ToolContext): ToolResult {
   const a = (args ?? {}) as any;
-  const R = TACTICAL;
+  const R = tactical-mode;
   const num = (v: any, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
   try {
     switch (a.op) {
@@ -891,7 +891,7 @@ function tableRuleTool(args: unknown, ctx: ToolContext): ToolResult {
       case "shove":
         return { ok: true, data: R.shove({ attackerSize: a.attackerSize ?? "medium", targetSize: a.targetSize ?? "medium", attackerTotal: num(a.attackerTotal), targetTotal: num(a.targetTotal), choice: a.choice === "prone" ? "prone" : "push" }) };
       case "jump":
-        return { ok: true, data: R.jumpDistance(num(a.str, 10), { running: a.running !== false, rules: ctx.db ? getTableSettings(ctx.db, ctx.campaignId).houseRules : TACTICAL.DEFAULT_HOUSE_RULES }) };
+        return { ok: true, data: R.jumpDistance(num(a.str, 10), { running: a.running !== false, rules: ctx.db ? getTableSettings(ctx.db, ctx.campaignId).houseRules : tactical-mode.DEFAULT_HOUSE_RULES }) };
       case "short_rest":
         return { ok: true, data: R.shortRestSpend({ hitDiceLeft: num(a.hitDiceLeft), hitDie: num(a.hitDie, 8), conMod: num(a.conMod), rolls: (a.rolls ?? []).map(Number), hp: num(a.hp), maxHp: num(a.maxHp, 1) }) };
       case "long_rest_check":
@@ -901,7 +901,7 @@ function tableRuleTool(args: unknown, ctx: ToolContext): ToolResult {
       case "identify":
         return { ok: true, data: R.identifyItem({ magic: a.magic !== false }, a.via ?? null) };
       case "high_ground": {
-        const hr = ctx.db ? getTableSettings(ctx.db, ctx.campaignId).houseRules : TACTICAL.DEFAULT_HOUSE_RULES;
+        const hr = ctx.db ? getTableSettings(ctx.db, ctx.campaignId).houseRules : tactical-mode.DEFAULT_HOUSE_RULES;
         return { ok: true, data: { attackMod: R.highGroundMod(num(a.attackerElevFt), num(a.targetElevFt), hr), houseRule: hr.highGroundBonus } };
       }
       case "advantage":

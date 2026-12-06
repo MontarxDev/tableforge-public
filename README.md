@@ -23,6 +23,7 @@ For a solo player or a group around one table. One person hosts on their own com
 - Classic initiative turns, or simultaneous planning combat ([docs/simultaneous-combat.md](docs/simultaneous-combat.md)).
 - Phone character sheets, spellbook, inventory, coin purse, shops and loot, level-up and milestone or XP advancement, with character import and export and printable sheet and recap PDFs.
 - Handouts, a journal and an illustrated "Previously on..." recap for every session.
+- A local media library for pictures, music, and other files. Drop them on the table or pick a folder; they stay on the host machine. The DM can set portraits, scene art, handouts, and mood music; a player can upload a portrait for their own character.
 - Voices and sound: a different voice per NPC, scene ambience and music, and push-to-talk speech-to-text ([docs/voice-and-audio.md](docs/voice-and-audio.md)).
 - What players must not see (DM secrets, hidden foes) is filtered on the host, not just hidden in the UI ([docs/privacy.md](docs/privacy.md)).
 

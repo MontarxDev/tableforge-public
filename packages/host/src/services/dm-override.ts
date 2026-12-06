@@ -2,7 +2,6 @@ import {
   formatOverrideText,
   isOverrideAction,
   isOverrideKind,
-  type OverrideKind,
   type OverrideRequest,
 } from "@tableforge/shared";
 import type { Db } from "../db/client.js";
@@ -18,11 +17,10 @@ import {
   updateCharacterHp,
 } from "./characters.js";
 import { appendEvent, listEvents } from "./event-log.js";
-import { latestSessionId, takeRest, endConcentration, castFromSpellbook } from "./spellbook.js";
+import { takeRest, endConcentration, castFromSpellbook } from "./spellbook.js";
+import { latestSessionId, resolveSessionId } from "./sessions.js";
 import { completeLevelUp } from "./progression.js";
 import { publish } from "./realtime.js";
-import { sessions } from "../db/schema.js";
-import { eq } from "drizzle-orm";
 import * as combatSvc from "./combat.js";
 import { activeCombat, recordCombat } from "../routes/table.js";
 import { normalizeSpellbook, type EconomySlot } from "@tableforge/shared";
@@ -43,14 +41,6 @@ export type ApplyOverrideInput = OverrideRequest & {
   userId: string;
   actor: OverrideActor;
 };
-
-function sessionIdOf(db: Db, campaignId: string, sessionId?: string | null): string | null {
-  const sid = sessionId || latestSessionId(db, campaignId);
-  if (!sid) return null;
-  const s = db.select().from(sessions).where(eq(sessions.id, sid)).get();
-  if (!s || s.campaignId !== campaignId) return null;
-  return sid;
-}
 
 function logOverride(db: Db, campaignId: string, sessionId: string | null, payload: Record<string, unknown>) {
   if (!sessionId) return null;
@@ -97,7 +87,7 @@ export function applyDmOverride(db: Db, registry: CatalogRegistry, input: ApplyO
   if (input.actor !== "ai_dm" && !isCampaignDm(db, input.campaignId, input.userId)) {
     throw new OverrideError("DM only", 403);
   }
-  const sid = sessionIdOf(db, input.campaignId, input.sessionId);
+  const sid = resolveSessionId(db, input.campaignId, input.sessionId);
   const p = (input.payload ?? {}) as Record<string, any>;
   const reason = typeof input.reason === "string" ? input.reason.trim().slice(0, 400) : "";
   let characterName: string | null = null;
@@ -142,7 +132,6 @@ export function applyDmOverride(db: Db, registry: CatalogRegistry, input: ApplyO
     case "hp.heal": {
       const ch = needCharacter(db, input.campaignId, input.characterId);
       characterName = ch.name;
-      const cur = Number(ch.sheet.currentHp ?? 0);
       if (input.action === "heal") {
         const amount = Number(p.amount ?? p.delta ?? 0);
         if (!Number.isFinite(amount)) throw new OverrideError("amount required");

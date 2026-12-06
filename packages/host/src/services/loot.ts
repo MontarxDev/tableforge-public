@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
 import {
   addPurse,
   emptyPurse,
@@ -11,7 +10,6 @@ import {
   itemPriceCp,
   normalizePurse,
   normalizeRarity,
-  normalizeSheet,
   purseCp,
   rollLoot,
   splitCoins,
@@ -19,16 +17,13 @@ import {
   type LootItem,
   type Purse,
   type Rarity,
-  type SheetJson,
 } from "@tableforge/shared";
 import type { Db } from "../db/client.js";
-import { characters } from "../db/schema.js";
 import type { CatalogRegistry } from "../catalog/loader.js";
 import { getCampaign } from "./campaigns.js";
-import { getCharacter, isCampaignDm, listCharactersForCampaign } from "./characters.js";
+import { getCharacter, isCampaignDm, listCharactersForCampaign, saveSheet } from "./characters.js";
 import { appendEvent } from "./event-log.js";
-import { latestSessionId } from "./spellbook.js";
-import { getSession } from "./sessions.js";
+import { resolveSessionId } from "./sessions.js";
 import { maybeRareLootMoment } from "./rare-loot.js";
 import { emitMoment } from "./moments.js";
 
@@ -59,15 +54,6 @@ export function listLoot(db: Db, campaignId: string, opts: { all?: boolean } = {
 }
 function save(db: Db, p: LootPile) {
   db.$client.prepare("UPDATE loot SET coins_json=?, items_json=?, recipients_json=?, status=?, coins_split=? WHERE id=?").run(JSON.stringify(p.coins), JSON.stringify(p.items), JSON.stringify(p.recipients), p.status, p.coinsSplit ? 1 : 0, p.id);
-}
-function sessionFor(db: Db, campaignId: string, sessionId?: string | null) {
-  if (sessionId && getSession(db, sessionId)?.campaignId === campaignId) return sessionId;
-  return latestSessionId(db, campaignId);
-}
-function saveSheet(db: Db, id: string, sheet: SheetJson) {
-  const n = normalizeSheet(sheet);
-  db.update(characters).set({ sheetJson: JSON.stringify(n), updatedAt: new Date().toISOString() }).where(eq(characters.id, id)).run();
-  return n;
 }
 function catalogItems(registry: CatalogRegistry, catalogId: string) {
   const { index } = registry.get(catalogId);
@@ -115,7 +101,7 @@ export function awardLoot(db: Db, registry: CatalogRegistry, campaignId: string,
   db.$client
     .prepare("INSERT INTO loot (id, campaign_id, source, table_name, coins_json, items_json, recipients_json, status, coins_split, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
     .run(pile.id, campaignId, pile.source, pile.table, JSON.stringify(coins), JSON.stringify(items), JSON.stringify(recipients), "open", 0, input.userId, pile.createdAt);
-  const sid = sessionFor(db, campaignId, input.sessionId);
+  const sid = resolveSessionId(db, campaignId, input.sessionId);
   const bits = [purseCp(coins) ? formatPurse(coins) : "", ...items.map((i) => `${i.qty > 1 ? `${i.qty} × ` : ""}${shownName(i)}`)].filter(Boolean);
   const text = `Treasure from ${pile.source}: ${bits.slice(0, 6).join(", ")}${bits.length > 6 ? ` and ${bits.length - 6} more` : ""}. Divide it from the Loot card.`;
   if (sid) appendEvent(db, sid, "loot_found", { lootId: pile.id, text, byUserId: input.userId });
@@ -178,7 +164,7 @@ export function claimItem(db: Db, lootId: string, input: { itemId: string; chara
   if (!it || it.awardedTo) throw new LootError("Item already taken");
   it.claims = it.claims.includes(ch.id) ? it.claims.filter((c) => c !== ch.id) : [...it.claims, ch.id];
   save(db, p);
-  const sid = sessionFor(db, p.campaignId, input.sessionId);
+  const sid = resolveSessionId(db, p.campaignId, input.sessionId);
   if (sid) appendEvent(db, sid, "loot_update", { lootId: p.id });
   return p;
 }
@@ -195,7 +181,7 @@ export function assignItem(db: Db, registry: CatalogRegistry, lootId: string, in
   it.awardedTo = ch.id;
   finish(p);
   save(db, p);
-  const sid = sessionFor(db, p.campaignId, input.sessionId);
+  const sid = resolveSessionId(db, p.campaignId, input.sessionId);
   if (sid) appendEvent(db, sid, "loot_split", { lootId: p.id, text: `${ch.name} takes ${shownName(it)}.`, byUserId: input.userId });
   maybeRareLootMoment(db, registry, ch.id, it.slug, sid);
   return p;
@@ -269,7 +255,7 @@ export function distributeLoot(db: Db, registry: CatalogRegistry, lootId: string
   }
   finish(p);
   save(db, p);
-  const sid = sessionFor(db, p.campaignId, input.sessionId);
+  const sid = resolveSessionId(db, p.campaignId, input.sessionId);
   const left = p.items.filter((i) => !i.awardedTo).length;
   const text = `Spoils of ${p.source} divided: ${lines.join("; ") || "nothing claimed yet"}${left ? `. ${left} item${left > 1 ? "s" : ""} still unclaimed` : ""}.`;
   if (sid) appendEvent(db, sid, "loot_split", { lootId: p.id, text, byUserId: input.userId });

@@ -10,6 +10,7 @@ Approved style-lock icons that must never be remade unless the user asks:
 
 ## Layout
 
+- `STYLE.md` — locked style guide (color table, prompt template, inventory plan).
 - `prompts.json` — exact GenerateImage prompt for every icon, plus ids and file paths.
 - `set/manifest.json` — maps every action/feature/spell id or name to its icon file.
 - `set/<category>/<slug>.png` — full-resolution 1024×1024 originals.
@@ -18,5 +19,6 @@ Approved style-lock icons that must never be remade unless the user asks:
 - `set/contact-stageN.png` — 48px review sheets (and `-zoom` nearest-neighbor enlargements).
 - `tools/ingest.py` and `tools/prompts/` — ingest helper and per-icon prompt text files.
 
+`study-refs/` is study-only third-party game art and must never ship in Tableforge or in the master zip.
 
 The shareable archive is `/workspace/tf-icons/tableforge-icons-master.zip`.

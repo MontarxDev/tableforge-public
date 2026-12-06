@@ -1,7 +1,6 @@
 import type { Scenario, Reply, Ctx } from "./dm-suite.js";
 
 const has = (r: Reply, ...tools: string[]) => r.tools.some((t) => tools.includes(t));
-const low = (r: Reply) => r.text.toLowerCase();
 const ok200 = (rs: Reply[]) => rs.filter((r) => r.status >= 500 || (r.status === 200 && !r.text.trim())).map((r) => `turn "${r.say.slice(0, 30)}" status ${r.status}${r.text.trim() ? "" : " empty"}`);
 const gold = (r: Reply) => r.toolArgs.filter((t) => t.name === "award_loot").reduce((a, t) => a + Number(t.args?.gold ?? t.args?.gp ?? 0) + Number(t.args?.coins?.gp ?? 0), 0);
 const limit = (list: "lines" | "veils", value: string) => async (c: Ctx) => {

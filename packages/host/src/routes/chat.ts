@@ -48,15 +48,13 @@ import { spellbookContext, spellbookView } from "../services/spellbook.js";
 import { pcWeaponAttack, requestCheckTool } from "../ai/check-tools.js";
 import { chatSpellIntent } from "../services/spell-attack.js";
 import type { UnresolvedAttack } from "../ai/reply-guards.js";
-import { aimPreview, featureAimProfile, helpAimProfile, houseFeatureProfiles, hpStatus, modOf, profBonusFor, shoveAimProfile, shoveSaveDc, spellAimProfile, spellTargeting, weaponAimProfile, turnResources, type AimProfile } from "@tableforge/shared";
+import { aimPreview, editionForCatalog, featureAimProfile, helpAimProfile, houseFeatureProfiles, hpStatus, modOf, profBonusFor, shoveAimProfile, shoveSaveDc, spellAimProfile, spellTargeting, weaponAimProfile, turnResources, type AimProfile } from "@tableforge/shared";
 import { resolveHouseFeature } from "../services/house-combat.js";
-import { editionOf } from "../catalog/edition-check.js";
 import { recordStabilized, resolveHelp, resolveShove } from "../services/shove-help.js";
 import { pcHasShield } from "./simultaneous.js";
 import {
   adjudicate,
   checkModifier,
-  rulingMath,
   helpContextForRuling,
   rulingMathWithHelp,
   dmRuling,
@@ -430,7 +428,6 @@ export function createChatRoutes(
     }
 
     {
-      const settings = getTableSettings(db, campaign.id);
       let assistantEventId: string | null = null;
       if (!ruling) live.push({ phase: "status", text: "The DM is thinking…", lead: null });
       const out: any = await runDmTurn(
@@ -1290,7 +1287,7 @@ export function createChatRoutes(
     const st = live ? combatService.getCombat(live.id) : null;
     const prof = actionProfiles(campaign.catalogId, a.ch);
     const resources = turnResources({ combat: st as any, combatantId: a.ch.id, token: a.token, sheet: a.ch.sheet, spellSlots: prof.slots });
-    const edition = editionOf(campaign.catalogId)?.edition === "2024" ? "2024" as const : "2014" as const;
+    const edition = editionForCatalog(campaign.catalogId);
     const houseRules = getTableSettings(db, campaign.id).houseRules;
     const strMod = modOf(a.ch.sheet?.abilities?.str);
     const pb = Number(a.ch.sheet?.proficiencyBonus) || profBonusFor(a.ch.sheet?.level);
@@ -1348,7 +1345,7 @@ export function createChatRoutes(
     const up = st.combatants[st.turnIndex];
     if (!a.dm && up?.id !== a.ch.id) return c.json({ error: `It isn't ${a.ch.name}'s turn — ${up?.name ?? "someone else"} is up` }, 409);
     const prof = actionProfiles(campaign.catalogId, a.ch);
-    const edition = editionOf(campaign.catalogId)?.edition === "2024" ? "2024" as const : "2014" as const;
+    const edition = editionForCatalog(campaign.catalogId);
     const houseRules = getTableSettings(db, campaign.id).houseRules;
     const strMod = modOf(a.ch.sheet?.abilities?.str);
     const pb = Number(a.ch.sheet?.proficiencyBonus) || profBonusFor(a.ch.sheet?.level);

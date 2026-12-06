@@ -10,7 +10,7 @@ import { isCampaignDm } from "../services/characters.js";
 import { getAudioState, removeNpcVoice, setAmbienceOverlay, setNarratorVoice, setNpcVoice, setSceneMood, setTableMix } from "../services/audio-state.js";
 import { ensureOpeningMood } from "../services/adventures.js";
 import { appendEvent } from "../services/event-log.js";
-import { latestSessionId } from "../services/spellbook.js";
+import { resolveSessionId } from "../services/sessions.js";
 import { TtsFailedError, TtsUnavailableError, type TtsService } from "../services/tts.js";
 import { SttUnavailableError, type SttService } from "../services/stt.js";
 
@@ -141,7 +141,7 @@ export function createAudioRoutes(db: Db, sessionSecret: string, tts: TtsService
     if (!dm(id, c.get("userId"))) return c.json({ error: "Only the DM can trigger sound effects" }, 403);
     const body = await c.req.json<{ sfx?: string; sessionId?: string }>().catch(() => ({}) as any);
     if (!isSfxId(body.sfx)) return c.json({ error: `sfx must be one of ${Object.keys(SFX).join(", ")}` }, 400);
-    const sid = body.sessionId || latestSessionId(db, id);
+    const sid = resolveSessionId(db, id, body.sessionId);
     if (!sid) return c.json({ error: "No session yet" }, 409);
     const event = appendEvent(db, sid, "sfx", { sfx: body.sfx });
     return c.json({ event });

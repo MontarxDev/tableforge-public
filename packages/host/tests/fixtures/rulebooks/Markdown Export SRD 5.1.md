@@ -1,6 +1,6 @@
 # System Reference Document 5.1
 
-This fixture is arranged to look like a Markdown export (source lines, italic type tags, and bullet property lists). The rules text is from the System Reference Document 5.1, licensed under CC-BY-4.0.
+This fixture is arranged to look like a online sheet Markdown export (source lines, italic type tags, and bullet property lists). The rules text is from the System Reference Document 5.1, licensed under CC-BY-4.0.
 
 ## Human
 

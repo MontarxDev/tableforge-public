@@ -76,7 +76,6 @@ import {
   removeCondition,
   setReadied,
   pushRider,
-  clearConcentrationRiders,
   tickRiders,
   deathSaveDamage,
   deathSaveRoll,
@@ -100,7 +99,7 @@ import {
   type SimultaneousState,
   type SimViewer,
 } from "@tableforge/shared";
-import { combatSetHp, getCombat, mutateCombat, combatOf, combatNextTurn, batchCombat, combatAddCombatant } from "./combat.js";
+import { combatSetHp, getCombat, mutateCombat, combatNextTurn, batchCombat, combatAddCombatant } from "./combat.js";
 import { clearHelpMarks } from "./shove-help.js";
 import { addTokens, getActiveMap, saveMap } from "./battlemap.js";
 import { characterTakeItem, getCharacter, saveSheet, updateCharacterHp } from "./characters.js";

@@ -22,8 +22,8 @@ const CATALOGS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../
 const MD = path.join(FIX, "Tome of Tinkers 2024.md");
 const HTML = path.join(FIX, "Lore of the Lowlands (2014).html");
 const TXT = path.join(FIX, "Pocket Guide.txt");
-const MARKDOWN_EXPORT_51 = path.join(FIX, "Markdown Export SRD 5.1.md");
-const MARKDOWN_EXPORT_521 = path.join(FIX, "Markdown Export SRD 5.2.1.md");
+const BEYOND_MD_51 = path.join(FIX, "Markdown Export SRD 5.1.md");
+const BEYOND_MD_521 = path.join(FIX, "Markdown Export SRD 5.2.1.md");
 const S51 = "dnd.srd51.ccby.v1";
 const S521 = "dnd.srd521.ccby.v1";
 const hasPdftotext = (() => {
@@ -137,9 +137,9 @@ describe("rulebook parser (synthetic books)", () => {
   });
 });
 
-describe("online-sheet-style exports (public SRD text)", () => {
-  it("reads a Markdown export layout of the 2014 SRD: species, class, subclass, feat, spell, and item", async () => {
-    const ex = await extractFile(MARKDOWN_EXPORT_51);
+describe("online sheet-style exports (public SRD text)", () => {
+  it("reads a Markdown Export layout of the 2014 SRD: species, class, subclass, feat, spell, and item", async () => {
+    const ex = await extractFile(BEYOND_MD_51);
     const p = parseBook(ex.blocks, { bookId: "srd51-beyond", title: "System Reference Document 5.1", edition: "2014" });
     expect(byKey(p, "species", "human")!.data).toMatchObject({ term: "race", size: "Medium", speed: 30, abilityBonuses: expect.arrayContaining([{ ability: "str", bonus: 1 }, { ability: "cha", bonus: 1 }]) });
     const fighter = byKey(p, "class", "fighter")!;
@@ -154,8 +154,8 @@ describe("online-sheet-style exports (public SRD text)", () => {
     expect(byKey(p, "item", "bag-of-holding")!.data).toMatchObject({ rarity: "uncommon", attunement: false, magic: true });
   });
 
-  it("reads a Markdown export layout of the 2024 SRD, including a compact species subtitle", async () => {
-    const ex = await extractFile(MARKDOWN_EXPORT_521);
+  it("reads a Markdown Export layout of the 2024 SRD, including a compact species subtitle", async () => {
+    const ex = await extractFile(BEYOND_MD_521);
     const p = parseBook(ex.blocks, { bookId: "srd521-beyond", title: "System Reference Document 5.2.1", edition: "2024" });
     expect(byKey(p, "species", "human")!.data).toMatchObject({ creatureType: "Humanoid", speed: 30, sizeOptions: ["Medium", "Small"] });
     expect((byKey(p, "species", "human")!.data.traits as any[]).map((t: any) => t.name)).toEqual(["Resourceful", "Skillful", "Versatile"]);
@@ -167,12 +167,12 @@ describe("online-sheet-style exports (public SRD text)", () => {
     expect(byKey(p, "feat", "grappler")!.data).toMatchObject({ category: "general", prerequisite: "Level 4+, Strength or Dexterity 13+" });
   });
 
-  it.skipIf(!hasPdftotext)("reads a PrintedLayout-style PDF: stacked labels, a two-column spell grid, and class traits", async () => {
-    const pdf = path.join(tmp(), "PrintedLayout SRD 5.1.pdf");
+  it.skipIf(!hasPdftotext)("reads a BeyondPrinting-style PDF: stacked labels, a two-column spell grid, and class traits", async () => {
+    const pdf = path.join(tmp(), "BeyondPrinting SRD 5.1.pdf");
     const H = (text: string, size: number) => ({ text, size, bold: true });
     fs.writeFileSync(pdf, tinyPdf([
       H("System Reference Document 5.1", 16),
-      "Public SRD text arranged like a PrintedLayout PDF export.",
+      "Public SRD text arranged like a BeyondPrinting PDF export.",
       H("Human", 18),
       "Source: System Reference Document 5.1",
       H("Human Traits", 12),

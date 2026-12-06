@@ -696,7 +696,6 @@ export function combatContextLine(campaignId: string, db?: ToolContext["db"]): s
   const last: any = activeCombat(campaignId);
   if (!last) return "";
   const st: any = combat.getCombat(last.id) ?? last;
-  const up = st.combatants[st.turnIndex];
   const order = st.combatants
     .map((c: any, i: number) => `${i === st.turnIndex ? "▶ " : ""}${c.name} (init ${c.initiative}, ${c.hp <= 0 ? "DOWN" : `${c.hp}/${c.maxHp} HP`}${c.conditions?.length ? `, ${c.conditions.join("/")}` : ""})`)
     .join("; ");

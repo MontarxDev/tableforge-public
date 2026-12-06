@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { type AdventureSummary, type DmMode } from "@tableforge/shared";
+import { editionForCatalog, type AdventureSummary, type DmMode } from "@tableforge/shared";
 import { api } from "../api";
 import { DmModeSelector } from "../components/DmModeSelector";
 import { BibleOutlinePanel } from "../components/BibleOutlinePanel";
@@ -193,7 +193,7 @@ export function CampaignCreatePage({
         {mine.map((c) => (
           <button key={c.id} type="button" className="secondary" onClick={() => onCreated(c)}>
             <span>{c.name}</span>
-            <small>{c.catalogId?.includes("srd51") ? "2014 rules" : "2024 rules"} · open</small>
+            <small>{editionForCatalog(c.catalogId) === "2014" ? "2014 rules" : "2024 rules"} · open</small>
           </button>
         ))}
         <div className="bk-import">

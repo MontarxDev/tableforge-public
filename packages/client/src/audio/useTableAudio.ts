@@ -66,6 +66,23 @@ export function useTableAudio(opts: { campaignId: string; view: string; isDm: bo
   const audioRef = useRef(audio);
   audioRef.current = audio;
   const lastLocalMix = useRef(0);
+  const bedsRef = useRef<Record<string, { music?: string | null; ambience?: string | null }>>({});
+
+  const playMood = (mood: SceneMood | null) => {
+    const beds = mood ? bedsRef.current[mood] : undefined;
+    engine.setLibraryBeds(beds ? { music: beds.music ?? null, ambience: beds.ambience ?? null } : null);
+    return engine.setMood(mood);
+  };
+
+  const reloadLibraryBeds = useCallback(async () => {
+    try {
+      const r = await api<{ moods: Record<string, { music?: string | null; ambience?: string | null }> }>(`/api/campaigns/${opts.campaignId}/library/moods`);
+      bedsRef.current = r.moods ?? {};
+    } catch {
+      bedsRef.current = {};
+    }
+    if (deviceRef.current.ambience) await playMood(audioRef.current.mood);
+  }, [opts.campaignId]);
 
   useEffect(() => setDeviceState(loadDevice(opts.view)), [opts.view]);
 
@@ -93,15 +110,22 @@ export function useTableAudio(opts: { campaignId: string; view: string; isDm: bo
 
   useEffect(() => {
     void refreshStatus();
-    void refreshAudio().then((a) => {
+    void (async () => {
+      const a = await refreshAudio();
+      try {
+        const r = await api<{ moods: Record<string, { music?: string | null; ambience?: string | null }> }>(`/api/campaigns/${opts.campaignId}/library/moods`);
+        bedsRef.current = r.moods ?? {};
+      } catch {
+        /* the library is local; a missing route just leaves the stock beds */
+      }
       if (!a) return;
       if (a.mix) engine.setMix({ ...a.mix });
       if (deviceRef.current.ambience) {
-        void engine.setMood(a.mood);
+        void playMood(a.mood);
         void engine.setOverlay(a.overlay ? AMBIENCE_LOOPS[a.overlay].url : null);
       }
-    });
-  }, [refreshStatus, refreshAudio]);
+    })();
+  }, [refreshStatus, refreshAudio, opts.campaignId]);
 
   // Browsers block sound until a gesture. The first click or key starts the beds that are already queued.
   useEffect(() => {
@@ -110,7 +134,7 @@ export function useTableAudio(opts: { campaignId: string; view: string; isDm: bo
       void engine.unlock().then((ok) => {
         if (!ok || !deviceRef.current.ambience) return;
         const a = audioRef.current;
-        if (a.mood) void engine.setMood(a.mood);
+        if (a.mood) void playMood(a.mood);
         if (a.overlay) void engine.setOverlay(AMBIENCE_LOOPS[a.overlay].url);
       });
     };
@@ -124,7 +148,7 @@ export function useTableAudio(opts: { campaignId: string; view: string; isDm: bo
 
   // Device toggles take effect immediately.
   useEffect(() => {
-    void engine.setMood(device.ambience ? audioRef.current.mood : null);
+    void playMood(device.ambience ? audioRef.current.mood : null);
     void engine.setOverlay(device.ambience && audioRef.current.overlay ? AMBIENCE_LOOPS[audioRef.current.overlay].url : null);
     if (!device.narration) narrator().stop();
   }, [device.ambience, device.narration]);
@@ -175,7 +199,7 @@ export function useTableAudio(opts: { campaignId: string; view: string; isDm: bo
       const p = ev.payload ?? {};
       if (ev.kind === "scene_mood") {
         setAudio((a) => ({ ...a, mood: p.mood ?? null, moodBy: p.by ?? null }));
-        if (deviceRef.current.ambience) void engine.setMood(p.mood ?? null);
+        if (deviceRef.current.ambience) void playMood(p.mood ?? null);
         return;
       }
       if (ev.kind === "audio_mix" && p.mix) {
@@ -334,13 +358,14 @@ export function useTableAudio(opts: { campaignId: string; view: string; isDm: bo
       handleFx,
       playSfx,
       setMood,
+      reloadLibraryBeds,
       setNpcVoice,
       setNarratorVoice,
       triggerSfx,
       preview,
       isDm: opts.isDm,
     }),
-    [status, statusError, refreshStatus, audio, device, setDevice, wantsSound, eng.unlocked, eng.supported, eng.mood, eng.lastError, eng.mix, unlock, narr, handleEvent, handleStream, handleFx, playSfx, setMood, setNpcVoice, setNarratorVoice, triggerSfx, setMix, setOverlay, preview, opts.isDm],
+    [status, statusError, refreshStatus, audio, device, setDevice, wantsSound, eng.unlocked, eng.supported, eng.mood, eng.lastError, eng.mix, unlock, narr, handleEvent, handleStream, handleFx, playSfx, setMood, reloadLibraryBeds, setNpcVoice, setNarratorVoice, triggerSfx, setMix, setOverlay, preview, opts.isDm],
   );
 }
 

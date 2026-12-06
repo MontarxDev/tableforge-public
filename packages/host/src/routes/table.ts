@@ -3,7 +3,7 @@ import { observeCombatCanon } from "../services/canon.js";
 import { Hono, type Context } from "hono";
 import { streamSSE } from "hono/streaming";
 import { and, desc, eq } from "drizzle-orm";
-import { rollD20, rollDice, modOf, skillBonus, saveBonus, fmtMod, ABILITY_NAMES, SKILL_ABILITY, glossaryEntry, resolvePortraitUrl, rollMoment, detectCombatMoments, publicCombat, eventForViewer, buildTableDisplay, messageForTableDisplay, tableImageUrl, type RollMode, fxFromCombatDiff } from "@tableforge/shared";
+import { editionForCatalog, rollD20, rollDice, modOf, skillBonus, saveBonus, fmtMod, ABILITY_NAMES, SKILL_ABILITY, glossaryEntry, resolvePortraitUrl, rollMoment, detectCombatMoments, publicCombat, eventForViewer, buildTableDisplay, messageForTableDisplay, tableImageUrl, type RollMode, fxFromCombatDiff } from "@tableforge/shared";
 import { emitMoment } from "../services/moments.js";
 import { runAutoVictory, setVictoryRegistry, victoryDue } from "../services/auto-victory.js";
 import { awardXp } from "../services/progression.js";
@@ -736,7 +736,7 @@ export function createTableRoutes(db: Db, registry: CatalogRegistry, sessionSecr
       .filter(Boolean) as ReturnType<typeof listEvents>;
     const fight = activeCombat(session.campaignId);
     const campaign = getCampaign(db, session.campaignId);
-    const edition = campaign?.catalogId?.includes("srd521") ? "2024" : "2014";
+    const edition = editionForCatalog(campaign?.catalogId);
     const out = await suggestActions({ registry, ollama, session, character: ch, events, combat: viewer.isDm ? fight : publicCombat(fight), edition });
     return c.json(out);
   });

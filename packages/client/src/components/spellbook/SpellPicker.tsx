@@ -10,7 +10,7 @@ import {
   type SpellcastingProfile,
 } from "@tableforge/shared";
 import { SpellCard } from "./SpellCard";
-import { DAMAGE_TYPES, LEVEL_LABEL, SCHOOLS, cap, ordinal } from "./spellData";
+import { DAMAGE_TYPES, LEVEL_LABEL, SCHOOLS, cap } from "./spellData";
 
 type Filters = { q: string; school: string; ritual: boolean; conc: "" | "yes" | "no"; time: string; damage: string; mine: boolean; hideLocked: boolean };
 const EMPTY: Filters = { q: "", school: "", ritual: false, conc: "", time: "", damage: "", mine: false, hideLocked: false };

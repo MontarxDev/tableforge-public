@@ -1,5 +1,16 @@
 export type CatalogId = string;
 
+export const SRD_2014_CATALOG_ID = "dnd.srd51.ccby.v1";
+export const SRD_2024_CATALOG_ID = "dnd.srd521.ccby.v1";
+
+/**
+ * Rules edition for a catalog id. 5e 2014 RAW is Tableforge's default: only explicit 2024
+ * catalog ids (SRD 5.2.1 / 5e-2024 / 2024) resolve to "2024".
+ */
+export function editionForCatalog(catalogId?: string | null): "2014" | "2024" {
+  return /srd521\b|srd521\.|5e-2024|\b2024\b/i.test(String(catalogId ?? "")) ? "2024" : "2014";
+}
+
 export type EntityType =
   | "class"
   | "subclass"

@@ -1,7 +1,7 @@
 import { rollDice } from "@tableforge/shared";
 
 /**
- * Plain spell uses the rules already settle (playtest 2026-11-15).
+ * Plain spell uses the rules already settle (playtest 2026-11-15, checked against the 2014 rules on online sheet).
  * The referee model kept turning these into checks or inventing effects: Mage Hand opening an unlocked door
  * behind an Arcana DC 15, Guidance as "a Wisdom check", Healing Word "calming" someone, Light forcing a save,
  * Sleep narrated with no 5d8 roll. When an action uses one of these spells within its text, the engine rules it

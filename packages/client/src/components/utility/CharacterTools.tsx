@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../../api";
 import { downloadAuthed } from "./files";
-import { auditSheet, compareEquip, formatDelta, gearSlot, type GearData, type ItemCompareView } from "@tableforge/shared";
+import { auditSheet, compareEquip, editionForCatalog, formatDelta, gearSlot, type GearData, type ItemCompareView } from "@tableforge/shared";
 import { CarryBar, ReactionPrefs } from "../combat/TacticalCards";
 
 function catalogLookup(items: any[] | undefined): (slug: string) => GearData | null {
@@ -245,7 +245,7 @@ export function CharacterTools(props: { character: any; sessionId?: string | nul
           }}
         />
       </details>
-      {ch.sheet?.catalogId === "dnd.srd51.ccby.v1" && (
+      {editionForCatalog(ch.sheet?.catalogId) === "2014" && (
         <div className="util-row">
           <button type="button" className="secondary" data-testid="numbers-check-toggle" aria-expanded={check} onClick={() => setCheck(!check)}>
             {check ? "Hide the math" : "Check my numbers (2014)"}

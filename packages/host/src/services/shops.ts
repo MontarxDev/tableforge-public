@@ -1,13 +1,12 @@
 import { shopRepModifier } from "./consequences.js";
 import { randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
 import {
   buildShopStock,
+  editionForCatalog,
   formatCp,
   grantItem,
   itemPriceCp,
   normalizeRarity,
-  normalizeSheet,
   receiveCp,
   rollDice,
   sellPriceCp,
@@ -22,13 +21,11 @@ import {
   type StockItem,
 } from "@tableforge/shared";
 import type { Db } from "../db/client.js";
-import { characters } from "../db/schema.js";
 import type { CatalogRegistry } from "../catalog/loader.js";
 import { getCampaign } from "./campaigns.js";
-import { getCharacter } from "./characters.js";
+import { getCharacter, saveSheet } from "./characters.js";
 import { appendEvent } from "./event-log.js";
-import { latestSessionId } from "./spellbook.js";
-import { getSession } from "./sessions.js";
+import { resolveSessionId } from "./sessions.js";
 import { getTableSettings } from "./table-settings.js";
 import { maybeRareLootMoment } from "./rare-loot.js";
 
@@ -105,17 +102,6 @@ function catalogItems(registry: CatalogRegistry, catalogId: string) {
   const { index } = registry.get(catalogId);
   return [...index.values()].filter((e: any) => e.entityType === "item" && e.catalogId === catalogId) as any[];
 }
-const editionOf = (catalogId: string) => (catalogId === "dnd.srd51.ccby.v1" ? "2014" : "2024") as "2024" | "2014";
-function sessionFor(db: Db, campaignId: string, sessionId?: string | null) {
-  if (sessionId && getSession(db, sessionId)?.campaignId === campaignId) return sessionId;
-  return latestSessionId(db, campaignId);
-}
-function saveSheet(db: Db, id: string, sheet: SheetJson) {
-  const n = normalizeSheet(sheet);
-  db.update(characters).set({ sheetJson: JSON.stringify(n), updatedAt: new Date().toISOString() }).where(eq(characters.id, id)).run();
-  return n;
-}
-
 export function openShop(db: Db, registry: CatalogRegistry, campaignId: string, input: { type: string; name?: string; keeper?: string; description?: string; rarityMax?: string; priceMod?: number; sellRate?: number; size?: number; settlement?: string | null; userId: string; sessionId?: string | null; announce?: boolean }) {
   ensure(db);
   const campaign = getCampaign(db, campaignId);
@@ -124,7 +110,7 @@ export function openShop(db: Db, registry: CatalogRegistry, campaignId: string, 
   if (!SHOP_TYPES.includes(type)) throw new ShopError(`Shop type must be one of ${SHOP_TYPES.join(", ")}`);
   const settings = getTableSettings(db, campaignId);
   const rarityMax = normalizeRarity(input.rarityMax) ?? (type === "magic" ? "uncommon" : null);
-  const stock = buildShopStock({ edition: editionOf(campaign.catalogId), type, items: catalogItems(registry, campaign.catalogId), rarityMax: rarityMax ?? undefined, size: input.size });
+  const stock = buildShopStock({ edition: editionForCatalog(campaign.catalogId), type, items: catalogItems(registry, campaign.catalogId), rarityMax: rarityMax ?? undefined, size: input.size });
   const now = new Date().toISOString();
   const shop: Shop = {
     id: randomUUID(),
@@ -145,7 +131,7 @@ export function openShop(db: Db, registry: CatalogRegistry, campaignId: string, 
   db.$client
     .prepare("INSERT INTO shops (id, campaign_id, name, type, keeper, description, stock_json, price_mod, sell_rate, rarity_max, status, haggle_dc, settlement, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
     .run(shop.id, campaignId, shop.name, shop.type, shop.keeper, shop.description, JSON.stringify(shop.stock), shop.priceMod, shop.sellRate, shop.rarityMax, shop.status, shop.haggleDc, shop.settlement, now, now);
-  const sid = sessionFor(db, campaignId, input.sessionId);
+  const sid = resolveSessionId(db, campaignId, input.sessionId);
   if (sid && input.announce !== false) appendEvent(db, sid, "shop_open", { shopId: shop.id, name: shop.name, type, text: `${shop.name} is open for business${shop.keeper ? ` — ${shop.keeper} behind the counter` : ""}. Browse it on your phone.`, byUserId: input.userId });
   return shop;
 }
@@ -186,7 +172,7 @@ export function updateShop(db: Db, registry: CatalogRegistry, shopId: string, pa
     }
   }
   saveShop(db, s);
-  const sid = sessionFor(db, s.campaignId, opts.sessionId);
+  const sid = resolveSessionId(db, s.campaignId, opts.sessionId);
   if (sid && wasOpen && s.status === "closed") appendEvent(db, sid, "shop_close", { shopId: s.id, name: s.name, text: `${s.name} closes its doors.`, byUserId: opts.userId });
   if (sid && !wasOpen && s.status === "open") appendEvent(db, sid, "shop_open", { shopId: s.id, name: s.name, type: s.type, text: `${s.name} is open for business.`, byUserId: opts.userId });
   return s;
@@ -300,7 +286,7 @@ export function buy(db: Db, registry: CatalogRegistry, shopId: string, input: { 
   if (item.qty !== null) item.qty -= qty;
   saveShop(db, s);
   const saved = saveSheet(db, ch.id, sheet);
-  const sid = sessionFor(db, s.campaignId, input.sessionId);
+  const sid = resolveSessionId(db, s.campaignId, input.sessionId);
   const what = item.service ? item.name.toLowerCase() : `${qty > 1 ? `${qty} × ` : ""}${item.name}`;
   const text = `${ch.name} ${item.service ? "pays for" : "buys"} ${what} at ${s.name} for ${formatCp(total)}.`;
   if (sid) appendEvent(db, sid, "shop_buy", { shopId: s.id, characterId: ch.id, slug: item.slug, qty, totalCp: total, text, byUserId: input.userId });
@@ -337,7 +323,7 @@ export function sell(db: Db, registry: CatalogRegistry, shopId: string, input: {
     }
     saveShop(db, s);
   }
-  const sid = sessionFor(db, s.campaignId, input.sessionId);
+  const sid = resolveSessionId(db, s.campaignId, input.sessionId);
   const text = `${ch.name} sells ${qty > 1 ? `${qty} × ` : ""}${inv.name} to ${s.name} for ${formatCp(total)}.`;
   if (sid) appendEvent(db, sid, "shop_sell", { shopId: s.id, characterId: ch.id, slug: inv.slug, qty, totalCp: total, text, byUserId: input.userId });
   return { sheet, totalCp: total, text };
@@ -355,7 +341,7 @@ export function haggleRoll(db: Db, shopId: string, input: { characterId: string;
   const r = rollDice(`1d20${mod >= 0 ? "+" : ""}${mod}`);
   const success = r.total >= s.haggleDc;
   db.$client.prepare("INSERT INTO shop_haggles (shop_id, character_id, total, success, created_at) VALUES (?,?,?,?,?)").run(s.id, ch.id, r.total, success ? 1 : 0, new Date().toISOString());
-  const sid = sessionFor(db, s.campaignId, input.sessionId);
+  const sid = resolveSessionId(db, s.campaignId, input.sessionId);
   const label = `Haggle at ${s.name} (Persuasion)`;
   const text = `${ch.name} haggles at ${s.name}: ${r.total} — ${success ? "deal! 10% better prices here" : "no deal"}.`;
   const event = sid

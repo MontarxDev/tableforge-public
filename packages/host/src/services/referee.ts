@@ -17,6 +17,7 @@
 import { randomUUID } from "node:crypto";
 import {
   classifyFreeform,
+  editionForCatalog,
   fallbackRuling,
   validateRuling,
   refereePrompt,
@@ -27,9 +28,6 @@ import {
   checkLabel,
   RULING_JSON_SCHEMA,
   dcLabel,
-  skillBonus,
-  saveBonus,
-  modOf,
   rollD20,
   fmtMod,
   rollMathFor,
@@ -263,9 +261,6 @@ export { classifyFreeform };
 
 // ───────────────────────────── rolling ─────────────────────────────
 
-/** Rules edition for condition effects (2014 exhaustion = disadvantage; 2024 = −2 per level). */
-export const editionOf = (catalogId?: string | null): "2014" | "2024" => (/srd51\b|srd51\.|5e-2014|2014/.test(String(catalogId ?? "")) ? "2014" : "2024");
-
 /**
  * The full sheet-backed roll for the ruling's check (Phase 3.1): ability + proficiency/expertise,
  * exhaustion, and Advantage/Disadvantage from the DM's call combined with the character's conditions.
@@ -280,7 +275,7 @@ export function rulingMath(registry: CatalogRegistry, ch: { sheet: any; catalogI
     const abMod = Math.floor(((Number(s.abilities?.[a.ability]) || 10) - 10) / 2);
     const parts = [{ label: a.ability.toUpperCase(), value: abMod }];
     if (a.attackBonus - abMod) parts.push({ label: a.proficient ? "Proficiency" : "Bonus", value: a.attackBonus - abMod });
-    const fx = conditionRollEffects(s, "attack", null, { edition: editionOf(ch.catalogId ?? s.catalogId) });
+    const fx = conditionRollEffects(s, "attack", null, { edition: editionForCatalog(ch.catalogId ?? s.catalogId) });
     if (fx.exhaustionPenalty) parts.push({ label: "Exhaustion", value: fx.exhaustionPenalty });
     const modeReasons: string[] = [];
     if (mode !== "normal") modeReasons.push(`${mode === "advantage" ? "Advantage" : "Disadvantage"}: ${r.modeReason || "the DM's call"}`);
@@ -297,7 +292,7 @@ export function rulingMath(registry: CatalogRegistry, ch: { sheet: any; catalogI
       /* no catalog */
     }
   }
-  return rollMathFor(s, c, { classSaves, mode, modeReason: modeOverride && modeOverride !== r.mode ? "the DM's call" : r.modeReason, edition: editionOf(ch.catalogId ?? s.catalogId) });
+  return rollMathFor(s, c, { classSaves, mode, modeReason: modeOverride && modeOverride !== r.mode ? "the DM's call" : r.modeReason, edition: editionForCatalog(ch.catalogId ?? s.catalogId) });
 }
 
 /** Server-side modifier for the ruling's check from the character sheet (never from the client). */

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Extract rules text chunks + verification indexes from the official SRD 5.2.1 PDF.
 
-Source: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
-(linked from https://www.dndbeyond.com/srd). CC-BY-4.0, Wizards of the Coast LLC.
+Source: https://media.online-sheet.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
+(linked from https://www.online-sheet.com/srd). CC-BY-4.0, Wizards of the Coast LLC.
 
 Requires: pymupdf (pip install pymupdf). Usage:
   python3 extract_srd521_pdf.py <pdf> <out_dir>

@@ -51,4 +51,4 @@ Phone polish (two-line names, dismissible shop chips, Story combat strip, smarte
 
 ## Phase 5 — Utility (2026-10-07)
 
-Character import (Tableforge/online-sheet JSON, pregens), sheet + recap PDFs, equip → AC with shield, condition expiry, XP-budget encounter builder, homebrew editor, notes → scene cards, human-DM co-pilot propose/edit/approve/veto. Gate: **passed**. See `phase5-utility-notes.md`.
+Character import (Tableforge/online sheet JSON, pregens), sheet + recap PDFs, equip → AC with shield, condition expiry, XP-budget encounter builder, homebrew editor, notes → scene cards, human-DM co-pilot propose/edit/approve/veto. Gate: **passed**. See `phase5-utility-notes.md`.

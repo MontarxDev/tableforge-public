@@ -1,10 +1,10 @@
-import { xpForLevel, buildSrdSheet, resolveOrigin, validateBaseAbilities, ABILITIES, formatOverrideText, type AbilityMethod, type SheetJson } from "@tableforge/shared";
+import { xpForLevel, buildSrdSheet, editionForCatalog, resolveOrigin, validateBaseAbilities, ABILITIES, formatOverrideText, type AbilityMethod, type SheetJson } from "@tableforge/shared";
 import type { Db } from "../db/client.js";
 import type { CatalogRegistry } from "../catalog/loader.js";
 import { getCampaign } from "./campaigns.js";
 import { getAbilityRolls } from "./ability-rolls.js";
 import { getTableSettings } from "./table-settings.js";
-import { editionFor, updateSpellbook, latestSessionId } from "./spellbook.js";
+import { updateSpellbook, latestSessionId } from "./spellbook.js";
 import { createCharacter, getCharacter, isCampaignDm } from "./characters.js";
 import { clearAbilityRolls } from "./ability-rolls.js";
 import { characters } from "../db/schema.js";
@@ -26,7 +26,7 @@ export function buildCreation(db: Db, registry: CatalogRegistry, campaignId: str
   const campaign = getCampaign(db, campaignId);
   if (!campaign) throw new CreationError(["Campaign not found"]);
   const settings = getTableSettings(db, campaignId);
-  const edition = editionFor(campaign.catalogId);
+  const edition = editionForCatalog(campaign.catalogId);
   const { index } = registry.get(campaign.catalogId);
   const get = (type: string, slug: string) => {
     const e = slug ? (index.get(`${type}:${slug}`) as any) : null;

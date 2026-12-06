@@ -9,7 +9,6 @@ import "./offline.css";
 type C = O.OfflineCharacter;
 type Ab = O.Ab;
 const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
-const AB_NAME: Record<Ab, string> = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const skillName = (s: string) => O.srd.skills[s]?.name ?? s;
 const ord = (n: number) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;

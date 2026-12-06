@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { sessions } from "../db/schema.js";
 import { getCampaign } from "./campaigns.js";
@@ -55,6 +55,21 @@ export function closeSession(db: Db, id: string, summary?: string) {
     .where(eq(sessions.id, id))
     .run();
   return getSession(db, id);
+}
+
+/** Newest session for a campaign, or null when the table has not started one. */
+export function latestSessionId(db: Db, campaignId: string): string | null {
+  const row = db.select().from(sessions).where(eq(sessions.campaignId, campaignId)).orderBy(desc(sessions.createdAt)).get();
+  return row?.id ?? null;
+}
+
+/**
+ * The caller's session when it belongs to this campaign; otherwise the campaign's newest session.
+ * A session id from another campaign must not receive this campaign's events.
+ */
+export function resolveSessionId(db: Db, campaignId: string, sessionId?: string | null): string | null {
+  if (sessionId && getSession(db, sessionId)?.campaignId === campaignId) return sessionId;
+  return latestSessionId(db, campaignId);
 }
 
 export function getSessionBundle(db: Db, id: string) {

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../../api";
 import { markHeroMade } from "../../hasHero";
 
-/** Phase 5.1: bring a hero along — Tableforge export, online character-sheet JSON, plain sheet JSON, or a pregen. */
+/** Phase 5.1: bring a hero along — Tableforge export, online sheet character JSON, plain sheet JSON, or a pregen. */
 export function CharacterImport(props: { campaignId: string; onCreated: (ch: any) => void }) {
   const [pregens, setPregens] = useState<any[]>([]);
   const [msg, setMsg] = useState<{ text: string; err?: boolean } | null>(null);

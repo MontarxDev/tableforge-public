@@ -14,6 +14,7 @@
     "mobile:sync:android": "pnpm --filter @tableforge/mobile sync:android"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "sharp": "^0.35.5"
   }
 }

@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Static checks for rules that used to live only as prose.
-//  1. Third-party study art (study-refs and anything named studio-art) is not shipped.
+//  1. a third-party studio study art (study-refs and anything named larian) is not shipped.
 //  2. The Attack, Dash, Shove, and Help icons stay the approved originals.
 //  3. packaging/ has no macOS or Windows targets.
 //  4. Scripts do not stop Omarchy tf-train* units.
+//  5. Edition detection from catalogId uses editionForCatalog() from @tableforge/shared.
+//  6. Session lookup and sheet saves go through the shared helpers.
 // Run: node scripts/guard-repo.mjs
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -28,7 +30,7 @@ export function checkShippedPaths(files) {
   const hits = [];
   for (const file of files) {
     const shipped = file.startsWith("packages/") || file.startsWith("packaging/") || file.startsWith("store/");
-    if (shipped && /study-refs|studio-logo|studio-art/i.test(file)) hits.push(`${file} [study-art-shipped]`);
+    if (shipped && /study-refs|larian/i.test(file)) hits.push(`${file} [larian-shipped]`);
     if (file.startsWith("packaging/") && (/(^|\/)(macos|windows|darwin|win32)(\/|$)/i.test(file) || /\.(dmg|msi|exe)$/i.test(file))) {
       hits.push(`${file} [non-linux-packaging]`);
     }
@@ -65,15 +67,66 @@ export function checkTrainJobs(files) {
   return hits;
 }
 
+const AD_HOC_EDITION_RE = [
+  /catalogId\??\.(?:includes|startsWith)\(\s*["']srd5(?:1|21)/,
+  /catalogId\s*[!=]==?\s*["']dnd\.srd5(?:1|21)\.ccby\.v1["']/,
+  /String\([^)]*catalogId[^)]*\)\.includes\(\s*["']srd5(?:1|21)/,
+  /\b(?:function|const)\s+(?:editionFor|editionOf)\s*[=(]/,
+  /editionOf\([^)]*catalogId[^)]*\)\??\.edition\s*[!=]==?\s*["'](?:2014|2024)["']/,
+];
+
+/** @param {{ file: string, text: string }[]} files */
+export function checkEditionChecks(files) {
+  const hits = [];
+  for (const { file, text } of files) {
+    if (file === "packages/shared/src/catalog.ts" || file === "packages/host/src/catalog/edition-check.ts") continue;
+    text.split("\n").forEach((line, i) => {
+      if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+      if (AD_HOC_EDITION_RE.some((re) => re.test(line))) {
+        hits.push(`${file}:${i + 1} [ad-hoc-edition] use editionForCatalog() from @tableforge/shared: ${line.trim().slice(0, 120)}`);
+      }
+    });
+  }
+  return hits;
+}
+
+const SESSION_COPY = [
+  /\bfunction\s+(latestSessionId|sessionFor|sessionIdOf)\b/,
+  /\|\|\s*latestSessionId\s*\(/,
+];
+
+/** @param {{ file: string, text: string }[]} files */
+export function checkCopiedHelpers(files) {
+  const hits = [];
+  for (const { file, text } of files) {
+    text.split("\n").forEach((line, i) => {
+      if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+      if (file !== "packages/host/src/services/sessions.ts" && SESSION_COPY.some((re) => re.test(line))) {
+        hits.push(`${file}:${i + 1} [session-copy] use resolveSessionId() from services/sessions.ts: ${line.trim().slice(0, 120)}`);
+      }
+      if (file !== "packages/host/src/services/characters.ts" && /\bfunction\s+saveSheet\b/.test(line)) {
+        hits.push(`${file}:${i + 1} [sheet-copy] use saveSheet() from services/characters.ts: ${line.trim().slice(0, 120)}`);
+      }
+    });
+  }
+  return hits;
+}
+
 function tracked(args) {
   return execFileSync("git", ["ls-files", ...args], { encoding: "utf8" }).split("\n").filter(Boolean);
 }
 
 function main() {
+  const srcFiles = tracked(["--", "packages/shared/src", "packages/host/src", "packages/client/src"])
+    .filter((file) => existsSync(file) && /\.(ts|tsx)$/.test(file) && !/\.test\.tsx?$/.test(file))
+    .map((file) => ({ file, text: readFileSync(file, "utf8") }));
+  const hostSrc = tracked(["--", "packages/host/src"]).filter((file) => existsSync(file) && file.endsWith(".ts")).map((file) => ({ file, text: readFileSync(file, "utf8") }));
   const hits = [
     ...checkShippedPaths(tracked(["--", "packages", "packaging", "store"])),
     ...checkIconAnchors((file) => (existsSync(file) ? readFileSync(file) : null)),
     ...checkTrainJobs(tracked(["--", "scripts", "packaging"]).filter((file) => file !== "scripts/guard-repo.test.mjs" && existsSync(file) && /\.(sh|mjs|js|py)$/.test(file)).map((file) => ({ file, text: readFileSync(file, "utf8") }))),
+    ...checkEditionChecks(srcFiles),
+    ...checkCopiedHelpers(hostSrc),
   ];
   if (hits.length) {
     console.error(`guard-repo: ${hits.length} violation(s):\n` + hits.join("\n"));

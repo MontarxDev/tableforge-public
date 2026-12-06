@@ -71,6 +71,7 @@ export * from "./tactical-rules";
 export * from "./dm-override";
 export * from "./companion";
 export * from "./redact";
+export * from "./library";
 
 export * as offlineSheet from "./offline-sheet";
 export * as offlinePlay from "./offline-play";

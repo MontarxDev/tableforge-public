@@ -77,7 +77,8 @@ export function createTutorialDirector(opts: { db: Db; registry: CatalogRegistry
 
   const sessionFor = (campaignId: string) => {
     const live = activeCombat(campaignId);
-    return (live?.sessionId as string) || latestSessionId(db, campaignId);
+    if (live?.sessionId) return live.sessionId as string;
+    return latestSessionId(db, campaignId);
   };
 
   function narrate(campaignId: string, text: string, speaker?: string) {

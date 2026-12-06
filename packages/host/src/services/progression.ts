@@ -1,14 +1,13 @@
-import { eq } from "drizzle-orm";
 import {
   applyLevelUp,
   autoChoices,
+  editionForCatalog,
   primaryAbilitiesOf,
   recommendLevelUp,
   classLevels,
   featEligibility,
   levelForXp,
   levelUpPlan,
-  normalizeSheet,
   normalizeSpellbook,
   rollDice,
   totalLevel,
@@ -21,18 +20,16 @@ import {
   resolvePortraitUrl,
   type LevelUpChoices,
   type PlanInput,
-  type SheetJson,
   type SpellbookState,
 } from "@tableforge/shared";
 import type { Db } from "../db/client.js";
-import { characters } from "../db/schema.js";
 import type { CatalogRegistry } from "../catalog/loader.js";
-import { getCharacter, listCharactersForCampaign } from "./characters.js";
-import { editionFor, spellbookContext, latestSessionId } from "./spellbook.js";
+import { getCharacter, listCharactersForCampaign, saveSheet } from "./characters.js";
+import { spellbookContext } from "./spellbook.js";
+import { resolveSessionId } from "./sessions.js";
 import { appendEvent } from "./event-log.js";
 import { emitMoment } from "./moments.js";
 import { getTableSettings } from "./table-settings.js";
-import { getSession } from "./sessions.js";
 
 export class LevelUpError extends Error {
   constructor(public errors: string[], public status = 400) {
@@ -51,24 +48,13 @@ function planInput(registry: CatalogRegistry, ch: Ch, classSlug: string): PlanIn
   const { index } = registry.get(ch.catalogId);
   const subs = ents(registry, ch.catalogId, "subclass");
   return {
-    edition: editionFor(ch.catalogId),
+    edition: editionForCatalog(ch.catalogId),
     sheet: ch.sheet as any,
     classSlug,
     getClass: (s) => index.get(`class:${s}`) as any,
     getSubclass: (s) => index.get(`subclass:${s}`) as any,
     subclassesFor: (c) => subs.filter((s) => s.data?.class === c),
   };
-}
-
-function save(db: Db, id: string, sheet: SheetJson) {
-  const normalized = normalizeSheet(sheet);
-  db.update(characters).set({ sheetJson: JSON.stringify(normalized), updatedAt: new Date().toISOString() }).where(eq(characters.id, id)).run();
-  return normalized;
-}
-
-function sessionFor(db: Db, campaignId: string, sessionId?: string | null) {
-  if (sessionId && getSession(db, sessionId)?.campaignId === campaignId) return sessionId;
-  return latestSessionId(db, campaignId);
 }
 
 /** Everything the level-up wizard needs: class options (with multiclass prerequisites), the plan, feats and the spell picture after the level. */
@@ -134,8 +120,8 @@ export function rollLevelHitDie(db: Db, registry: CatalogRegistry, characterId: 
   if (prev && prev.toLevel === plan.toLevel) return { roll: prev, event: null, reused: true };
   const r = rollDice(`1d${plan.hitDie}`);
   const roll = { toLevel: plan.toLevel, classSlug: plan.classSlug, die: plan.hitDie, value: r.total, at: new Date().toISOString() };
-  save(db, ch.id, { ...ch.sheet, levelUpRoll: roll } as any);
-  const sid = sessionFor(db, ch.campaignId, sessionId);
+  saveSheet(db, ch.id, { ...ch.sheet, levelUpRoll: roll } as any);
+  const sid = resolveSessionId(db, ch.campaignId, sessionId);
   const label = `${plan.className} Hit Die (level ${plan.toLevel})`;
   const event = sid
     ? appendEvent(db, sid, "roll", { userId, characterId: ch.id, characterName: ch.name, kind: "hit_die", label, expr: `1d${plan.hitDie}`, rolls: r.rolls, dice: r.rolls, total: r.total, nat20: false, nat1: false, text: `${ch.name} rolls ${label}: ${r.total} (d${plan.hitDie})` })
@@ -190,7 +176,7 @@ export function completeLevelUp(db: Db, registry: CatalogRegistry, characterId: 
   }
   const castable = castableSpells(ctx.profile, normalizeSpellbook(next.spellbook));
   if (next.spellbook?.favorites) next.spellbook.favorites = next.spellbook.favorites.filter((f: string) => castable.has(f));
-  const sheet = save(db, ch.id, next);
+  const sheet = saveSheet(db, ch.id, next);
   const gain = sheet.maxHp - ch.sheet.maxHp;
   const featureNames = plan.features.map((f) => f.name).filter((n) => !/^(Ability Score Improvement|Epic Boon)$/.test(n));
   const subName = choices.subclassSlug ? (registry.get(ch.catalogId).index.get(`subclass:${choices.subclassSlug}`) as any)?.name : null;
@@ -198,7 +184,7 @@ export function completeLevelUp(db: Db, registry: CatalogRegistry, characterId: 
   const classTxt = plan.isNewClass && plan.fromLevel > 0 ? `takes a first level of ${plan.className}` : `reaches ${plan.className} ${plan.classLevel}`;
   const line = `${ch.name} ${classTxt} — level ${plan.toLevel} (+${gain} HP)${bits ? `. ${bits}` : ""}.`;
   emitMoment(ch.campaignId, { kind: "level-up", title: MOMENT_DEFAULTS["level-up"].title, line, artUrl: MOMENT_DEFAULTS["level-up"].art, insetUrl: resolvePortraitUrl(sheet), characterId: ch.id });
-  const sid = sessionFor(db, ch.campaignId, opts.sessionId);
+  const sid = resolveSessionId(db, ch.campaignId, opts.sessionId);
   if (sid) appendEvent(db, sid, "level_up", { characterId: ch.id, level: plan.toLevel, classSlug: plan.classSlug, classLevel: plan.classLevel, gain, features: featureNames, text: line, byUserId: opts.userId });
   return { sheet, gain, plan, line };
 }
@@ -213,8 +199,8 @@ export function grantLevels(db: Db, characterId: string, levels: number, opts: {
   const allowed = Math.max(0, 20 - total - pending);
   if (!allowed && !opts.override) throw new LevelUpError([`${ch.name} is already level 20`]);
   const add = opts.override && !allowed ? n : Math.min(n, Math.max(allowed, 0) || n);
-  const sheet = save(db, ch.id, { ...ch.sheet, pendingLevels: pending + add });
-  const sid = sessionFor(db, ch.campaignId, opts.sessionId);
+  const sheet = saveSheet(db, ch.id, { ...ch.sheet, pendingLevels: pending + add });
+  const sid = resolveSessionId(db, ch.campaignId, opts.sessionId);
   const text = `${ch.name} can level up${add > 1 ? ` ${add} times` : ""} — to level ${total + pending + add}${opts.reason ? ` (${opts.reason})` : ""}`;
   if (sid) appendEvent(db, sid, "level_ready", { characterId: ch.id, levels: add, toLevel: total + pending + add, text, byUserId: opts.userId });
   return { sheet, added: add, text };
@@ -234,10 +220,10 @@ export function awardXp(db: Db, campaignId: string, input: { amount: number; cha
     const total = totalLevel(classLevels(ch.sheet));
     const pending = Number(ch.sheet.pendingLevels ?? 0);
     const due = xpMode ? Math.max(pending, Math.min(20, levelForXp(xp)) - total) : pending;
-    const sheet = save(db, ch.id, { ...ch.sheet, xp, pendingLevels: due });
+    const sheet = saveSheet(db, ch.id, { ...ch.sheet, xp, pendingLevels: due });
     out.push({ id: ch.id, name: ch.name, xp, pendingLevels: Number(sheet.pendingLevels ?? 0) });
   }
-  const sid = sessionFor(db, campaignId, input.sessionId);
+  const sid = resolveSessionId(db, campaignId, input.sessionId);
   const ready = out.filter((o) => o.pendingLevels > 0).map((o) => o.name);
   const text = `${input.split ? `${amount} XP split — ${each} each` : `${each} XP each`} for ${party.map((p) => p.name).join(", ")}${input.reason ? ` (${input.reason})` : ""}${ready.length && xpMode ? `. Level up ready: ${ready.join(", ")}` : ""}`;
   if (sid) appendEvent(db, sid, "xp_award", { amount, each, characterIds: party.map((p) => p.id), text, byUserId: input.userId });

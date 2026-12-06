@@ -55,7 +55,7 @@ describe("tactical-mode features on 5e 2014 RAW", () => {
     expect(R.highGroundMod(5, 0, { highGroundBonus: true })).toBe(0);
     expect(R.normalizeHouseRules({})).toEqual(R.DEFAULT_HOUSE_RULES);
   });
-  it("verified tactical house rule: nat 1/20 on checks, DC labels, inspiration cap", () => {
+  it("verified tactical house rules: nat 1/20 on checks, DC labels, inspiration cap", () => {
     expect(R.natOutcome("check", 20, { natExtremesOnChecks: false })).toBeNull();
     expect(R.natOutcome("check", 1, { natExtremesOnChecks: true })).toBe("auto-fail");
     expect(R.natOutcome("attack", 20, { natExtremesOnChecks: false })).toBe("auto-success");

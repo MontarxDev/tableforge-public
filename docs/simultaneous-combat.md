@@ -27,7 +27,7 @@ Tableforge supports two encounter modes (per campaign default, overridable per f
 
 1. Brief **reaction** phase (Shield, opportunity attacks if the table uses them).
 2. **Resolve** builds beats ordered by initiative; spell combos fire on spatial overlap (see [spell-combos.md](./spell-combos.md)).
-3. DM playback: next beat, fast, pause, skip — classic-RPG-style speedable montage.
+3. DM playback: next beat, fast, pause, skip — tactical-CRPG-like speedable montage.
 
 ## API (DM / player)
 

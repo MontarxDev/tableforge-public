@@ -6,6 +6,7 @@ import {
   POINT_BUY_COST,
   abilityMod,
   buildSrdSheet,
+  editionForCatalog,
   featSubSpec,
   suggestOriginPicks,
   pointBuySpent,
@@ -52,7 +53,7 @@ export function CharacterBuilder(props: {
   onCreated: (character: any) => void;
   isDm?: boolean;
 }) {
-  const edition = props.catalogId === "dnd.srd51.ccby.v1" ? "2014" : "2024";
+  const edition = editionForCatalog(props.catalogId);
   const [classes, setClasses] = useState<Ent[]>([]);
   const [species, setSpecies] = useState<Ent[]>([]);
   const [backgrounds, setBackgrounds] = useState<Ent[]>([]);

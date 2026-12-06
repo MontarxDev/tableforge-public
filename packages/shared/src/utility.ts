@@ -1,6 +1,6 @@
 /**
  * Phase 5 utility helpers (pure): Armor Class from equipped gear, character import (Tableforge JSON,
- * online character-sheet JSON, plain sheets), combat-only condition expiry, DM notes → scene cards,
+ * online sheet character JSON, plain sheets), combat-only condition expiry, DM notes → scene cards,
  * homebrew validation and encounter-builder math. The engine owns all of these; the LLM never does.
  */
 import type { SheetJson, InventoryItem } from "./types";
@@ -109,7 +109,7 @@ export function exportCharacter(ch: { name: string; sheet: SheetJson }) {
   return { format: "tableforge.character.v1", exportedAt: new Date().toISOString(), character: { name: ch.name, sheet: ch.sheet } };
 }
 
-/** Accepts a Tableforge export, a online character-sheet JSON (character-service `data` blob) or a plain sheet object. */
+/** Accepts a Tableforge export, a online sheet character JSON (character-service `data` blob) or a plain sheet object. */
 export function parseCharacterImport(raw: unknown): ImportedCharacter {
   const j: any = typeof raw === "string" ? JSON.parse(raw) : raw;
   if (!j || typeof j !== "object") throw new Error("Not a character file");
@@ -157,7 +157,7 @@ export function parseCharacterImport(raw: unknown): ImportedCharacter {
     for (const group of Object.values(d.modifiers ?? {}) as any[]) for (const m of group ?? []) if (m?.type === "proficiency" && m?.subType && /^[a-z-]+$/.test(m.subType) && !/saving|armor|weapon|tools?|-score$/.test(m.subType)) skills.push(m.subType);
     const cur = d.removedHitPoints ? Math.max(0, maxHp - Number(d.removedHitPoints)) : maxHp;
     const gp = d.currencies ? (Number(d.currencies.gp) || 0) + (Number(d.currencies.pp) || 0) * 10 + (Number(d.currencies.sp) || 0) / 10 : undefined;
-    warnings.push("Online-sheet import keeps names that are in this campaign's rules (the SRD plus any rulebooks you imported); anything else is skipped.");
+    warnings.push("online sheet import keeps names that are in this campaign's rules (the SRD plus any rulebooks you imported); anything else is skipped.");
     return {
       name: String(d.name || "Hero").slice(0, 60),
       classSlug: classes[0]?.slug || "fighter",
@@ -195,7 +195,7 @@ export function parseCharacterImport(raw: unknown): ImportedCharacter {
       warnings,
     };
   }
-  throw new Error("Unrecognised character file (expected a Tableforge export, a online character-sheet JSON, or a sheet with name + class)");
+  throw new Error("Unrecognised character file (expected a Tableforge export, a online sheet character JSON, or a sheet with name + class)");
 }
 
 /* ------------------------------------------------------------------ notes → scene cards */

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SPELL_COMBOS, applyComboToHazards, findCombos, tagsForEffect, type ComboSource } from "./spell-combos.js";
 
-const cell = (x: number, y: number) => ({ x, y });
 const area = (x0: number, y0: number, n = 3) => {
   const out: { x: number; y: number }[] = [];
   for (let y = y0; y < y0 + n; y++) for (let x = x0; x < x0 + n; x++) out.push({ x, y });

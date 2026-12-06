@@ -1,4 +1,4 @@
-/** Generated Gilded Tome hotbar icons (painted-outline language originals). Do not edit by hand; rebuild from data/art/tf-icons. */
+/** Generated Gilded Tome hotbar icons (tactical-mode-language originals). Do not edit by hand; rebuild from data/art/tf-icons. */
 export type GeneratedIcon = { slug: string; name: string; category: string; href64: string; href128: string; ids: string[] };
 
 export const GENERATED_ICONS: Record<string, GeneratedIcon> = {

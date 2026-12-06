@@ -54,7 +54,7 @@ Human co-pilot drafts (`draftProposal`) get the same memory block as a second sy
 | `TF_MEMORY_SUMMARIES` | on | off in vitest (tests call `summarizeScene` directly) |
 | `TF_SUMMARY_IDLE_MS` | 4000 | |
 
-Approved play settings for Omarchy are `OLLAMA_CONTEXT_LENGTH=32768` and `OLLAMA_NUM_PARALLEL=1`. Don't apply them until `scripts/long-session-gpu-check.sh` has measured VRAM. StormView (10 GB) stays at 16k–24k until its current value has been confirmed. `make-ollama.sh` writes `PARAMETER num_ctx $NUM_CTX` when `NUM_CTX` is set.
+Approved play settings for Omarchy are `OLLAMA_CONTEXT_LENGTH=32768` and `OLLAMA_NUM_PARALLEL=1`. Don't apply them until `scripts/long-session-gpu-check.sh` has measured VRAM. A 10 GB GPU machine stays at 16k–24k until its current value has been confirmed. `make-ollama.sh` writes `PARAMETER num_ctx $NUM_CTX` when `NUM_CTX` is set.
 
 ## Results (box, CPU, stub DM; `tsx src/cli/long-session-eval.ts`)
 

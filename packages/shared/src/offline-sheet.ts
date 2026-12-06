@@ -89,7 +89,7 @@ export type OfflineCharacter = {
   slotsUsed?: number[]; pactUsed?: number; hitDiceUsed?: number;
   notes?: string;
   updatedAt?: string;
-  // ---- play state + online-sheet-style extras (see offline-play.ts) ----
+  // ---- play state + online sheet-style extras (see offline-play.ts) ----
   /** Inventory with weight/equip/attune. When present it replaces `equipment`/`armor`/`shield`. */
   inventory?: InvItem[];
   coins?: { cp: number; sp: number; ep: number; gp: number; pp: number };

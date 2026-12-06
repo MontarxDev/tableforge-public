@@ -59,6 +59,7 @@ import { registerCanon } from "./services/canon.js";
 import { watchPrivateMemories } from "./ai/memory/service.js";
 import { addMomentSink } from "./services/moments.js";
 import { createMediaRoutes } from "./routes/media.js";
+import { createLibraryRoutes } from "./routes/library.js";
 import { createCodexRoutes } from "./routes/codex.js";
 import { createCanonRoutes } from "./routes/canon.js";
 import { createCompanionRoutes } from "./routes/companion.js";
@@ -280,6 +281,7 @@ export function createApp(deps: AppDeps) {
   app.route("/api", createThemeRoutes());
   app.route("/api", createCatalogRoutes(registry));
   app.route("/api", createUploadRoutes(deps.db, deps.sessionSecret, uploadRoot, imageSettings));
+  app.route("/api", createLibraryRoutes(deps.db, deps.sessionSecret, uploadRoot, { scenes, codex }));
   app.route("/api", createArtRoutes(deps.db, deps.sessionSecret, artRoot, uploadRoot));
   app.route("/api", createSceneRoutes(deps.db, deps.sessionSecret, scenes));
   app.route("/api", createImageSettingsRoutes(deps.db, deps.sessionSecret, imageSettings));

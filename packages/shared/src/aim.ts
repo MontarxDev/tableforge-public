@@ -1,5 +1,5 @@
 /**
- * tactical-RPG-style map previews ("aim mode"): what an attack or spell would cover before the
+ * a tactical CRPG-style map previews ("aim mode"): what an attack or spell would cover before the
  * player confirms it, how far a token can still move, and the turn's resource bar. Pure helpers —
  * the client draws them, the host re-checks them, and the engine still adjudicates every roll.
  */

@@ -21,12 +21,12 @@ describe("phase 5 utility", () => {
   const mkChar = async (t: any, token: string, name = "Tomas") =>
     (await t.app.request(`/api/campaigns/${t.camp.id}/characters`, { method: "POST", headers: j(token), body: JSON.stringify({ name, speciesSlug: "human", classSlug: "fighter", level: 1, maxHp: 12, currentHp: 12, ac: 10, abilities: { str: 16, dex: 14, con: 14, int: 10, wis: 10, cha: 10 } }) })).json();
 
-  it("pregen, import (online-sheet JSON) and export round-trip", async () => {
+  it("pregen, import (online sheet JSON) and export round-trip", async () => {
     const t = await table();
     const pg = await t.app.request(`/api/campaigns/${t.camp.id}/characters/pregen`, { method: "POST", headers: j(t.pl.token), body: JSON.stringify({ pregenId: "fighter" }) });
     expect(pg.status).toBe(201);
-    const sheetJson = { data: { name: "Thokk", stats: [15, 12, 14, 8, 10, 10].map((v, i) => ({ id: i + 1, value: v })), baseHitPoints: 12, classes: [{ level: 1, definition: { name: "Barbarian" } }], race: { baseRaceName: "Orc" }, modifiers: {}, inventory: [{ quantity: 1, equipped: true, definition: { name: "Greataxe" } }, { quantity: 1, definition: { name: "Bag of Tricks Deluxe" } }] } };
-    const r = await t.app.request(`/api/campaigns/${t.camp.id}/characters/import`, { method: "POST", headers: j(t.pl.token), body: JSON.stringify({ data: sheetJson }) });
+    const ddb = { data: { name: "Thokk", stats: [15, 12, 14, 8, 10, 10].map((v, i) => ({ id: i + 1, value: v })), baseHitPoints: 12, classes: [{ level: 1, definition: { name: "Barbarian" } }], race: { baseRaceName: "Orc" }, modifiers: {}, inventory: [{ quantity: 1, equipped: true, definition: { name: "Greataxe" } }, { quantity: 1, definition: { name: "Bag of Tricks Deluxe" } }] } };
+    const r = await t.app.request(`/api/campaigns/${t.camp.id}/characters/import`, { method: "POST", headers: j(t.pl.token), body: JSON.stringify({ data: ddb }) });
     const b = await r.json();
     expect(r.status).toBe(201);
     expect(b.character.name).toBe("Thokk");

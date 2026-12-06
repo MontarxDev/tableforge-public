@@ -10,13 +10,10 @@ import { characters } from "../db/schema.js";
 import { eq } from "drizzle-orm";
 import { appendEvent } from "../services/event-log.js";
 import { getSession } from "../services/sessions.js";
-import { offlineSheet, offlinePlay, rollDice, getEntity, isRareRarity, MOMENT_DEFAULTS, resolvePortraitUrl } from "@tableforge/shared";
-import { emitMoment } from "../services/moments.js";
-import { codexFor } from "../services/codex.js";
+import { offlineSheet, offlinePlay, rollDice } from "@tableforge/shared";
 import { completeLevelUp } from "../services/progression.js";
 import { maybeRareLootMoment as rareLootMoment } from "../services/rare-loot.js";
 import { createFromBuilder, CreationError } from "../services/creation.js";
-import { clearAbilityRolls } from "../services/ability-rolls.js";
 import { getCampaign } from "../services/campaigns.js";
 import { assertPlayerRawCreate, restrictedStartingItem, StartingGuardError } from "../services/starting-guard.js";
 

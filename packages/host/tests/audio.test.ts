@@ -293,4 +293,40 @@ describe("table mix, overlays, and new sfx", () => {
     expect(custom.status).toBe(404);
     expect((await s.app.request(`/api/audio/custom/sfx/../secret.ogg`)).status).toBe(404);
   });
+
+  it("ignores a sessionId belonging to another campaign when logging sfx, mix, or mood", async () => {
+    const s = await setup();
+    cleanups.push(s.cleanup);
+    const otherDm = await registerUser(s.app, { displayName: "OtherDM" });
+    const otherCamp = await createCampaign(s.app, otherDm.token, { catalogId: "dnd.srd521.ccby.v1" });
+    const otherSess = await (await s.app.request(`/api/campaigns/${otherCamp.id}/sessions/current`, { method: "POST", headers: H(otherDm.token) })).json();
+    const leaked: any[] = [];
+    cleanups.push(subscribe(otherCamp.id, (m) => leaked.push(m)));
+
+    const sfxRes = await s.app.request(`/api/campaigns/${s.campaign.id}/sfx`, {
+      method: "POST",
+      headers: H(s.dm.token),
+      body: JSON.stringify({ sfx: "trap", sessionId: otherSess.id }),
+    });
+    expect(sfxRes.status).toBe(200);
+    expect((await sfxRes.json()).event.sessionId).toBe(s.session.id);
+
+    const mixRes = await s.app.request(`/api/campaigns/${s.campaign.id}/mix`, {
+      method: "POST",
+      headers: H(s.player.token),
+      body: JSON.stringify({ music: 0.3, sessionId: otherSess.id }),
+    });
+    expect(mixRes.status).toBe(200);
+    expect((await mixRes.json()).event.sessionId).toBe(s.session.id);
+
+    const moodRes = await s.app.request(`/api/campaigns/${s.campaign.id}/mood`, {
+      method: "POST",
+      headers: H(s.dm.token),
+      body: JSON.stringify({ mood: "tavern", sessionId: otherSess.id }),
+    });
+    expect(moodRes.status).toBe(200);
+    expect((await moodRes.json()).event.sessionId).toBe(s.session.id);
+
+    expect(leaked).toHaveLength(0);
+  });
 });

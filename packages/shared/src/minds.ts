@@ -9,7 +9,7 @@
  * (DC 10, 15 when nearly broken). Failing breaks them: they flee, or surrender if cornered and
  * smart enough to bargain, or offer parley.
  */
-import { distance3dFt, enterCostFt, moveField, footprint, gridDistanceFt, hasLineOfSight3d, hpStatus, isDifficult, isPassable, mulberry32, terrainAt, type BattleMap, type MapToken } from "./battlemap";
+import { distance3dFt, enterCostFt, moveField, footprint, gridDistanceFt, hasLineOfSight3d, hpStatus, isPassable, mulberry32, terrainAt, type BattleMap, type MapToken } from "./battlemap";
 import type { Stimulus, WorldState } from "./world";
 import { COVER_AC, propAt } from "./world";
 import { clearSight3d, obscuredMask } from "./vision";

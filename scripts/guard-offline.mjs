@@ -25,8 +25,8 @@ export const BUILD_HOSTS = {
   "github.com": ["packaging/", "scripts/srd/"],
   "huggingface.co": ["packaging/"],
   "ollama.com": ["packaging/"],
-  "media.dndbeyond.com": ["scripts/srd/"],
-  "www.dndbeyond.com": ["scripts/srd/"],
+  "media.online-sheet.com": ["scripts/srd/"],
+  "www.online-sheet.com": ["scripts/srd/"],
   "dnd.wizards.com": ["scripts/srd/", "scripts/build-srd51-offline.py", "packages/shared/src/offline-sheet.ts", "packages/shared/src/data/"],
   "creativecommons.org": ["scripts/srd/", "scripts/build-srd51-offline.py", "packages/shared/src/offline-sheet.ts", "packages/shared/src/data/"],
 };

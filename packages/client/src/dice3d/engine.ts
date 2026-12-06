@@ -251,10 +251,6 @@ export class DiceEngine {
   private camera: THREE.PerspectiveCamera;
   private dice: LiveDie[] = [];
   private raf = 0;
-  /** Floor area under the dice tray (minus a margin), walled in so dice never roam over the UI. */
-  private bounds = { x0: -8, x1: 8, z0: -6, z1: 6 };
-  /** The tray, as fractions of the canvas (0,0 = top-left). */
-  private tray = { x0: 0, y0: 0, x1: 1, y1: 1 };
   private flash: THREE.Mesh | null = null;
   private diceCount = 1;
   private maxR = 1.2;
@@ -371,31 +367,10 @@ export class DiceEngine {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.applyFrame();
-    // Intersect the frustum edges with the plane the dice centres move in (y ≈ 1).
-    const hit = (nx: number, ny: number) => {
-      const v = new THREE.Vector3(nx, ny, 0.5).unproject(this.camera);
-      const dir = v.sub(this.camera.position).normalize();
-      const planeY = this.framed.center.y;
-      const t = (planeY - this.camera.position.y) / dir.y;
-      return this.camera.position.clone().add(dir.multiplyScalar(t));
-    };
-    const T = this.tray;
-    const nx = (f: number) => f * 2 - 1,
-      ny = (f: number) => 1 - f * 2;
-    const tl = hit(nx(T.x0), ny(T.y0)),
-      tr = hit(nx(T.x1), ny(T.y0)),
-      bl = hit(nx(T.x0), ny(T.y1)),
-      br = hit(nx(T.x1), ny(T.y1));
-    // Perspective makes the tray a trapezoid on the floor; use the rectangle inside it.
-    // Inset by the die radius so a tumbling die's silhouette stays inside the tray.
-    const m = this.maxR * 1.05;
-    const b = { x0: Math.max(tl.x, bl.x) + m, x1: Math.min(tr.x, br.x) - m, z0: Math.max(tl.z, tr.z) + m, z1: Math.min(bl.z, br.z) - m };
-    this.bounds = b;
   }
 
-  /** Confine the dice to this part of the screen (fractions of the canvas). */
-  setTray(r: { x0: number; y0: number; x1: number; y1: number }) {
-    this.tray = r;
+  /** Resize the dice canvas after the tray layout changes. */
+  setTray(_r: { x0: number; y0: number; x1: number; y1: number }) {
     this.resize();
   }
 

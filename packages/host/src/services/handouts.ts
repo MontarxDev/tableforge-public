@@ -9,8 +9,7 @@ import type { CatalogRegistry } from "../catalog/loader.js";
 import { getCampaign } from "./campaigns.js";
 import { getCharacter, listCharactersForCampaign } from "./characters.js";
 import { appendEvent } from "./event-log.js";
-import { latestSessionId } from "./spellbook.js";
-import { getSession } from "./sessions.js";
+import { resolveSessionId } from "./sessions.js";
 import { extensionForMime, ensureUploadDir } from "./uploads.js";
 
 /**
@@ -117,11 +116,6 @@ function saveImage(uploadRoot: string, dataUrl: string) {
 }
 
 // ---------------------------------------------------------------- create / show / seen
-function sessionFor(db: Db, campaignId: string, sessionId?: string | null) {
-  if (sessionId && getSession(db, sessionId)?.campaignId === campaignId) return sessionId;
-  return latestSessionId(db, campaignId);
-}
-
 /** Recipient fields that must NOT silently broadcast — use characterIds or everyone:true. */
 export const HANDOUT_RECIPIENT_ALIASES = ["toUserIds", "recipientUserIds", "recipients", "to", "toUserId", "userIds", "for"] as const;
 
@@ -208,7 +202,7 @@ export function createHandout(db: Db, registry: CatalogRegistry, uploadRoot: str
 
 const KIND_WORD: Record<HandoutKind, string> = { letter: "A letter", image: "A picture", map: "A map", item: "An item" };
 function announce(db: Db, h: Handout, sessionId?: string | null) {
-  const sid = sessionFor(db, h.campaignId, sessionId);
+  const sid = resolveSessionId(db, h.campaignId, sessionId);
   if (!sid) return;
   if (h.toUserIds === null || h.shownOnTable) {
     // One chat line per handout per session: showing it on the table again only pops it up.

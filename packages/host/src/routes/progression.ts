@@ -7,8 +7,7 @@ import { assertCanEditCharacter, isCampaignDm } from "../services/characters.js"
 import { awardXp, completeLevelUp, grantLevels, levelUpView, LevelUpError, rollLevelHitDie } from "../services/progression.js";
 import { getTableSettings, updateTableSettings } from "../services/table-settings.js";
 import { appendEvent } from "../services/event-log.js";
-import { latestSessionId } from "../services/spellbook.js";
-import { getSession } from "../services/sessions.js";
+import { resolveSessionId } from "../services/sessions.js";
 import { isCampaignMember } from "./table.js";
 import { clearAbilityRolls, ensureRolls, getAbilityRolls } from "../services/ability-rolls.js";
 import { publish } from "../services/realtime.js";
@@ -96,7 +95,7 @@ export function createProgressionRoutes(db: Db, registry: CatalogRegistry, sessi
     const rolls = Array.from({ length: 6 }, () => roll4d6DropLowest());
     ensureRolls(db);
     db.$client.prepare("INSERT INTO ability_rolls (campaign_id, user_id, rolls_json, created_at) VALUES (?, ?, ?, ?)").run(campaignId, userId, JSON.stringify(rolls), new Date().toISOString());
-    const sid = body.sessionId && getSession(db, body.sessionId)?.campaignId === campaignId ? body.sessionId : latestSessionId(db, campaignId);
+    const sid = resolveSessionId(db, campaignId, body.sessionId);
     const who = String(body.name ?? "").trim().slice(0, 40) || "A new hero";
     const events = sid
       ? rolls.map((r, i) =>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cpToGp, purseFromGold, purseCp } from "./coins.js";
-import { normalizeSheet, withPurse } from "./types.js";
+import { normalizeSheet } from "./types.js";
 import { spendCp } from "./inventory.js";
 
 describe("legacy sheet.gold", () => {

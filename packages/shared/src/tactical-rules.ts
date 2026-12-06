@@ -1,7 +1,7 @@
 /**
  * tactical-RPG-inspired table features on 5e 2014 RAW (PHB/SRD 5.1). RAW is always the default; tactical-mode
  * behaviours are opt-in house rules (see HouseRules). Pure functions, offline, unit-tested.
- * Design notes: kept in the maintainers' workspace.
+ * Design notes: workspace tableforge-tactical/study-mechanics.md, study-vs-5e2014.md.
  */
 const mod = (score: number) => Math.floor(((Number(score) || 10) - 10) / 2);
 

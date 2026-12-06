@@ -3,6 +3,7 @@ import { PlaytestBar } from "../components/companion/PlaytestBar";
 import { CompanionPlayerBar } from "../components/companion/CompanionPlayerBar";
 import { aimBus } from "../components/battlemap/aimBus";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { editionForCatalog } from "@tableforge/shared";
 import { useFitHeight } from "../components/table/useFitHeight";
 import { useStageLayout } from "../components/table/useStageLayout";
 import { PartyRail, currentPartyIds } from "../components/hud/PartyRail";
@@ -38,6 +39,7 @@ import { DmBattleTop } from "../components/hud/DmBattleTop";
 import { NpcVoicePanel } from "../components/audio/NpcVoicePanel";
 import { PushToTalk } from "../components/audio/PushToTalk";
 import { useTableAudio } from "../audio/useTableAudio";
+import { MediaLibraryHost } from "../components/media/MediaLibrary";
 import { CombatPanel } from "../components/CombatPanel";
 import { TurnOrderBar } from "../components/combat/TurnOrderBar";
 import { CombatLog } from "../components/combat/CombatLog";
@@ -64,7 +66,7 @@ import { TableStartCard } from "../components/table/TableStartCard";
 import { ViewSwitcher, type View } from "../components/table/ViewSwitcher";
 import { OpenTableButton } from "../components/table/DualTableView";
 import { TablePlayPanel } from "../components/play/TablePlayPanel";
-import { defaultTableView, isPhoneLike, useTableStream } from "../realtime";
+import { defaultTableView, useTableStream } from "../realtime";
 import { SceneBackdrop } from "../components/cinematic/SceneBackdrop";
 import { ScenePanel } from "../components/cinematic/ScenePanel";
 import { ImageSettingsPanel } from "../components/cinematic/ImageSettingsPanel";
@@ -1122,6 +1124,15 @@ function TableInner({ campaign, joinCode, initialView }: { campaign: any; joinCo
         <Dice3DLayer variant="phone" />
         <CinematicOverlay moments={moments} onDone={dropMoment} variant="phone" />
         <HandoutReveal campaignId={campaign.id} queue={handoutQueue} onDone={dropHandout} variant="phone" />
+        <MediaLibraryHost
+          campaignId={campaign.id}
+          isDm={isDm}
+          userId={me?.id ?? null}
+          characters={party.map((p: any) => ({ id: p.id, name: p.name, ownerUserId: p.ownerUserId ?? null }))}
+          onPortrait={onPortraitUploaded}
+          onLibraryAudio={() => void ta.reloadLibraryBeds()}
+          onMood={(mood) => void ta.setMood(mood as any)}
+        />
       </>
     );
   }
@@ -1353,7 +1364,7 @@ function TableInner({ campaign, joinCode, initialView }: { campaign: any; joinCo
         <div>
           <h1>{campaign.name}</h1>
           <p className="muted">
-            {String(campaign.catalogId ?? "").includes("srd51") ? "D&D 2014 rules" : "D&D 2024 rules"}
+            {editionForCatalog(campaign.catalogId) === "2014" ? "D&D 2014 rules" : "D&D 2024 rules"}
             {" · "}
             {tut.isTutorial
               ? (tut.view?.state.narrator === "ai" ? "Guided tutorial (AI narrator) · uses 2024 rules" : "Guided tutorial (scripted) · uses 2024 rules")
@@ -1596,6 +1607,15 @@ function TableInner({ campaign, joinCode, initialView }: { campaign: any; joinCo
       {recapOpen && recap && <RecapOverlay recap={recap} onClose={closeRecap} variant="full" />}
       <CinematicOverlay moments={moments} onDone={dropMoment} variant="full" />
       <HandoutReveal campaignId={campaign.id} queue={handoutQueue} onDone={dropHandout} variant="full" />
+      <MediaLibraryHost
+        campaignId={campaign.id}
+        isDm={isDm}
+        userId={me?.id ?? null}
+        characters={party.map((p: any) => ({ id: p.id, name: p.name, ownerUserId: p.ownerUserId ?? null }))}
+        onPortrait={onPortraitUploaded}
+        onLibraryAudio={() => void ta.reloadLibraryBeds()}
+        onMood={(mood) => void ta.setMood(mood as any)}
+      />
     </div>
   );
 }

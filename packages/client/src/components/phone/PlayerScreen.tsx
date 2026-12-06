@@ -874,66 +874,6 @@ const Svg = (p: { children: ReactNode }) => (
     {p.children}
   </svg>
 );
-const IconStory = () => (
-  <Svg>
-    <path d="M4 5.5C4 4.7 4.7 4 5.5 4h13c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5H10l-4.5 4v-4H5.5C4.7 16 4 15.3 4 14.5z" />
-    <path d="M8 8.5h8M8 11.5h5" />
-  </Svg>
-);
-const IconSheet = () => (
-  <Svg>
-    <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
-    <path d="M9 12l2 2 4-4" />
-  </Svg>
-);
-const IconBook = () => (
-  <Svg>
-    <path d="M5 4.5h9.5A3.5 3.5 0 0118 8v11.5H8.5A3.5 3.5 0 015 16z" />
-    <path d="M5 16a3.5 3.5 0 013.5-3.5H18M11.5 7.5l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1 1.5-.2z" />
-  </Svg>
-);
-const IconBag = () => (
-  <Svg>
-    <path d="M6 8h12l-1 12H7z" />
-    <path d="M9 8V6.5a3 3 0 016 0V8M9.5 12h5" />
-  </Svg>
-);
-const IconDie = () => (
-  <Svg>
-    <path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z" />
-    <path d="M12 2.8v6.4M4 7.4l8 1.8 8-1.8M12 9.2l-5 8.6h10z" />
-  </Svg>
-);
-
-function IconMap() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
-      <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" />
-      <path d="M9 4v14M15 6v14" />
-    </svg>
-  );
-}
-const IconJournal = () => (
-  <Svg>
-    <path d="M6 3.5h10.5A1.5 1.5 0 0118 5v15.5H7.5A1.5 1.5 0 016 19z" />
-    <path d="M6 17.5h12M9.5 7.5h5M9.5 10.5h5M15 20.5v-3" />
-  </Svg>
-);
-
-const IconAdventure = () => (
-  <Svg>
-    <path d="M5 4.5h11l3 3v12H5z" />
-    <path d="M8.5 9.5h7M8.5 12.5h7M8.5 15.5h4" />
-    <path d="M16 4.5v3h3" />
-  </Svg>
-);
-
-const IconRules = () => (
-  <Svg>
-    <path d="M12 3.5l7 3v5c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9v-5z" />
-    <path d="M9 12l2 2 4-4" />
-  </Svg>
-);
 
 const IconMore = () => (
   <Svg>

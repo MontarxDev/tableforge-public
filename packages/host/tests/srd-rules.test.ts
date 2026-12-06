@@ -178,7 +178,7 @@ describe("SRD routes and character creation", () => {
     const att = await (await app.request("/api/catalogs/attribution")).json();
     const n521 = att.notices.find((n: any) => n.catalogId === S521);
     expect(n521.license).toBe("CC-BY-4.0");
-    expect(n521.attribution).toMatch(/dndbeyond\.com\/srd/);
+    expect(n521.attribution).toMatch(/online-sheet\.com\/srd/);
     const rs = await (await app.request(`/api/catalogs/${S521}/rules/search?q=opportunity%20attack`)).json();
     expect(rs.results[0].cite).toMatch(/SRD 5\.2\.1 p\.\d+/);
     const mon = await app.request(`/api/catalogs/${S521}/entities/monster/adult-red-dragon`);

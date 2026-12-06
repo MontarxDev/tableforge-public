@@ -8,6 +8,10 @@ dist/
 coverage/
 *.log
 .vite/
+test-results/
+playwright-report/
+blob-report/
+e2e/artifacts/
 
 *.db
 *.db-*

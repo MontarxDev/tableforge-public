@@ -17,7 +17,7 @@ in-play DM narration, so the scenario material is the characters themselves.
 | 8 | Rolled stats were photographed. The bot placed them by class priority plus racial bonus (18 STR +2 = 20, cap 20). | `assignRolledScores(rolls, class, racial)` returns scores plus a "why" line per stat. Tested with Durek's real rolls (18,16,16,15,15,14). Not yet wired into the builder UI. |
 | 9 | Coins: "I'm down to 4 gold, she's at 9 gold 9 silver." | The multi-coin purse (cp/sp/gp) already exists. No change. |
 | 10 | Official 3-page fillable sheet plus spell sheet PDFs were wanted. | Tableforge already exports a sheet PDF. Matching the official WotC layout and adding a spell-sheet page are left for later (see below). |
-| 11 | 2014 vs 2024 confusion (some online tools default to 2024). | Catalog edition lock already exists. The new audit is offered only on the SRD 5.1 (2014) catalog. |
+| 11 | 2014 vs 2024 confusion (online sheet defaults to 2024). | Catalog edition lock already exists. The new audit is offered only on the SRD 5.1 (2014) catalog. |
 | 12 | Level-up "what do I get" (slots, Channel Divinity, Divine Smite, Fighting Style). | The level-up wizard already lists gains. No change. |
 
 ## Test scenarios (for the later full test pass)

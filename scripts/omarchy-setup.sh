@@ -12,7 +12,7 @@ echo "-- Preferred path (verified on Omarchy RTX 5070 Ti) --"
 echo "  1. mise install node@22.23.3 && mise use -g node@22.23.3"
 echo "  2. Put ollama in ~/.local/bin (user install if sudo blocked)"
 echo "  3. ollama serve &; ollama pull gemma4:12b; ollama pull nomic-embed-text  (optional: ollama pull tableforge-dm)"
-echo "  4. Clone MontarxDev/tableforge-public → ~/src/tableforge; pnpm install"
+echo "  4. Clone MontarxDev/tableforge → ~/src/tableforge; pnpm install"
 echo "  5. ./scripts/omarchy-start.sh"
 echo "  6. Optional, play from anywhere: sudo pacman -S cloudflared, then DM panel → Play from anywhere (docs/remote-play.md)"
 echo

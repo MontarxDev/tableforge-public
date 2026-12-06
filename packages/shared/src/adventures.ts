@@ -4,6 +4,7 @@
  * encounter-budget maths used by tests and the DM view.
  */
 import type { MapBiome } from "./battlemap";
+import { editionForCatalog } from "./catalog";
 import type { MapLighting } from "./vision";
 import type { SceneMood } from "./voice";
 
@@ -144,4 +145,4 @@ export function rateEncounter(xp: number, level: number, party = 4): EncounterRa
 }
 
 /** Foe slug for the campaign's edition. */
-export const foeSlug = (f: AdventureFoe, catalogId: string) => (catalogId.includes("srd51") ? f.srd51 : f.srd521);
+export const foeSlug = (f: AdventureFoe, catalogId: string) => (editionForCatalog(catalogId) === "2014" ? f.srd51 : f.srd521);

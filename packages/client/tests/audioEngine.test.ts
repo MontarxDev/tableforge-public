@@ -111,6 +111,15 @@ describe("audio engine: beds", () => {
     expect(live("music/combat")).toHaveLength(0);
   });
 
+  it("an uploaded track replaces the stock music for that mood", async () => {
+    const e = await unlocked();
+    e.setLibraryBeds({ music: "/api/library-file/c/tavern-band" });
+    await e.setMood("tavern");
+    expect(live("/api/library-file/c/tavern-band")).toHaveLength(1);
+    expect(live("music/tavern")).toHaveLength(0);
+    expect(live("ambience/tavern")).toHaveLength(1);
+  });
+
   it("switching track after it is playing stops the old one", async () => {
     const e = await unlocked();
     await e.setMood("combat");

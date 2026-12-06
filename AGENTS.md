@@ -18,7 +18,7 @@ When a correction can be a type, test, or guard, do that instead of adding a lin
 
 ## Judgment
 - Every bug fix ships with a regression test.
-- Linux only (Omarchy/Arch and StormView). No macOS or Windows packaging.
+- Linux only (Omarchy/Arch and other Linux machines). No macOS or Windows packaging.
 - Free tools only. No freemium or trial services.
 - Tableforge and DreamCatcher stay separate: no shared code, context, keys, or notes.
 - The GPU DM gate (`scripts/dm-gate.sh`) is manual. Run it on Omarchy when DM behaviour changes.

@@ -1,11 +1,7 @@
 import { autoVoiceFor, genderCue, VOICE_PROFILES, isAmbienceLoopId, isSceneMood, isVoiceId, MOOD_TRACKS, npcIdFor, type AmbienceLoopId, type NpcVoice, type SceneMood, type VoiceSegment } from "@tableforge/shared";
 import type { Db } from "../db/client.js";
 import { appendEvent } from "./event-log.js";
-
-function latestSessionId(db: Db, campaignId: string): string | null {
-  const row = db.$client.prepare(`SELECT id FROM sessions WHERE campaign_id = ? ORDER BY created_at DESC LIMIT 1`).get(campaignId) as { id: string } | undefined;
-  return row?.id ?? null;
-}
+import { resolveSessionId } from "./sessions.js";
 
 /**
  * Per-campaign audio state: current scene mood, narrator voice and the NPC voice book.
@@ -99,7 +95,7 @@ function save(db: Db, s: AudioState) {
 }
 
 function logToTable(db: Db, campaignId: string, sessionId: string | null | undefined, kind: string, payload: unknown) {
-  const sid = sessionId || latestSessionId(db, campaignId);
+  const sid = resolveSessionId(db, campaignId, sessionId);
   return sid ? appendEvent(db, sid, kind, payload) : null;
 }
 

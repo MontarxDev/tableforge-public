@@ -1,14 +1,13 @@
 import { effectiveMaxHp, longRestCheck, longRestHitDice, rechargeResources, restExhaustion, restHouseMarks, shortRestSpend, syncClassResources } from "@tableforge/shared";
-import { eq, desc } from "drizzle-orm";
 import {
   castSpell,
+  editionForCatalog,
   flatSpellList,
   longRest,
   normalizeSheet,
   normalizeSpellbook,
   shortRest,
   slotsRemaining,
-  spellcastingProfile,
   validateSpellbook,
   castableSpells,
   type SheetJson,
@@ -19,18 +18,14 @@ import {
   classLevels,
 } from "@tableforge/shared";
 import type { Db } from "../db/client.js";
-import { characters, sessions } from "../db/schema.js";
+import { getCharacter, saveSheet } from "./characters.js";
+import { resolveSessionId } from "./sessions.js";
 import type { CatalogRegistry } from "../catalog/loader.js";
-import { getCharacter } from "./characters.js";
 import { appendEvent } from "./event-log.js";
 import { setSceneMood } from "./audio-state.js";
 import { dropConcentrationTemplates, getActiveMap, saveMap } from "./battlemap.js";
 import { combatDismissSummoned, combatOf, mutateCombat } from "./combat.js";
 import { clearConcentrationRiders } from "@tableforge/shared";
-
-export function editionFor(catalogId: string): Edition {
-  return catalogId === "dnd.srd51.ccby.v1" ? "2014" : "2024";
-}
 
 /** Subclass level per class/edition (2024: all level 3; 2014 per SRD 5.1). */
 export function subclassLevel(edition: Edition, classSlug: string) {
@@ -54,7 +49,7 @@ export function spellbookContext(registry: CatalogRegistry, ch: { catalogId: str
   if (!cls) throw new Error(`Unknown class ${primary.slug}`);
   const background = sheet.backgroundSlug ? (index.get(`background:${sheet.backgroundSlug}`) as any) : null;
   const state = normalizeSpellbook(sheet.spellbook);
-  const edition = editionFor(ch.catalogId);
+  const edition = editionForCatalog(ch.catalogId);
   // Multiclass aware: primary class lists + one pick list per other spellcasting class, combined slots.
   const profile = characterSpellProfile({
     edition,
@@ -86,13 +81,6 @@ export function spellbookView(registry: CatalogRegistry, ch: { id: string; name:
   };
 }
 
-function save(db: Db, characterId: string, sheet: SheetJson) {
-  db.update(characters)
-    .set({ sheetJson: JSON.stringify(normalizeSheet(sheet)), updatedAt: new Date().toISOString() })
-    .where(eq(characters.id, characterId))
-    .run();
-}
-
 function load(db: Db, characterId: string) {
   const ch = getCharacter(db, characterId);
   if (!ch) throw new Error("Character not found");
@@ -115,7 +103,7 @@ export function updateSpellbook(
   const ch = load(db, characterId);
   const override: Partial<SheetJson> = {};
   if (input.subclassSlug !== undefined) {
-    const edition = editionFor(ch.catalogId);
+    const edition = editionForCatalog(ch.catalogId);
     if (input.subclassSlug) {
       const sub = registry.get(ch.catalogId).index.get(`subclass:${input.subclassSlug}`) as any;
       if (!sub || sub.data?.class !== ch.sheet.classSlug) throw new SpellbookError([`${input.subclassSlug} is not a ${ch.sheet.classSlug} subclass`]);
@@ -146,14 +134,11 @@ export function updateSpellbook(
   next.favorites = next.favorites.filter((f) => castable.has(f));
   if (next.concentration && !castable.has(next.concentration.slug)) next.concentration = null;
   const sheet: SheetJson = { ...ch.sheet, ...override, spellbook: next, spells: flatSpellList(ctx.profile, next) };
-  save(db, characterId, sheet);
+  saveSheet(db, characterId, sheet);
   return spellbookView(registry, { ...ch, sheet });
 }
 
-export function latestSessionId(db: Db, campaignId: string): string | null {
-  const row = db.select().from(sessions).where(eq(sessions.campaignId, campaignId)).orderBy(desc(sessions.createdAt)).get();
-  return row?.id ?? null;
-}
+export { latestSessionId } from "./sessions.js";
 
 /** A summon stays only while the spell that created it does. */
 function dismissSummons(db: Db, campaignId: string, characterId: string, spellSlug?: string | null) {
@@ -178,11 +163,8 @@ function clearAreas(db: Db, campaignId: string, characterId: string, exceptSlug?
 }
 
 function logEvent(db: Db, campaignId: string, sessionId: string | undefined | null, kind: string, payload: unknown) {
-  const sid = sessionId || latestSessionId(db, campaignId);
-  if (!sid) return null;
-  const s = db.select().from(sessions).where(eq(sessions.id, sid)).get();
-  if (!s || s.campaignId !== campaignId) return null;
-  return appendEvent(db, sid, kind, payload);
+  const sid = resolveSessionId(db, campaignId, sessionId);
+  return sid ? appendEvent(db, sid, kind, payload) : null;
 }
 
 export function castFromSpellbook(
@@ -197,7 +179,7 @@ export function castFromSpellbook(
   if (!spell) throw new SpellbookError([`Unknown spell ${req.slug}`]);
   const res = castSpell(ctx.profile, ctx.state, spell, req);
   if (!res.ok) throw new SpellbookError([res.error]);
-  save(db, characterId, { ...ch.sheet, spellbook: res.state });
+  saveSheet(db, characterId, { ...ch.sheet, spellbook: res.state });
   if (res.endedConcentration) {
     clearAreas(db, ch.campaignId, characterId, spell.slug);
     dismissSummons(db, ch.campaignId, characterId, res.endedConcentration);
@@ -227,7 +209,7 @@ export function endConcentration(db: Db, registry: CatalogRegistry, characterId:
   const was = state.concentration;
   const next = { ...state, concentration: null };
   const cleared = { ...ch.sheet, spellbook: next, dmKeepConcentration: false } as any;
-  save(db, characterId, cleared);
+  saveSheet(db, characterId, cleared);
   if (was) {
     clearAreas(db, ch.campaignId, characterId);
     dismissSummons(db, ch.campaignId, characterId, was?.slug);
@@ -301,7 +283,7 @@ export function takeRest(db: Db, registry: CatalogRegistry, characterId: string,
       extras.push(`identified ${inv[i].name}`);
     }
   }
-  save(db, characterId, sheet);
+  saveSheet(db, characterId, sheet);
   if (state.concentration && !next.concentration) clearAreas(db, ch.campaignId, characterId);
   const text =
     (type === "long"

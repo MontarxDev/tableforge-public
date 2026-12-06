@@ -1,6 +1,6 @@
 /* ==========================================================================
    Tableforge "Gilded Tome" tokens: drop-in for packages/client/src/theme/tokens.css
-   tactical-RPG-faithful look (dark ornate gilt, leather, parchment), all assets original/OFL.
+   tactical-mode-faithful look (dark ornate gilt, leather, parchment), all assets original/OFL.
    Import FIRST in main.tsx, before styles.css. Legacy --tf-* names are re-pointed at
    the bottom so all 34 existing stylesheets pick the new palette up with no edits.
    ========================================================================== */

@@ -34,6 +34,8 @@ export class AudioEngine {
   private listeners = new Set<Listener>();
   mix: Mix = loadMix();
   mood: SceneMood | null = null;
+  /** Uploaded tracks that stand in for the stock beds of the current mood. */
+  libraryBeds: { music: string | null; ambience: string | null } | null = null;
   lastError: string | null = null;
   private speaking = 0;
 
@@ -185,6 +187,11 @@ export class AudioEngine {
     };
   }
 
+  /** Uploaded music or ambience for the mood that is about to play. Null uses the stock beds. */
+  setLibraryBeds(beds: { music?: string | null; ambience?: string | null } | null) {
+    this.libraryBeds = beds ? { music: beds.music || null, ambience: beds.ambience || null } : null;
+  }
+
   /** Crossfade to a mood's beds (null = fade to silence). Remembered until unlocked. */
   async setMood(mood: SceneMood | null) {
     const prev = this.mood;
@@ -193,8 +200,10 @@ export class AudioEngine {
     if (!this.unlocked) return;
     try {
       const tr = mood ? MOOD_TRACKS[mood] : null;
-      await Promise.all([this.swap("ambience", tr?.ambience ?? null), this.swap("music", tr?.music ?? null)]);
-      if (tr?.stinger && prev !== mood) void this.playUrl(tr.stinger, "sfx");
+      const music = this.libraryBeds?.music || tr?.music || null;
+      const ambience = this.libraryBeds?.ambience || tr?.ambience || null;
+      await Promise.all([this.swap("ambience", ambience), this.swap("music", music)]);
+      if (tr?.stinger && prev !== mood && !this.libraryBeds?.music) void this.playUrl(tr.stinger, "sfx");
       this.lastError = null;
     } catch (e: any) {
       this.lastError = `Couldn't load scene audio (${e?.message ?? e})`;

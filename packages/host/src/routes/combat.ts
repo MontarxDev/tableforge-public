@@ -1,6 +1,4 @@
 import { Hono } from "hono";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { requireAuth } from "./auth.js";
 import * as combat from "../services/combat.js";
 import { offerReactions } from "../services/reactions.js";

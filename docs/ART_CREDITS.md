@@ -81,9 +81,9 @@ The first four families were taken from the `@fontsource/*` packages (OFL-1.1), 
 
 The Gilded Tome `<Icon>` set uses silhouettes from [game-icons.net](https://game-icons.net), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Authors: **Lorc**, **Delapouite**, and **Caro Asercion** (potion). Source SVGs are vendored in `data/art/icon-sources/` as `<author>__<name>.svg`, and a background-stripped copy for CSS masks lives in `packages/client/public/icons/`.
 
-Close and ruler marks in `/icons/close.svg` and `/icons/ruler.svg` are original Tableforge drawings (not from game-icons or any game).
+Close and ruler marks in `/icons/close.svg` and `/icons/ruler.svg` are original Tableforge drawings (not from game-icons or a third-party studio).
 
 ## Original hotbar icons
 
-Action and class-feature icons under `packages/client/public/icons/generated/` are original Tableforge art, drawn in a painted-outline *language* (glowing painted outlines on dark grounds) but not copied from any game or third-party art.
+Action and class-feature icons under `packages/client/public/icons/generated/` are original Tableforge art, drawn in a a tactical CRPG *language* (glowing painted outlines on dark grounds) but not copied from a third-party studio's assets. The locked style, the exact prompt for every icon, and the master manifest live in `data/art/tf-icons/` so the set can be remade if a file is ever lost — do not regenerate the approved Attack, Dash, Shove, or Help anchors unless the owner asks.
 

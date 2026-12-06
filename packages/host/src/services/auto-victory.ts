@@ -6,7 +6,6 @@
  * The AI's own award_xp for that same fight is refused right after (no double XP); the DM can
  * always award more from the DM screen.
  */
-import type { Db } from "../db/client.js";
 import type { CatalogRegistry } from "../catalog/loader.js";
 
 export type FoeLike = { isPc?: boolean; side?: string | null; hp: number; name: string; monsterSlug?: string | null; xp?: number | null };

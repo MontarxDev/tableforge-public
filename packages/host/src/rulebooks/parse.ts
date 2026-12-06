@@ -78,7 +78,7 @@ function cellsOf(line: string): string[] {
   return [t];
 }
 
-/** Labels a PrintedLayout-style property row may pack onto one line after PDF tools collapse spaces. */
+/** Labels a BeyondPrinting-style property row may pack onto one line after PDF tools collapse spaces. */
 const GRID_LABELS = ["Casting Time", "Range", "Components", "Duration", "Hit Dice", "Hit Point Die", "Primary Ability", "Saving Throw Proficiencies", "Saving Throws", "Skill Proficiencies", "Creature Type", "Size", "Speed"];
 
 function labelsIn(line: string): string[] | null {
@@ -398,7 +398,7 @@ function parseFeat(s: Section): BookEntity | null {
     const pre = bodyLines.map((l) => /^prerequisites?\s*:\s*(.+)$/i.exec(l)).find(Boolean);
     const benefits = /you gain the following benefits/i.test(bodyLines.join(" "));
     const classy = CLASS_NAMES.includes(s.title.toLowerCase()) || LEVEL_FEATURE.test(s.title);
-    // Markdown export often exports a feat as a top-level page (Source + "you gain the following benefits") with no Feats chapter.
+    // Markdown Export often exports a feat as a top-level page (Source + "you gain the following benefits") with no Feats chapter.
     const standalone = Boolean(benefits && !classy && (pre || /^source\s*:/i.test(s.lines[0] ?? "") || s.path.length <= 1));
     if (!(inFeats && bodyLines.length) && !standalone) return null;
     if (s.children.length > 2 && !pre && !standalone) return null;

@@ -131,7 +131,7 @@ export function markdownBlocks(md: string): Block[] {
   return out;
 }
 
-// ── HTML (web pages saved from the browser, or HTML exports) ─────────
+// ── HTML (online sheet pages saved from the browser, or HTML exports) ─────────
 
 export function htmlToMarkdown(html: string): string {
   let s = html.replace(/\r\n?/g, "\n");
@@ -421,7 +421,7 @@ export async function extractFile(file: string, opts: ExtractOpts = {}): Promise
   const raw = fs.readFileSync(file, "utf8");
   if (format === "markdown") return { format, blocks: markdownBlocks(raw), warnings: [] };
   if (format === "html") return { format, blocks: markdownBlocks(htmlToMarkdown(raw)), warnings: [] };
-  // .txt that is really Markdown (Markdown export users sometimes rename) still parses as Markdown.
+  // .txt that is really Markdown (Markdown Export users sometimes rename) still parses as Markdown.
   const looksMd = (raw.match(/^#{1,6} \S/gm) ?? []).length >= 3;
   return { format, blocks: looksMd ? markdownBlocks(raw) : textBlocks(raw), warnings: [] };
 }

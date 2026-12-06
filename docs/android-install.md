@@ -3,7 +3,10 @@
 Takes about 2 minutes. You need an Android phone (Android 6 or newer) and the host's invite.
 
 ## 1. Download
-Ask the host to send you the APK file, **`Tableforge-<version>.apk`** (by message, Drive or USB), and open it on your phone.
+On your phone, open the latest release page and tap **`Tableforge-<version>.apk`**:
+https://github.com/MontarxDev/tableforge/releases/latest
+
+> The repo is private. Signed in to GitHub with access, you can download directly. Otherwise ask the host to send you the APK file (by message, Drive or USB).
 
 ## 2. Allow the install (one time)
 1. When the download finishes, tap **Open** (or open it from **Files › Downloads**).

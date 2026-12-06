@@ -12,7 +12,6 @@ import {
   removeSheetCondition,
   resolvePortraitUrl,
   MOMENT_DEFAULTS,
-  modOf,
 } from "@tableforge/shared";
 import { emitMoment } from "./moments.js";
 import type { Db } from "../db/client.js";

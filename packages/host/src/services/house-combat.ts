@@ -22,7 +22,7 @@ import {
 } from "@tableforge/shared";
 import { getCombat, mutateCombat } from "./combat.js";
 import { getCharacter, listCharactersForCampaign, saveSheet, updateCharacterHp } from "./characters.js";
-import { getActiveMap, saveMap } from "./battlemap.js";
+import { getActiveMap } from "./battlemap.js";
 import { spellbookContext } from "./spellbook.js";
 import { appendEvent } from "./event-log.js";
 import { entityBySlug } from "../routes/battlemap.js";

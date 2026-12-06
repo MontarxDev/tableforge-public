@@ -32,9 +32,9 @@ describe("phase 5: character import", () => {
     const im = parseCharacterImport(JSON.stringify(ex));
     expect(im).toMatchObject({ name: "Mira", classSlug: "rogue", level: 2, maxHp: 15, currentHp: 9, source: "tableforge" });
   });
-  it("reads a online character-sheet JSON", () => {
-    const sheetJson = { data: { name: "Thokk", stats: [{ id: 1, value: 15 }, { id: 2, value: 12 }, { id: 3, value: 14 }, { id: 4, value: 8 }, { id: 5, value: 10 }, { id: 6, value: 10 }], bonusStats: [], overrideStats: [], baseHitPoints: 12, classes: [{ level: 1, definition: { name: "Barbarian" } }], race: { baseRaceName: "Half-Orc" }, modifiers: { race: [{ type: "bonus", subType: "strength-score", value: 2 }], class: [{ type: "proficiency", subType: "athletics" }] }, inventory: [{ quantity: 1, equipped: true, definition: { name: "Greataxe" } }], currencies: { gp: 10 } } };
-    const im = parseCharacterImport(sheetJson);
+  it("reads a online sheet character JSON", () => {
+    const ddb = { data: { name: "Thokk", stats: [{ id: 1, value: 15 }, { id: 2, value: 12 }, { id: 3, value: 14 }, { id: 4, value: 8 }, { id: 5, value: 10 }, { id: 6, value: 10 }], bonusStats: [], overrideStats: [], baseHitPoints: 12, classes: [{ level: 1, definition: { name: "Barbarian" } }], race: { baseRaceName: "Half-Orc" }, modifiers: { race: [{ type: "bonus", subType: "strength-score", value: 2 }], class: [{ type: "proficiency", subType: "athletics" }] }, inventory: [{ quantity: 1, equipped: true, definition: { name: "Greataxe" } }], currencies: { gp: 10 } } };
+    const im = parseCharacterImport(ddb);
     expect(im).toMatchObject({ name: "Thokk", classSlug: "barbarian", level: 1, source: "online-sheet", maxHp: 14, gold: 10 });
     expect(im.abilities.str).toBe(17);
     expect(im.skills).toContain("athletics");

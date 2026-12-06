@@ -1,6 +1,6 @@
 # System Reference Document 5.2.1
 
-This fixture is arranged to look like a Markdown export of the 2024 rules. The rules text is from the System Reference Document 5.2.1, licensed under CC-BY-4.0.
+This fixture is arranged to look like a online sheet Markdown export of the 2024 rules. The rules text is from the System Reference Document 5.2.1, licensed under CC-BY-4.0.
 
 ## Human
 

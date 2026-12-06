@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "style": "tableforge-painted-outline-locked-2026-11-14",
+  "style": "tableforge-tactical-language-locked-2026-11-14",
+  "style_guide": "STYLE.md",
   "notes": "Approved Attack, Dash, Shove, and final Help were copied from the locked style-anchor renders and must never be deleted or regenerated unless the user asks. Every later icon records its exact GenerateImage prompt here.",
   "icons": {
     "attack": {

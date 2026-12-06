@@ -7,6 +7,7 @@ import { Hono } from "hono";
 import { randomUUID } from "node:crypto";
 import {
   armorClassFromGear,
+  editionForCatalog,
   setEquipped,
   parseCharacterImport,
   exportCharacter,
@@ -38,7 +39,6 @@ import { getSession } from "../services/sessions.js";
 import { codexFor } from "../services/codex.js";
 import { tableCanon } from "../services/canon.js";
 import { partyLevels } from "../services/adventures.js";
-import { editionOf } from "../catalog/edition-check.js";
 import * as combatService from "../services/combat.js";
 import { withSpeeds } from "../services/combat-art.js";
 import { PdfDoc } from "../services/pdf.js";
@@ -450,7 +450,7 @@ export function createUtilityRoutes(db: Db, registry: CatalogRegistry, sessionSe
       levels,
       pool,
       items,
-      edition: editionOf(campaign.catalogId)?.edition === "2014" ? "2014" : "2024",
+      edition: editionForCatalog(campaign.catalogId),
       difficulty: d,
       theme: typeof body.theme === "string" ? body.theme : undefined,
       kind: body.kind === "individual" ? "individual" : "hoard",

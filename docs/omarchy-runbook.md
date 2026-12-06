@@ -2,8 +2,8 @@
 
 **Machine:** Omarchy PC (Arch / Omarchy Linux)  
 **GPU:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, 12 GB VRAM  
-**Primary LAN:** `<host-ip>` (wired `enp129s0`); Wi‑Fi also `<wifi-ip>`  
-**Repo:** https://github.com/MontarxDev/tableforge-public  
+**Primary LAN:** `10.1.2.182` (wired `enp129s0`); Wi‑Fi also `10.1.2.224`  
+**Repo:** https://github.com/MontarxDev/tableforge (private)  
 **Last verified:** 2026-10-05 (America/Chicago) for Piper and faster-whisper. The DM is local only: `tableforge-dm` when it is installed, otherwise `gemma4:12b`, plus `nomic-embed-text` for rules search.
 
 Use this doc to rebuild Tableforge on this PC or another Linux box with an NVIDIA GPU.
@@ -18,7 +18,7 @@ Use this doc to rebuild Tableforge on this PC or another Linux box with an NVIDI
 | Ollama models | `~/.ollama` — `tableforge-dm` or `gemma4:12b`, and `nomic-embed-text` |
 | App checkout | `~/src/tableforge` |
 | Host API | `http://127.0.0.1:8787` (also LAN `:8787` if firewall allows) |
-| Client UI | `http://0.0.0.0:5173` → open `http://<host-ip>:5173` from other PCs |
+| Client UI | `http://0.0.0.0:5173` → open `http://10.1.2.182:5173` from other PCs |
 | Piper TTS | `~/.local/share/tableforge/piper-venv` (CLI `piper`), 7 voices in `~/.local/share/tableforge/piper-voices` |
 | faster-whisper | `~/.local/share/tableforge/whisper-venv` (Python 3.12 via uv), model `base.en`, shim `scripts/stt-server.py` on `127.0.0.1:8178` |
 | Logs | `~/src/tableforge-host.log`, `~/src/tableforge-client.log`, `~/src/tableforge-whisper.log` |
@@ -47,7 +47,7 @@ ollama pull nomic-embed-text
 # 3) App
 # Preferred: git clone with GitHub auth
 # Fallback when HTTPS clone fails: copy a git bundle from a machine that has access
-git clone https://github.com/MontarxDev/tableforge-public.git ~/src/tableforge
+git clone https://github.com/MontarxDev/tableforge.git ~/src/tableforge
 # or: git clone /path/to/tableforge.bundle ~/src/tableforge
 
 cd ~/src/tableforge
@@ -79,11 +79,11 @@ curl -s http://127.0.0.1:8787/api/health
 `scripts/stt-server.py` from the whisper venv on loopback. The host log's first lines show
 `Rules RAG: … nomic-embed-text` when embeddings are live.
 
-Play from another device on the LAN: **http://<host-ip>:5173**
+Play from another device on the LAN: **http://10.1.2.182:5173**
 
 ## GitHub sync (rebuild insurance)
 
-All code and this runbook live in the repo. After any change on the box:
+All code and this runbook live in the private repo. After any change on the box:
 
 ```bash
 # On the build machine (Grok Bot box has `gh` auth as MontarxDev)

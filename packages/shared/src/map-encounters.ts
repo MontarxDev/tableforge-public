@@ -40,10 +40,6 @@ export function rollEncounter(table: EncounterTable, rng: () => number = Math.ra
   return rows[rows.length - 1] ?? null;
 }
 
-function inZone(z: { x: number; y: number; w: number; h: number }, x: number, y: number) {
-  return x >= z.x && y >= z.y && x < z.x + z.w && y < z.y + z.h;
-}
-
 function taken(m: BattleMap): Set<string> {
   return new Set(m.tokens.map((t) => `${t.x},${t.y}`));
 }

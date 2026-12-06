@@ -13,7 +13,7 @@ You still need the host reachable: **LAN join** on the same Wi‑Fi, or a **Clou
 
 ## Install on iPhone (Safari)
 
-1. Open the table URL in **Safari** (home-screen install only works reliably from Safari), e.g. `http://<host-ip>:8787/` or your tunnel URL.
+1. Open the table URL in **Safari** (home-screen install only works reliably from Safari), e.g. `http://10.1.2.182:8787/` or your tunnel URL.
 2. Tap **Share** (square with an arrow).
 3. Scroll and tap **Add to Home Screen**.
 4. Name it **Tableforge** (or keep the default) → **Add**.
@@ -35,7 +35,7 @@ The install chip is dismissible (“Not now”); dismissal is remembered in `loc
 iPads are treated as **tablets**, not phones:
 
 - Default view is **Full table (DM)** when you open a campaign (not the phone Player screen).
-- Use `?view=full` or the alias `?view=dm` in the URL, e.g. `http://<host-ip>:8787/?c=<campaignId>&view=dm`.
+- Use `?view=full` or the alias `?view=dm` in the URL, e.g. `http://10.1.2.182:8787/?c=<campaignId>&view=dm`.
 - The view switcher still lets you flip to **Player** or **Table (TV)** if you want.
 - Layout: fitted map + chat with a scrollable sidebar; Join QR stays near the top of the DM column. On narrower tablet portrait widths, chat stacks above the sidebar so controls stay reachable.
 
@@ -45,11 +45,11 @@ Same as iPhone: Safari → Share → **Add to Home Screen**. Bookmark a DM deep 
 
 ## How to try from a phone (LAN)
 
-On the Omarchy host (example LAN IP **<host-ip>**):
+On the Omarchy host (example LAN IP **10.1.2.182**):
 
 1. Confirm health: `curl http://127.0.0.1:8787/api/health`
-2. On the phone (same Wi‑Fi): open `http://<host-ip>:8787/`
-3. Install via the steps above, or join a session: scan the QR / open `http://<host-ip>:8787/j/<CODE>`
+2. On the phone (same Wi‑Fi): open `http://10.1.2.182:8787/`
+3. Install via the steps above, or join a session: scan the QR / open `http://10.1.2.182:8787/j/<CODE>`
 
 For remote friends, start a Cloudflare quick tunnel (see [remote-play.md](./remote-play.md)) and share that HTTPS URL instead — PWAs install from the tunnel origin the same way.
 
